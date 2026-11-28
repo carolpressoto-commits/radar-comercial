@@ -1,0 +1,309 @@
+cnae	descricao
+1011201	Frigorífico - abate de bovinos
+1011203	Frigorífico - abate de ovinos e caprinos
+1011205	Matadouro - abate de reses sob contrato - exceto abate de suínos
+1012101	Abate de aves
+1012102	Abate de pequenos animais
+1012103	Frigorífico - abate de suínos
+1013901	Fabricação de produtos de carne
+1013902	Preparação de subprodutos do abate
+1020101	Preservação de peixes, crustáceos e moluscos
+1020102	Fabricação de conservas de peixes, crustáceos e moluscos
+1031700	Fabricação de conservas de frutas
+1032501	Fabricação de conservas de palmito
+1032599	Fabricação de conservas de legumes e outros vegetais, exceto palmito
+1033301	Fabricação de sucos concentrados de frutas, hortaliças e legumes
+1033302	Fabricação de sucos de frutas, hortaliças e legumes, exceto concentrados
+1041400	Fabricação de óleos vegetais em bruto, exceto óleo de milho
+1042200	Fabricação de óleos vegetais refinados, exceto óleo de milho
+1043100	Fabricação de margarina e outras gorduras vegetais e de óleos não-comestíveis de animais
+1051100	Preparação do leite
+1052000	Fabricação de laticínios
+1053800	Fabricação de sorvetes e outros gelados comestíveis
+1061901	Beneficiamento de arroz
+1061902	Fabricação de produtos do arroz
+1062700	Moagem de trigo e fabricação de derivados
+1063500	Fabricação de farinha de mandioca e derivados
+1064300	Fabricação de farinha de milho e derivados, exceto óleos de milho
+1065101	Fabricação de amidos e féculas de vegetais
+1066000	Fabricação de alimentos para animais
+1069400	Moagem e fabricação de produtos de origem vegetal não especificados anteriormente
+1071600	Fabricação de açúcar em bruto
+1072401	Fabricação de açúcar de cana refinado
+1081301	Beneficiamento de café
+1081302	Torrefação e moagem de café
+1082100	Fabricação de produtos à base de café
+1091101	Fabricação de produtos de panificação industrial
+1091102	Fabricação de produtos de padaria e confeitaria com predominância de produção própria
+1092900	Fabricação de biscoitos e bolachas
+1093701	Fabricação de produtos derivados do cacau e de chocolates
+1093702	Fabricação de frutas cristalizadas, balas e semelhantes
+1094500	Fabricação de massas alimentícias
+1095300	Fabricação de especiarias, molhos, temperos e condimentos
+1096100	Fabricação de alimentos e pratos prontos
+1099601	Fabricação de vinagres
+1099602	Fabricação de pós alimentícios
+1099603	Fabricação de fermentos e leveduras
+1099604	Fabricação de gelo comum
+1099605	Fabricação de produtos para infusão (chá, mate, etc.)
+1099607	Fabricação de alimentos dietéticos e complementos alimentares
+1099699	Fabricação de outros produtos alimentícios não especificados anteriormente
+1111901	Fabricação de aguardente de cana-de-açúcar
+1111902	Fabricação de outras aguardentes e bebidas destiladas
+1112700	Fabricação de vinho
+1113501	Fabricação de malte, inclusive malte uísque
+1113502	Fabricação de cervejas e chopes
+1121600	Fabricação de águas envasadas
+1122401	Fabricação de refrigerantes
+1122402	Fabricação de chá mate e outros chás prontos para consumo
+1122403	Fabricação de refrescos, xaropes e pós para refrescos, exceto refrescos de frutas
+1122499	Fabricação de outras bebidas não-alcoólicas não especificadas anteriormente
+1311100	Preparação e fiação de fibras de algodão
+1312000	Preparação e fiação de fibras têxteis naturais, exceto algodão
+1313800	Fiação de fibras artificiais e sintéticas
+1314600	Fabricação de linhas para costurar e bordar
+1321900	Tecelagem de fios de algodão
+1322700	Tecelagem de fios de fibras têxteis naturais, exceto algodão
+1323500	Tecelagem de fios de fibras artificiais e sintéticas
+1330800	Fabricação de tecidos de malha
+1340501	Estamparia e texturização em fios, tecidos, artefatos têxteis e peças do vestuário
+1340502	Alvejamento, tingimento e torção em fios, tecidos, artefatos têxteis e peças do vestuário
+1340599	Outros serviços de acabamento em fios, tecidos, artefatos têxteis e peças do vestuário
+1351100	Fabricação de artefatos têxteis para uso doméstico
+1352900	Fabricação de artefatos de tapeçaria
+1353700	Fabricação de artefatos de cordoaria
+1354500	Fabricação de tecidos especiais, inclusive artefatos
+1359600	Fabricação de outros produtos têxteis não especificados anteriormente
+1411801	Confecção de roupas íntimas
+1411802	Facção de roupas íntimas
+1412601	Confecção de peças de vestuário, exceto roupas íntimas e as confeccionadas sob medida
+1412602	Confecção, sob medida, de peças do vestuário, exceto roupas íntimas
+1412603	Facção de peças do vestuário, exceto roupas íntimas
+1413401	Confecção de roupas profissionais, exceto sob medida
+1413402	Confecção, sob medida, de roupas profissionais
+1413403	Facção de roupas profissionais
+1414200	Fabricação de acessórios do vestuário, exceto para segurança e proteção
+1421500	Fabricação de meias
+1422300	Fabricação de artigos do vestuário, produzidos em malharias e tricotagens, exceto meias
+1510600	Curtimento e outras preparações de couro
+1521100	Fabricação de artigos para viagem, bolsas e semelhantes de qualquer material
+1529700	Fabricação de artefatos de couro não especificados anteriormente
+1531901	Fabricação de calçados de couro
+1531902	Acabamento de calçados de couro sob contrato
+1532700	Fabricação de tênis de qualquer material
+1533500	Fabricação de calçados de material sintético
+1539400	Fabricação de calçados de materiais não especificados anteriormente
+1540800	Fabricação de partes para calçados, de qualquer material
+1742701	Fabricação de fraldas descartáveis
+1742799	Fabricação de produtos de papel para uso doméstico e higiênico-sanitário não especificados anteriormente
+2062200	Fabricação de produtos de limpeza e polimento
+2063100	Fabricação de cosméticos, produtos de perfumaria e de higiene pessoal
+2110600	Fabricação de produtos farmoquímicos
+2121101	Fabricação de medicamentos alopáticos para uso humano
+2121102	Fabricação de medicamentos homeopáticos para uso humano
+2121103	Fabricação de medicamentos fitoterápicos para uso humano
+2122000	Fabricação de medicamentos para uso veterinário
+2123800	Fabricação de preparações farmacêuticas
+2211100	Fabricação de pneumáticos e de câmaras-de-ar
+2212900	Reforma de pneumáticos usados
+2219600	Fabricação de artefatos de borracha não especificados anteriormente
+2221800	Fabricação de laminados planos e tubulares de material plástico
+2222600	Fabricação de embalagens de material plástico
+2223400	Fabricação de tubos e acessórios de material plástico para uso na construção
+2229301	Fabricação de artefatos de material plástico para uso pessoal e doméstico
+2229302	Fabricação de artefatos de material plástico para usos industriais
+2229303	Fabricação de artefatos de material plástico para uso na construção, exceto tubos e acessórios
+2229399	Fabricação de artefatos de material plástico para outros usos não especificados anteriormente
+2411300	Produção de ferro-gusa
+2412100	Produção de ferroligas
+2421100	Produção de semi-acabados de aço
+2422901	Produção de laminados planos de aço ao carbono, revestidos ou não
+2422902	Produção de laminados planos de aços especiais
+2423701	Produção de tubos de aço sem costura
+2423702	Produção de laminados longos de aço, exceto tubos
+2424501	Produção de arames de aço
+2424502	Produção de relaminados, trefilados e perfilados de aço, exceto arames
+2431800	Produção de tubos de aço com costura
+2439300	Produção de outros tubos de ferro e aço
+2441501	Produção de alumínio e suas ligas em formas primárias
+2441502	Produção de laminados de alumínio
+2442300	Metalurgia dos metais preciosos
+2443100	Metalurgia do cobre
+2449101	Produção de zinco em formas primárias
+2449103	Fabricação de ânodos para galvanoplastia
+2449199	Metalurgia de outros metais não-ferrosos e suas ligas não especificados anteriormente
+2451200	Fundição de ferro e aço
+2452100	Fundição de metais não-ferrosos e suas ligas
+2511000	Fabricação de estruturas metálicas
+2512800	Fabricação de esquadrias de metal
+2513600	Fabricação de obras de caldeiraria pesada
+2521700	Fabricação de tanques, reservatórios metálicos e caldeiras para aquecimento central
+2522500	Fabricação de caldeiras geradoras de vapor, exceto para aquecimento central e para veículos
+2531401	Produção de forjados de aço
+2531402	Produção de forjados de metais não-ferrosos e suas ligas
+2532201	Produção de artefatos estampados de metal
+2532202	Metalurgia do pó
+2539001	Serviços de usinagem, tornearia e solda
+2539002	Serviços de tratamento e revestimento em metais
+2541100	Fabricação de artigos de cutelaria
+2542000	Fabricação de artigos de serralheria, exceto esquadrias
+2543800	Fabricação de ferramentas
+2550101	Fabricação de equipamento bélico pesado, exceto veículos militares de combate
+2550102	Fabricação de armas de fogo, outras armas e munições
+2591800	Fabricação de embalagens metálicas
+2592601	Fabricação de produtos de trefilados de metal padronizados
+2592602	Fabricação de produtos de trefilados de metal, exceto padronizados
+2593400	Fabricação de artigos de metal para uso doméstico e pessoal
+2599301	Serviços de confecção de armações metálicas para a construção
+2599302	Serviço de corte e dobra de metais
+2599399	Fabricação de outros produtos de metal não especificados anteriormente
+2610800	Fabricação de componentes eletrônicos
+2621300	Fabricação de equipamentos de informática
+2622100	Fabricação de periféricos para equipamentos de informática
+2631100	Fabricação de equipamentos transmissores de comunicação, peças e acessórios
+2632900	Fabricação de aparelhos telefônicos e de outros equipamentos de comunicação, peças e acessórios
+2640000	Fabricação de aparelhos de recepção, reprodução, gravação e amplificação de áudio e vídeo
+2651500	Fabricação de aparelhos e equipamentos de medida, teste e controle
+2652300	Fabricação de cronômetros e relógios
+2660400	Fabricação de aparelhos eletromédicos e eletroterapêuticos e equipamentos de irradiação
+2670101	Fabricação de equipamentos e instrumentos ópticos, peças e acessórios
+2670102	Fabricação de aparelhos fotográficos e cinematográficos, peças e acessórios
+2680900	Fabricação de mídias virgens, magnéticas e ópticas
+2710401	Fabricação de geradores de corrente contínua e alternada, peças e acessórios
+2710402	Fabricação de transformadores, indutores, conversores, sincronizadores e semelhantes, peças e acessórios
+2710403	Fabricação de motores elétricos, peças e acessórios
+2721000	Fabricação de pilhas, baterias e acumuladores elétricos, exceto para veículos automotores
+2722801	Fabricação de baterias e acumuladores para veículos automotores
+2731700	Fabricação de aparelhos e equipamentos para distribuição e controle de energia elétrica
+2732500	Fabricação de material elétrico para instalações em circuito de consumo
+2733300	Fabricação de fios, cabos e condutores elétricos isolados
+2740601	Fabricação de lâmpadas
+2740602	Fabricação de luminárias e outros equipamentos de iluminação
+2751100	Fabricação de fogões, refrigeradores e máquinas de lavar e secar para uso doméstico, peças e acessórios
+2759701	Fabricação de aparelhos elétricos de uso pessoal, peças e acessórios
+2759799	Fabricação de outros aparelhos eletrodomésticos não especificados anteriormente, peças e acessórios
+2790201	Fabricação de eletrodos, contatos e outros artigos de carvão e grafita para uso elétrico, eletroímãs e isoladores
+2790202	Fabricação de equipamentos para sinalização e alarme
+2790299	Fabricação de outros equipamentos e aparelhos elétricos não especificados anteriormente
+2811900	Fabricação de motores e turbinas, peças e acessórios, exceto para aviões e veículos rodoviários
+2812700	Fabricação de equipamentos hidráulicos e pneumáticos, peças e acessórios, exceto válvulas
+2813500	Fabricação de válvulas, registros e dispositivos semelhantes, peças e acessórios
+2814301	Fabricação de compressores para uso industrial, peças e acessórios
+2814302	Fabricação de compressores para uso não industrial, peças e acessórios
+2815101	Fabricação de rolamentos para fins industriais
+2815102	Fabricação de equipamentos de transmissão para fins industriais, exceto rolamentos
+2821601	Fabricação de fornos industriais, aparelhos e equipamentos não-elétricos para instalações térmicas, peças e acessórios
+2821602	Fabricação de estufas e fornos elétricos para fins industriais, peças e acessórios
+2822401	Fabricação de máquinas, equipamentos e aparelhos para transporte e elevação de pessoas, peças e acessórios
+2822402	Fabricação de máquinas, equipamentos e aparelhos para transporte e elevação de cargas, peças e acessórios
+2823200	Fabricação de máquinas e aparelhos de refrigeração e ventilação para uso industrial e comercial, peças e acessórios
+2824101	Fabricação de aparelhos e equipamentos de ar condicionado para uso industrial
+2824102	Fabricação de aparelhos e equipamentos de ar condicionado para uso não-industrial
+2825900	Fabricação de máquinas e equipamentos para saneamento básico e ambiental, peças e acessórios
+2829101	Fabricação de máquinas de escrever, calcular e outros equipamentos não-eletrônicos para escritório, peças e acessórios
+2829199	Fabricação de outras máquinas e equipamentos de uso geral não especificados anteriormente, peças e acessórios
+2831300	Fabricação de tratores agrícolas, peças e acessórios
+2832100	Fabricação de equipamentos para irrigação agrícola, peças e acessórios
+2833000	Fabricação de máquinas e equipamentos para a agricultura e pecuária, peças e acessórios, exceto para irrigação
+2840200	Fabricação de máquinas-ferramenta, peças e acessórios
+2851800	Fabricação de máquinas e equipamentos para a prospecção e extração de petróleo, peças e acessórios
+2852600	Fabricação de outras máquinas e equipamentos para uso na extração mineral, peças e acessórios, exceto na extração de petróleo
+2853400	Fabricação de tratores, peças e acessórios, exceto agrícolas
+2854200	Fabricação de máquinas e equipamentos para terraplenagem, pavimentação e construção, peças e acessórios, exceto tratores
+2861500	Fabricação de máquinas para a indústria metalúrgica, peças e acessórios, exceto máquinas-ferramenta
+2862300	Fabricação de máquinas e equipamentos para as indústrias de alimentos, bebidas e fumo, peças e acessórios
+2863100	Fabricação de máquinas e equipamentos para a indústria têxtil, peças e acessórios
+2864000	Fabricação de máquinas e equipamentos para as indústrias do vestuário, do couro e de calçados, peças e acessórios
+2865800	Fabricação de máquinas e equipamentos para as indústrias de celulose, papel e papelão e artefatos, peças e acessórios
+2866600	Fabricação de máquinas e equipamentos para a indústria do plástico, peças e acessórios
+2869100	Fabricação de máquinas e equipamentos para uso industrial específico não especificados anteriormente, peças e acessórios
+2910701	Fabricação de automóveis, camionetas e utilitários
+2910702	Fabricação de chassis com motor para automóveis, camionetas e utilitários
+2910703	Fabricação de motores para automóveis, camionetas e utilitários
+2920401	Fabricação de caminhões e ônibus
+2920402	Fabricação de motores para caminhões e ônibus
+2930101	Fabricação de cabines, carrocerias e reboques para caminhões
+2930102	Fabricação de carrocerias para ônibus
+2930103	Fabricação de cabines, carrocerias e reboques para outros veículos automotores, exceto caminhões e ônibus
+2941700	Fabricação de peças e acessórios para o sistema motor de veículos automotores
+2942500	Fabricação de peças e acessórios para os sistemas de marcha e transmissão de veículos automotores
+2943300	Fabricação de peças e acessórios para o sistema de freios de veículos automotores
+2944100	Fabricação de peças e acessórios para o sistema de direção e suspensão de veículos automotores
+2945000	Fabricação de material elétrico e eletrônico para veículos automotores, exceto baterias
+2949201	Fabricação de bancos e estofados para veículos automotores
+2949299	Fabricação de outras peças e acessórios para veículos automotores não especificadas anteriormente
+2950600	Recondicionamento e recuperação de motores para veículos automotores
+3101200	Fabricação de móveis com predominância de madeira
+3102100	Fabricação de móveis com predominância de metal
+3103900	Fabricação de móveis de outros materiais, exceto madeira e metal
+3104700	Fabricação de colchões
+3211601	Lapidação de gemas
+3211602	Fabricação de artefatos de joalheria e ourivesaria
+3211603	Cunhagem de moedas e medalhas
+3212400	Fabricação de bijuterias e artefatos semelhantes
+3220500	Fabricação de instrumentos musicais, peças e acessórios
+3230200	Fabricação de artefatos para pesca e esporte
+3240001	Fabricação de jogos eletrônicos
+3240099	Fabricação de outros brinquedos e jogos recreativos não especificados anteriormente
+3250701	Fabricação de instrumentos não-eletrônicos e utensílios para uso médico, cirúrgico, odontológico e de laboratório
+3250702	Fabricação de mobiliário para uso médico, cirúrgico, odontológico e de laboratório
+3250703	Fabricação de aparelhos e utensílios para correção de defeitos físicos e aparelhos ortopédicos em geral sob encomenda
+3250704	Fabricação de aparelhos e utensílios para correção de defeitos físicos e aparelhos ortopédicos em geral, exceto sob encomenda
+3250705	Fabricação de materiais para medicina e odontologia
+3250706	Serviços de prótese dentária
+3250707	Fabricação de artigos ópticos
+3250709	Serviço de laboratório óptico
+3291400	Fabricação de escovas, pincéis e vassouras
+3292201	Fabricação de roupas de proteção e segurança e resistentes a fogo
+3292202	Fabricação de equipamentos e acessórios para segurança pessoal e profissional
+3299001	Fabricação de guarda-chuvas e similares
+3299002	Fabricação de canetas, lápis e outros artigos para escritório
+3299003	Fabricação de letras, letreiros e placas de qualquer material, exceto luminosos
+3299004	Fabricação de painéis e letreiros luminosos
+3299005	Fabricação de aviamentos para costura
+3299006	Fabricação de velas, inclusive decorativas
+3299099	Fabricação de produtos diversos não especificados anteriormente
+4530701	Comércio por atacado de peças e acessórios novos para veículos automotores
+4530702	Comércio por atacado de pneumáticos e câmaras-de-ar
+4637101	Comércio atacadista de café torrado, moído e solúvel
+4637102	Comércio atacadista de açúcar
+4637103	Comércio atacadista de óleos e gorduras
+4637104	Comércio atacadista de pães, bolos, biscoitos e similares
+4637105	Comércio atacadista de massas alimentícias
+4637106	Comércio atacadista de sorvetes
+4637107	Comércio atacadista de chocolates, confeitos, balas, bombons e semelhantes
+4637199	Comércio atacadista especializado em outros produtos alimentícios não especificados anteriormente
+4639701	Comércio atacadista de produtos alimentícios em geral
+4639702	Comércio atacadista de produtos alimentícios em geral, com atividade de fracionamento e acondicionamento associada
+4641901	Comércio atacadista de tecidos
+4641902	Comércio atacadista de artigos de cama, mesa e banho
+4641903	Comércio atacadista de artigos de armarinho
+4642701	Comércio atacadista de artigos do vestuário e acessórios, exceto profissionais e de segurança
+4642702	Comércio atacadista de roupas e acessórios para uso profissional e de segurança do trabalho
+4643501	Comércio atacadista de calçados
+4643502	Comércio atacadista de bolsas, malas e artigos de viagem
+4644301	Comércio atacadista de medicamentos e drogas de uso humano
+4644302	Comércio atacadista de medicamentos e drogas de uso veterinário
+4646001	Comércio atacadista de cosméticos e produtos de perfumaria
+4646002	Comércio atacadista de produtos de higiene pessoal
+4649401	Comércio atacadista de equipamentos elétricos de uso pessoal e doméstico
+4649402	Comércio atacadista de aparelhos eletrônicos de uso pessoal e doméstico
+4649403	Comércio atacadista de bicicletas, triciclos e outros veículos recreativos
+4649404	Comércio atacadista de móveis e artigos de colchoaria
+4649405	Comércio atacadista de artigos de tapeçaria; persianas e cortinas
+4649406	Comércio atacadista de lustres, luminárias e abajures
+4649407	Comércio atacadista de filmes, CDs, DVDs, fitas e discos
+4649408	Comércio atacadista de produtos de higiene, limpeza e conservação domiciliar
+4649409	Comércio atacadista de produtos de higiene, limpeza e conservação domiciliar, com atividade de fracionamento e acondicionamento associada
+4649410	Comércio atacadista de jóias, relógios e bijuterias, inclusive pedras preciosas e semipreciosas lapidadas
+4649499	Comércio atacadista de outros equipamentos e artigos de uso pessoal e doméstico não especificados anteriormente
+4651601	Comércio atacadista de equipamentos de informática
+4651602	Comércio atacadista de suprimentos para informática
+4652400	Comércio atacadista de componentes eletrônicos e equipamentos de telefonia e comunicação
+4661300	Comércio atacadista de máquinas, aparelhos e equipamentos para uso agropecuário; partes e peças
+4662100	Comércio atacadista de máquinas, equipamentos para terraplenagem, mineração e construção; partes e peças
+4663000	Comércio atacadista de Máquinas e equipamentos para uso industrial; partes e peças
+4664800	Comércio atacadista de máquinas, aparelhos e equipamentos para uso odonto-médico-hospitalar; partes e peças
+4665600	Comércio atacadista de máquinas e equipamentos para uso comercial; partes e peças
+4669901	Comércio atacadista de bombas e compressores; partes e peças
+4669999	Comércio atacadista de outras máquinas e equipamentos não especificados anteriormente; partes e peças

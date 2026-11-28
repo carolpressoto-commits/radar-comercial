@@ -1,0 +1,621 @@
+{
+ "atualizado": "2026-11-24",
+ "noticias": [
+  {
+   "id": "eudr-2026-12",
+   "data": "2026-07-13",
+   "tema": "Desmatamento (EUDR)",
+   "impacto": "risco",
+   "titulo": "Lei europeia antidesmatamento começa a valer em 30 de dezembro de 2026",
+   "resumo": "Médias e grandes empresas que vendem soja, café, cacau, carne, dendê, borracha e madeira na União Europeia terão de provar que o produto não vem de área desmatada após 2020. Em julho a Comissão tirou couro e soja para semeadura da lista e incluiu café solúvel e derivados de dendê, que passam a valer em dezembro de 2027.",
+   "acao": "Exportadores para a UE vão precisar de rastreabilidade e documentação por embarque. Ofereça controle documental, consolidação com dados de origem e visibilidade de ponta a ponta.",
+   "fonte": "Comissão Europeia e Baker McKenzie",
+   "link": "https://supplychaincompliance.bakermckenzie.com/2026/07/16/blog-post-eudr-european-commission-finalizes-the-eudr-product-scope-and-information-system-ahead-of-december-2026-application/",
+   "validade": "2027-12-31",
+   "alvo": {
+    "setores": [
+     "Consumo",
+     "Industrial"
+    ],
+    "cnae": [
+     [
+      "1011",
+      "frigorífico: carne bovina está na lei"
+     ],
+     [
+      "1013",
+      "derivados de carne bovina podem estar na lei"
+     ],
+     [
+      "1081",
+      "café está na lei"
+     ],
+     [
+      "4637",
+      "atacado de café: café em grão e solúvel estão na lei"
+     ],
+     [
+      "1093",
+      "chocolate e cacau estão na lei"
+     ],
+     [
+      "2063",
+      "cosméticos podem usar derivados de dendê; parte deles entra na lei em dez/2027 (confirme o código)"
+     ],
+     [
+      "4646",
+      "cosméticos podem usar derivados de dendê; parte deles entra na lei em dez/2027 (confirme o código)"
+     ],
+     [
+      "2062",
+      "limpeza pode usar derivados de dendê (confirme o código)"
+     ],
+     [
+      "2211",
+      "pneus de borracha natural: confirme se o código segue no anexo após a revisão de julho"
+     ]
+    ],
+    "sh4": [
+     "0201",
+     "0202",
+     "0901",
+     "2101",
+     "1201",
+     "1507",
+     "1801",
+     "1803",
+     "1804",
+     "1805",
+     "1806",
+     "1511",
+     "1513",
+     "4001",
+     "4011",
+     "4401",
+     "4403",
+     "4407",
+     "4415",
+     "4701",
+     "4703",
+     "4802",
+     "4810",
+     "4819"
+    ],
+    "paises": []
+   }
+  },
+  {
+   "id": "ppwr-2026-08",
+   "data": "2026-08-12",
+   "tema": "Embalagens na Europa (PPWR)",
+   "impacto": "risco",
+   "titulo": "Novas regras europeias de embalagem já valem desde 12 de agosto de 2026",
+   "resumo": "O regulamento europeu de embalagens (PPWR) passou a aplicar suas principais obrigações em agosto, antes da lei antidesmatamento. Afeta quem coloca produto embalado no mercado europeu, inclusive paletes e caixas de madeira.",
+   "acao": "Para exportador de bens de consumo à UE: revisar embalagem e paletização com o cliente europeu. Serviço de unitização e paletes conformes vira argumento.",
+   "fonte": "Baker McKenzie",
+   "link": "https://supplychaincompliance.bakermckenzie.com/2026/07/16/blog-post-eudr-european-commission-finalizes-the-eudr-product-scope-and-information-system-ahead-of-december-2026-application/",
+   "validade": "2027-08-12",
+   "alvo": {
+    "setores": [
+     "Consumo"
+    ],
+    "cnae": [
+     [
+      "2222",
+      "fabricante de embalagens plásticas: clientes que exportam à UE vão pedir conformidade"
+     ],
+     [
+      "2591",
+      "embalagens metálicas para clientes que exportam à UE"
+     ]
+    ],
+    "sh4": [
+     "3923",
+     "4415",
+     "4819"
+    ],
+    "paises": []
+   }
+  },
+  {
+   "id": "cbam-2026",
+   "data": "2026-09-30",
+   "tema": "Carbono na fronteira (CBAM)",
+   "impacto": "risco",
+   "titulo": "Taxa de carbono europeia (CBAM) já cobra sobre aço, alumínio, cimento e fertilizantes",
+   "resumo": "Desde janeiro de 2026 o importador europeu paga pelas emissões embutidas em ferro e aço, alumínio, cimento, fertilizantes, hidrogênio e eletricidade, inclusive em parafusos, tubos e estruturas. Os certificados de 2026 são comprados a partir de fevereiro de 2027.",
+   "acao": "Exportadores de metal e derivados à UE vão precisar de dados de emissão por embarque; quem já calcula a pegada do frete ajuda o cliente a fechar a conta.",
+   "fonte": "DHL e Lefosse, com base na Comissão Europeia",
+   "link": "https://www.dhl.com/discover/pt-br/assuntos-regulatorios/cbam-taxa-de-carbono-uniao-europeia",
+   "validade": "2027-12-31",
+   "alvo": {
+    "setores": [
+     "Industrial"
+    ],
+    "cnae": [
+     [
+      "2451",
+      "fundição de ferro e aço está no CBAM"
+     ],
+     [
+      "2452",
+      "fundição de não ferrosos (alumínio) pode estar no CBAM"
+     ],
+     [
+      "2441",
+      "alumínio está no CBAM"
+     ],
+     [
+      "2424",
+      "arames de aço estão no CBAM"
+     ],
+     [
+      "2511",
+      "estruturas metálicas estão no CBAM"
+     ],
+     [
+      "2592",
+      "trefilados e parafusos de aço estão no CBAM"
+     ]
+    ],
+    "sh4": [
+     "7201",
+     "7206",
+     "7207",
+     "7208",
+     "7210",
+     "7213",
+     "7214",
+     "7216",
+     "7217",
+     "7304",
+     "7306",
+     "7308",
+     "7318",
+     "7601",
+     "7604",
+     "7606",
+     "2523",
+     "3102",
+     "3105"
+    ],
+    "paises": []
+   }
+  },
+  {
+   "id": "eua-301-2026-07",
+   "data": "2026-07-16",
+   "tema": "Tarifa dos EUA",
+   "impacto": "risco",
+   "titulo": "EUA confirmam tarifa adicional de 25% sobre produtos brasileiros",
+   "resumo": "A sobretaxa da Seção 301 ameaça cerca de US$ 3,2 bilhões em exportações brasileiras de máquinas e equipamentos, segundo a Abimaq. Máquinas agrícolas foram pouco afetadas até agora.",
+   "acao": "Exportador para os EUA vai buscar outros mercados (México, UE, América Latina) ou montar operação fora do Brasil: oportunidade de novas rotas e de cotação comparativa.",
+   "fonte": "Times Brasil (CNBC), Abimaq",
+   "link": "https://timesbrasil.com.br/mundo/tarifas-trump/tarifaco-ameaca-us-32-bilhoes-em-maquinas-brasileiras-diz-abimaq/",
+   "validade": "2027-07-16",
+   "alvo": {
+    "setores": [
+     "Industrial",
+     "Automotivo"
+    ],
+    "cnae": [
+     [
+      "2829",
+      "fabricante de máquinas: EUA é destino relevante"
+     ],
+     [
+      "2869",
+      "máquinas industriais exportadas aos EUA"
+     ],
+     [
+      "2862",
+      "máquinas para indústria exportadas aos EUA"
+     ],
+     [
+      "2840",
+      "máquinas-ferramenta exportadas aos EUA"
+     ],
+     [
+      "2812",
+      "hidráulica exportada aos EUA"
+     ],
+     [
+      "2813",
+      "válvulas exportadas aos EUA"
+     ],
+     [
+      "2941",
+      "peças de motor exportadas aos EUA"
+     ],
+     [
+      "2943",
+      "freios exportados aos EUA"
+     ],
+     [
+      "2930",
+      "carrocerias e reboques exportados aos EUA"
+     ]
+    ],
+    "sh4": [],
+    "paises": [
+     "Estados Unidos"
+    ]
+   }
+  },
+  {
+   "id": "mercosul-ue-2026-05",
+   "data": "2026-05-01",
+   "tema": "Acordo Mercosul e União Europeia",
+   "impacto": "oportunidade",
+   "titulo": "Acordo Mercosul e União Europeia em vigor desde 1º de maio de 2026",
+   "resumo": "O Mercosul vai zerar a tarifa de 91% dos bens europeus em até 15 anos e a UE, de 95% dos bens do Mercosul em até 12 anos. Máquinas, químicos, cosméticos, vinhos e autopeças europeias ficam mais baratos aos poucos.",
+   "acao": "Empresas com sócio ou fornecedor europeu tendem a importar mais da Europa: abra conversa sobre rotas Europa x Brasil, consolidação e certificado de origem para usar a preferência.",
+   "fonte": "trade.gov e Agência Brasil",
+   "link": "https://www.trade.gov/market-intelligence/brazil-eu-mercosur-agreement",
+   "validade": "2028-12-31",
+   "alvo": {
+    "setores": [
+     "Industrial",
+     "Consumo",
+     "Automotivo",
+     "Farmacêutico"
+    ],
+    "cnae": [
+     [
+      "4663",
+      "distribuidor de máquinas: bens de capital europeus ficam mais competitivos"
+     ],
+     [
+      "4646",
+      "cosméticos europeus ficam mais baratos aos poucos"
+     ]
+    ],
+    "sh4": [],
+    "paises": [
+     "Alemanha",
+     "Itália",
+     "França",
+     "Espanha",
+     "Países Baixos",
+     "Bélgica",
+     "Portugal",
+     "Áustria",
+     "Suécia",
+     "Dinamarca",
+     "Finlândia",
+     "Irlanda",
+     "Polônia",
+     "República Tcheca",
+     "Luxemburgo"
+    ]
+   }
+  },
+  {
+   "id": "auto-ii-35-2026-07",
+   "data": "2026-06-15",
+   "tema": "Imposto de importação de eletrificados",
+   "impacto": "risco",
+   "titulo": "Eletrificados importados pagam 35% desde julho; governo renovou cota de US$ 463 milhões para kits",
+   "resumo": "Veículos eletrificados montados ou semidesmontados fora da cota passaram a recolher 35% de imposto de importação em julho de 2026. O governo renovou cota para kits SKD e CKD e a Anfavea prometeu ir à Justiça.",
+   "acao": "Montadoras chinesas migram de carro pronto para kits e produção local: mais FCL de kits CKD, peças e baterias, menos ro-ro de carro pronto.",
+   "fonte": "eixos",
+   "link": "https://eixos.com.br/politica/governo-renova-cota-de-importacao-de-veiculos-eletricos-e-anfavea-promete-ir-a-justica/",
+   "validade": "2027-12-31",
+   "alvo": {
+    "setores": [
+     "Automotivo"
+    ],
+    "cnae": [
+     [
+      "2910",
+      "montadora: muda o mix entre importar carro pronto e kit"
+     ],
+     [
+      "4530",
+      "distribuição de peças acompanha a nova frota eletrificada"
+     ]
+    ],
+    "sh4": [
+     "8703",
+     "8507"
+    ],
+    "paises": [
+     "China"
+    ]
+   }
+  },
+  {
+   "id": "autopecas-china-2026",
+   "data": "2026-09-29",
+   "tema": "Autopeças da China",
+   "impacto": "atencao",
+   "titulo": "China já responde por 27% das autopeças importadas pelo Brasil",
+   "resumo": "Em agosto de 2026 a China forneceu 26,9% das autopeças importadas; de janeiro a agosto foram US$ 3,78 bilhões, alta de 31%. O Sindipeças vê a importação chinesa como o maior desafio do setor.",
+   "acao": "Para fabricantes de peças: concorrência maior e pressão de custo. Para distribuidores e montadoras: volume crescente de LCL e FCL vindo da China.",
+   "fonte": "Despachante DOK, com dados oficiais",
+   "link": "https://www.despachantedok.com.br/blog/?p=38133",
+   "validade": "2027-09-30",
+   "alvo": {
+    "setores": [
+     "Automotivo"
+    ],
+    "cnae": [
+     [
+      "2941",
+      "peças de motor concorrem com a importação chinesa"
+     ],
+     [
+      "2942",
+      "transmissão concorre com a importação chinesa"
+     ],
+     [
+      "2943",
+      "freios concorrem com a importação chinesa"
+     ],
+     [
+      "2944",
+      "direção e suspensão concorrem com a importação chinesa"
+     ],
+     [
+      "2945",
+      "eletrônica automotiva concorre com a importação chinesa"
+     ],
+     [
+      "2949",
+      "peças e acessórios concorrem com a importação chinesa"
+     ],
+     [
+      "4530",
+      "distribuidor de peças: mais oferta chinesa"
+     ]
+    ],
+    "sh4": [
+     "8708",
+     "8409",
+     "8511",
+     "8512"
+    ],
+    "paises": [
+     "China"
+    ]
+   }
+  },
+  {
+   "id": "redata-2026-09",
+   "data": "2026-09-15",
+   "tema": "Data centers (Redata)",
+   "impacto": "oportunidade",
+   "titulo": "Redata vira lei e suspende tributos de equipamentos para data centers por cinco anos",
+   "resumo": "A Lei 15.504 suspende imposto de importação, PIS e Cofins e IPI na compra de equipamentos e componentes para data centers. Ao mesmo tempo, a Resolução Gecex 852/2026 elevou o imposto de servidores para até 25% fora do regime.",
+   "acao": "Projetos de data center geram project cargo (racks, geradores, chillers) e importação de servidores com janela rígida: entrega técnica e aéreo de alto valor.",
+   "fonte": "Startups.com.br e Teletime",
+   "link": "https://startups.com.br/negocios/lula-sanciona-redata-e-cria-regime-fiscal-para-data-centers-no-brasil/",
+   "validade": "2031-09-15",
+   "alvo": {
+    "setores": [
+     "Hi tech"
+    ],
+    "cnae": [
+     [
+      "2621",
+      "servidores e computadores para data centers"
+     ],
+     [
+      "4651",
+      "distribuidor de TI vende para data centers"
+     ],
+     [
+      "2610",
+      "componentes para servidores"
+     ],
+     [
+      "2733",
+      "cabos e fibra para data centers"
+     ],
+     [
+      "2710",
+      "geradores para data centers"
+     ],
+     [
+      "2731",
+      "painéis elétricos para data centers"
+     ],
+     [
+      "2823",
+      "refrigeração para data centers"
+     ]
+    ],
+    "sh4": [
+     "8471",
+     "8473",
+     "8517",
+     "8544",
+     "8502",
+     "8537",
+     "8415"
+    ],
+    "paises": []
+   }
+  },
+  {
+   "id": "chips-ia-eua-2026-11",
+   "data": "2026-11-15",
+   "tema": "Chips de IA",
+   "impacto": "risco",
+   "titulo": "EUA passam a exigir licença para exportar chips avançados de IA ao Brasil",
+   "resumo": "A regra não proíbe vendas, mas cada fornecedor terá de pedir licença, o que pode encarecer e atrasar projetos de data center. O Brasil importou US$ 6,8 bilhões em semicondutores de janeiro a setembro, alta de 51%.",
+   "acao": "Prazos de chegada de GPUs e servidores ficam incertos: plano de contingência, armazenagem alfandegada e aéreo dedicado ganham valor.",
+   "fonte": "Correio da Manhã, dados Abinee",
+   "link": "https://www.correiodamanha.com.br/economia/2026/11/amp/335817-restricao-dos-eua-a-chips-de-ia-pode-encarecer-data-centers-no-brasil-e-desafiar-incentivos-do-redata.html",
+   "validade": "2027-11-15",
+   "alvo": {
+    "setores": [
+     "Hi tech"
+    ],
+    "cnae": [
+     [
+      "2610",
+      "componentes eletrônicos dependem de chips importados"
+     ],
+     [
+      "2621",
+      "servidores dependem de chips de IA"
+     ],
+     [
+      "4652",
+      "distribuidor de componentes eletrônicos"
+     ],
+     [
+      "4651",
+      "distribuidor de equipamentos de TI"
+     ]
+    ],
+    "sh4": [
+     "8542",
+     "8471"
+    ],
+    "paises": [
+     "Estados Unidos"
+    ]
+   }
+  },
+  {
+   "id": "semaglutida-2026-08",
+   "data": "2026-08-17",
+   "tema": "Canetas GLP-1",
+   "impacto": "oportunidade",
+   "titulo": "Anvisa aprova o primeiro genérico de semaglutida",
+   "resumo": "A EMS obteve o registro do primeiro genérico de semaglutida sintética em caneta; a Germed também teve similar aprovado. A patente caiu em 20 de março e há corrida de laboratórios nacionais pelo mercado.",
+   "acao": "Lançamentos de GLP-1 puxam importação de IFA, cartuchos e canetas com temperatura controlada: oferta de aéreo farma certificado e cadeia fria.",
+   "fonte": "CFF",
+   "link": "https://site.cff.org.br/noticia/Noticias-gerais/17/08/2026/anvisa-aprova-primeiro-generico-de-semaglutida-em-caneta-no-brasil",
+   "validade": "2027-12-31",
+   "alvo": {
+    "setores": [
+     "Farmacêutico"
+    ],
+    "nomes": [],
+    "cnae": [
+     [
+      "2121",
+      "laboratório: corrida por GLP-1 após a patente"
+     ],
+     [
+      "2110",
+      "farmoquímico: demanda por IFA de peptídeos"
+     ],
+     [
+      "4644",
+      "distribuidor: novas canetas GLP-1 no mercado"
+     ]
+    ],
+    "sh4": [
+     "3004",
+     "2937",
+     "9018"
+    ],
+    "paises": [],
+    "empresas": [
+     "57507378",
+     "45992062",
+     "04752991",
+     "02814497",
+     "49475833"
+    ]
+   }
+  },
+  {
+   "id": "reforma-tributaria-2026",
+   "data": "2026-06-03",
+   "tema": "Reforma tributária",
+   "impacto": "atencao",
+   "titulo": "Reforma tributária: 2026 é ano de teste e a transição vai até 2033",
+   "resumo": "CBS e IBS começam com alíquotas simbólicas em 2026; a substituição tributária do ICMS acaba e o split payment muda o caixa. Incentivos estaduais perdem força, o que muda onde vale manter estoque e centro de distribuição.",
+   "acao": "Empresas de consumo vão rever malha logística e importação por outros estados: chance de propor nova rota de entrada e armazém.",
+   "fonte": "EY",
+   "link": "https://www.ey.com/pt_br/newsroom/2026/06/impactos-reforma-tributaria-setor-bens-consumo-varejo",
+   "validade": "2033-12-31",
+   "alvo": {
+    "setores": [
+     "Consumo"
+    ],
+    "amplo": true,
+    "cnae": [
+     [
+      "4639",
+      "atacado de alimentos: fim da substituição tributária muda preço e caixa"
+     ],
+     [
+      "4646",
+      "atacado de cosméticos: fim da substituição tributária muda preço e caixa"
+     ],
+     [
+      "4649",
+      "atacado de eletroportáteis: muda onde vale ter CD"
+     ],
+     [
+      "4642",
+      "atacado de vestuário: muda onde vale ter CD"
+     ]
+    ],
+    "sh4": [],
+    "paises": []
+   }
+  },
+  {
+   "id": "abimaq-2026-09",
+   "data": "2026-09-01",
+   "tema": "Máquinas e equipamentos",
+   "impacto": "atencao",
+   "titulo": "Abimaq piora projeção e prevê queda de 8,4% nas vendas de máquinas em 2026",
+   "resumo": "Juros altos e a concorrência de máquinas chinesas derrubam a previsão do setor para 2026, além da tarifa dos EUA sobre exportações.",
+   "acao": "Fabricante sob pressão de custo compara frete e aceita conversa sobre consolidação; distribuidor importa mais máquina pronta da China.",
+   "fonte": "Times Brasil (CNBC)",
+   "link": "https://timesbrasil.com.br/empresas-e-negocios/abimaq-piora-projecao-e-preve-queda-de-84-nas-vendas-de-maquinas-em-2026/",
+   "validade": "2027-06-30",
+   "alvo": {
+    "setores": [
+     "Industrial"
+    ],
+    "cnae": [
+     [
+      "28",
+      "fabricante de máquinas e equipamentos"
+     ],
+     [
+      "466",
+      "distribuidor de máquinas e peças"
+     ]
+    ],
+    "sh4": [],
+    "paises": [
+     "China"
+    ]
+   }
+  },
+  {
+   "id": "natura-3t26",
+   "data": "2026-11-12",
+   "tema": "Natura",
+   "impacto": "oportunidade",
+   "titulo": "Natura cita gargalos operacionais no Brasil no 3º trimestre e reequilibra a cadeia de suprimentos",
+   "resumo": "A Natura teve lucro de R$ 49 milhões no 3T26 com gargalos operacionais no Brasil; desde o 2T26 a empresa diz estar reequilibrando a cadeia de suprimentos ao longo do segundo semestre. O CEO João Paulo Ferreira deixou o cargo no fim de setembro.",
+   "acao": "Revisão de cadeia e troca de liderança abrem janela para propor nível de serviço, planejamento de estoque e alternativas de entrada de insumos.",
+   "fonte": "Natura, relações com investidores",
+   "link": "https://ri.natura.com.br/en/press-room/",
+   "validade": "2027-06-30",
+   "alvo": {
+    "empresas": [
+     "71673990"
+    ],
+    "nomes": [
+     "NATURA COSMETICOS"
+    ],
+    "setores": [],
+    "cnae": [],
+    "sh4": [],
+    "paises": []
+   }
+  }
+ ]
+}

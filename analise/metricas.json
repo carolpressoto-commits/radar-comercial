@@ -1,0 +1,303 @@
+{
+ "atualizado": "2026-11-23",
+ "metricas": [
+  {
+   "id": "valor_fob",
+   "nome": "Valor importado (FOB)",
+   "definicao": "Soma do valor FOB em dólares no contexto de filtros.",
+   "formula": "Σ FOB (US$) das linhas que passam no filtro",
+   "dimensoes": "setor, região, cidade, país, SH4, fluxo",
+   "ignora": "",
+   "validade": "Jan a out de cada ano, Comexstat. FOB não inclui frete e seguro.",
+   "calculo": "kpis, filtrado"
+  },
+  {
+   "id": "variacao_anual",
+   "nome": "Variação sobre o ano anterior",
+   "definicao": "Crescimento do valor no mesmo período do ano anterior.",
+   "formula": "FOB 2026 ÷ FOB 2025 − 1",
+   "dimensoes": "todas",
+   "ignora": "",
+   "validade": "Só com base 2025 maior que zero. Sem base: 'novo' (havia zero) ou 'sem dado' (ausente).",
+   "calculo": "RC.variacao, RC.situacao"
+  },
+  {
+   "id": "peso",
+   "nome": "Peso líquido",
+   "definicao": "Soma do peso líquido em kg.",
+   "formula": "Σ kg das linhas com peso informado",
+   "dimensoes": "setor, região, cidade, país, SH4",
+   "ignora": "",
+   "validade": "Peso 0 com valor maior que zero é tratado como não informado (fica fora da soma e da variação).",
+   "calculo": "RC.kg"
+  },
+  {
+   "id": "participacao",
+   "nome": "Participação (share)",
+   "definicao": "Fatia de uma entidade no universo de comparação.",
+   "formula": "FOB da entidade ÷ FOB do universo",
+   "dimensoes": "segmento, país, cidade",
+   "ignora": "O universo é o mesmo filtro sem a dimensão comparada (ex.: share de segmento ignora o filtro de setor).",
+   "validade": "Universo maior que zero.",
+   "calculo": "RC.share; segmentos, top_paises, drivers"
+  },
+  {
+   "id": "concentracao",
+   "nome": "Concentração (CR-n e HHI)",
+   "definicao": "Quanto do total está nos n maiores (CR5, CR10) e índice Herfindahl-Hirschman.",
+   "formula": "CRn = Σ n maiores ÷ total; HHI = Σ (share × 100)²",
+   "dimensoes": "cidades, países, SH4 (empresas só com fonte por empresa)",
+   "ignora": "cada dimensão ignora o próprio filtro; Outros fica fora do HHI de países",
+   "validade": "HHI abaixo de 1.500: pulverizado; 1.500 a 2.500: moderado; acima de 2.500: concentrado.",
+   "calculo": "concentracao (Prospectar, Mercado e empresas, Navegar o mercado)"
+  },
+  {
+   "id": "ranking",
+   "nome": "Ranking",
+   "definicao": "Posição por valor no contexto de filtros.",
+   "formula": "Ordenação decrescente por FOB 2026",
+   "dimensoes": "cidade, SH4, país",
+   "ignora": "o ranking de cidades ignora o filtro de cidade; o de produtos, o de produto; o de países, o de país (para destacar o escolhido no ranking completo)",
+   "validade": "Empates mantêm a ordem da fonte.",
+   "calculo": "top_cidades, top_ncm, top_paises"
+  },
+  {
+   "id": "navegacao",
+   "nome": "Navegar o mercado",
+   "definicao": "Próximo nível ainda não escolhido na ordem segmento, cidade, país e produto, com os 8 maiores.",
+   "formula": "Σ FOB por item do próximo nível; share sobre o total do nível",
+   "dimensoes": "setor, cidade, país, SH4",
+   "ignora": "o próprio nível que está sendo listado",
+   "validade": "País só na importação.",
+   "calculo": "mercado_nivel"
+  },
+  {
+   "id": "segmentos",
+   "nome": "Mercado por segmento",
+   "definicao": "Valor e share de cada um dos 5 segmentos.",
+   "formula": "Σ FOB por setor; share sobre o total dos 5",
+   "dimensoes": "região, cidade, país",
+   "ignora": "setor",
+   "validade": "Setor pelo capítulo e posição SH4 (ver método de segmentos).",
+   "calculo": "segmentos"
+  },
+  {
+   "id": "regioes",
+   "nome": "Importação por região",
+   "definicao": "Valor por região intermediária do IBGE.",
+   "formula": "Σ FOB por região",
+   "dimensoes": "setor, país",
+   "ignora": "região, cidade (o gráfico mostra todas e destaca a escolhida)",
+   "validade": "Cidade sem região IBGE fica fora.",
+   "calculo": "regioes"
+  },
+  {
+   "id": "tendencia",
+   "nome": "Série mensal",
+   "definicao": "Valor por mês, jan do ano anterior até o último mês.",
+   "formula": "Σ FOB por mês",
+   "dimensoes": "setor, região, cidade",
+   "ignora": "país e produto (a série mensal não abre por país nem por SH4)",
+   "validade": "Mês fechado no Comexstat.",
+   "calculo": "tendencia"
+  },
+  {
+   "id": "movimentos",
+   "nome": "Movimentos do mês",
+   "definicao": "Cidade e segmento com salto no último mês.",
+   "formula": "FOB do mês ÷ mesmo mês do ano anterior ≥ 1,3",
+   "dimensoes": "setor, região, cidade",
+   "ignora": "produto (a série mensal não abre por SH4); vazio com país escolhido",
+   "validade": "Base do mês anterior de pelo menos US$ 2 milhões. Vazio com país escolhido.",
+   "calculo": "movimentos"
+  },
+  {
+   "id": "drivers",
+   "nome": "O que explica a variação",
+   "definicao": "Cidade e SH4 que mais somaram e tiraram, e concentração da variação.",
+   "formula": "Δ = FOB 2026 − FOB 2025 por cidade e SH4; concentração = Σ 3 maiores Δ do lado dominante ÷ Σ Δ desse lado",
+   "dimensoes": "todas",
+   "ignora": "",
+   "validade": "Concentração ≥ 60%: movimento concentrado; abaixo: espalhado.",
+   "calculo": "drivers"
+  },
+  {
+   "id": "empresas_provaveis",
+   "nome": "Empresas prováveis",
+   "definicao": "Empresas com indício de importar o produto ou de um país.",
+   "formula": "Sócio estrangeiro do país escolhido; ou cidade com importação dos SH4 ligados ao CNAE (mapeamento cnae_sh4)",
+   "dimensoes": "setor, região, cidade, país",
+   "ignora": "",
+   "validade": "Inferência. A base pública não abre comércio exterior por CNPJ.",
+   "calculo": "empresas_cidade"
+  },
+  {
+   "id": "alertas",
+   "nome": "Alertas de oportunidade",
+   "definicao": "Regras determinísticas sobre cidade, setor, SH4 e país.",
+   "formula": "Crescimento anual, carga nova, aceleração de 3 meses, nova origem, queda",
+   "dimensoes": "cidade, setor, SH4, país",
+   "ignora": "",
+   "validade": "Bases mínimas de valor por regra, calculadas na carga mensal.",
+   "calculo": "refresh_radar.py (gera_alertas)"
+  },
+  {
+   "id": "comparacao",
+   "nome": "Comparar cidades",
+   "definicao": "Duas cidades lado a lado no mesmo recorte.",
+   "formula": "Σ FOB, variação, peso, top 5 produtos e países por cidade",
+   "dimensoes": "setor, país, produto",
+   "ignora": "região e cidade (a comparação escolhe as duas cidades)",
+   "validade": "Série mensal das duas cidades não abre por país nem por produto.",
+   "calculo": "comparacao, comp_ncm, comp_paises, comp_tend"
+  },
+  {
+   "id": "empresa_posicao",
+   "nome": "Posição da empresa",
+   "definicao": "Lugar da empresa por capital social entre as empresas do mesmo setor e da mesma classe CNAE em SP.",
+   "formula": "Ordenação decrescente por capital social da unidade de referência de cada raiz de CNPJ",
+   "dimensoes": "setor, classe CNAE (4 dígitos)",
+   "ignora": "filtros de mercado (é um atributo da empresa)",
+   "validade": "Capital social é o declarado à Receita, da empresa inteira; mede porte, não volume de comex.",
+   "calculo": "emp_benchmark, RC.posicao"
+  },
+  {
+   "id": "empresa_similaridade",
+   "nome": "Empresas comparáveis",
+   "definicao": "Nota de 0 a 100 de quanto outra empresa se parece com a escolhida.",
+   "formula": "Soma ponderada: mesma classe CNAE (ou metade se mesma divisão), mesmo setor, mesma cidade (ou metade se mesma região), porte por capital (1 − |log10 da razão| ÷ 2), mesma origem de capital (cheio se sócio no mesmo país)",
+   "dimensoes": "atividade, setor, localização, porte, origem do capital",
+   "ignora": "filtros de mercado",
+   "validade": "Pesos por foco: equilibrado, atividade, porte, região, origem. Entram notas a partir de 40. Parecida no cadastro não garante o mesmo comex.",
+   "calculo": "emp_benchmark, RC.similaridade"
+  },
+  {
+   "id": "empresa_comportamento",
+   "nome": "Movimento da empresa",
+   "definicao": "Unidades abertas e encerradas em SP nos últimos 24 meses.",
+   "formula": "Contagem de eventos de abertura e encerramento por raiz de CNPJ desde 24 meses antes do evento mais recente da base",
+   "dimensoes": "empresa",
+   "ignora": "",
+   "validade": "Cadastro da Receita; mudança de endereço aparece como encerramento e abertura.",
+   "calculo": "emp_benchmark"
+  },
+  {
+   "id": "geo_mapa",
+   "nome": "Mapa por município",
+   "definicao": "Valor importado por município, desenhado na sede municipal.",
+   "formula": "Σ FOB por cidade; área do círculo proporcional ao valor; cor pela variação",
+   "dimensoes": "setor, país, produto",
+   "ignora": "região e cidade (o mapa mostra todas e destaca a escolhida)",
+   "validade": "Coordenadas da sede (IBGE), não do endereço das empresas.",
+   "calculo": "geo_cidades"
+  },
+  {
+   "id": "geo_rotas",
+   "nome": "Rotas país → cidade",
+   "definicao": "Maiores pares país de origem e município no recorte.",
+   "formula": "Σ FOB por país e cidade; share sobre o total do recorte",
+   "dimensoes": "todas",
+   "ignora": "",
+   "validade": "Só importação; Outros (fora do top 8 por cidade e setor) fica fora do ranking.",
+   "calculo": "geo_corredores"
+  },
+  {
+   "id": "geo_portas",
+   "nome": "Por onde a carga entra",
+   "definicao": "Importação das empresas de SP por modal e por URF de despacho (porto, aeroporto, fronteira, recinto interior).",
+   "formula": "Σ FOB por via e por URF; share sobre o total",
+   "dimensoes": "setor, produto",
+   "ignora": "região, cidade e país (base estadual do Comexstat)",
+   "validade": "Estado = estado do importador. Desembaraço fora da 8ª Região Fiscal = URF fora de SP.",
+   "calculo": "geo_logistica"
+  },
+  {
+   "id": "score_fit",
+   "nome": "Fit",
+   "definicao": "Quanto a empresa tem o perfil de quem importa.",
+   "formula": "35 se a atividade (CNAE, 4 dígitos) está ligada a produtos importados + 25 × percentil da importação da cidade no setor + 25 × porte (log do capital: R$ 100 mil = 0, R$ 1 bi = 1) + 15 se o capital é estrangeiro",
+   "dimensoes": "setor, região, cidade",
+   "ignora": "país e produto",
+   "validade": "Perfil, não prova: a Receita não diz o que cada CNPJ importa.",
+   "calculo": "com_base"
+  },
+  {
+   "id": "score_momento",
+   "nome": "Momento",
+   "definicao": "Sinais recentes de movimento perto da empresa.",
+   "formula": "45 × tendência da importação da cidade no setor (−20% = 0, +40% = 1; novo = 1; sem dado = 0,33) + 35 × unidades abertas em 24 meses (2 ou mais = cheio) + 20 se há alerta de crescimento, aceleração, carga nova ou origem nova na cidade e setor − 15 × unidades fechadas em 24 meses; limitado a 0 a 100",
+   "dimensoes": "setor, região, cidade",
+   "ignora": "país e produto",
+   "validade": "A tendência é da cidade no setor, não da empresa.",
+   "calculo": "com_base"
+  },
+  {
+   "id": "score_acesso",
+   "nome": "Acesso",
+   "definicao": "Quão fácil é chegar na empresa.",
+   "formula": "40 × distância da cidade base (até 30 km = 1, 200 km ou mais = 0) + 25 × unidades em SP (4 ou mais = cheio) + 20 se a unidade de referência é matriz + 15 se tem telefone no cadastro",
+   "dimensoes": "cidade base escolhida",
+   "ignora": "filtros de mercado",
+   "validade": "Distância em linha reta entre as sedes municipais.",
+   "calculo": "com_base"
+  },
+  {
+   "id": "score_total",
+   "nome": "Nota geral",
+   "definicao": "Prioridade combinada.",
+   "formula": "0,40 × Fit + 0,35 × Momento + 0,25 × Acesso",
+   "dimensoes": "setor, região, cidade",
+   "ignora": "país e produto",
+   "validade": "Pesos fixos, os mesmos para todas as empresas.",
+   "calculo": "com_scores"
+  }
+ ],
+ "segmentos": {
+  "metodo": "Segmento pelo código do produto (SH4) e, para empresas, pelo CNAE principal. Regra fixa, sem aprendizado.",
+  "por_sh4": [
+   {
+    "setor": "Farmacêutico",
+    "regra": "capítulo 30"
+   },
+   {
+    "setor": "Hi tech",
+    "regra": "posições 8471, 8473, 8517, 8523, 8541, 8542"
+   },
+   {
+    "setor": "Automotivo",
+    "regra": "capítulo 87 e posições 4011, 4013, 7007, 8407, 8408, 8409, 8511, 8512"
+   },
+   {
+    "setor": "Consumo",
+    "regra": "capítulos 16 a 22, 33, 34, 42, 61, 62, 64, 94, 95, 96 e posições 2309, 4818, 8509, 8510, 8516, 8518, 8519, 8521, 8527, 8528"
+   },
+   {
+    "setor": "Industrial",
+    "regra": "capítulos 39, 40, 73, 82, 83, 84, 85, 90 (o que não caiu nos setores acima)"
+   }
+  ],
+  "por_cnae": [
+   {
+    "setor": "Farmacêutico",
+    "regra": "divisão 21 e classe 4644"
+   },
+   {
+    "setor": "Hi tech",
+    "regra": "classes 2610, 2621, 2622, 2631, 2632, 2640, 4651, 4652"
+   },
+   {
+    "setor": "Automotivo",
+    "regra": "divisão 29, classe 2211, subclasses 4530701 e 4530702"
+   },
+   {
+    "setor": "Consumo",
+    "regra": "divisões 10, 11, 13, 14, 15, 31, 32 e classes 1742, 2062, 2063, 4637, 4639, 4641, 4642, 4643, 4646, 4649"
+   },
+   {
+    "setor": "Industrial",
+    "regra": "divisões 22, 24 a 28 e grupo 466"
+   }
+  ],
+  "ordem": "A regra é avaliada de cima para baixo; o primeiro setor que casa vale."
+ }
+}

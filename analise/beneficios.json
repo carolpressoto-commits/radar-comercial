@@ -1,0 +1,23 @@
+[
+ {"id": "icms_imp", "uf": "Geral", "titulo": "Como o ICMS entra na importação",
+  "texto": "Na importação, o ICMS é cobrado pelo estado do importador no desembaraço, sobre uma base que já inclui o valor aduaneiro, o II, o IPI, o PIS e a Cofins. Por isso cada ponto de ICMS pesa mais do que parece no custo landed. Quando a mercadoria importada é revendida para outro estado, a alíquota interestadual é de 4% (Resolução do Senado 13/2012), também para produto nacional com mais de 40% de conteúdo importado. Os programas estaduais de importação atuam nessas duas etapas: adiam (diferem) o ICMS do desembaraço e reduzem o imposto efetivo na revenda.",
+  "fonte": "Resolução do Senado 13/2012; Sefaz RJ, perguntas frequentes", "link": "https://portal.fazenda.rj.gov.br/icms/resolucao-senado-13-2012-perguntas-frequentes/"},
+ {"id": "sp", "uf": "SP", "titulo": "São Paulo: sem programa amplo de importação",
+  "texto": "SP não tem um programa geral de ICMS para importadoras como SC ou MG. Os benefícios paulistas são pontuais, por produto: por exemplo, redução de base de cálculo do ICMS para máquinas, aparelhos e equipamentos industriais, inclusive na importação (artigo 12 do Anexo II do RICMS), e diferimento na importação de pescados. Vários desses benefícios foram prorrogados só até 31/12/2026 (Decreto 70.589/2026), então vale acompanhar a renovação.",
+  "numeros": "Alíquota interna padrão de SP: 18% para a maioria dos produtos.",
+  "fonte": "Resposta à Consulta Sefaz SP 33793/2026; Decreto SP 70.589/2026", "link": "https://www.legisweb.com.br/legislacao/?id=497644"},
+ {"id": "sc", "uf": "SC", "titulo": "Santa Catarina: TTD 409 e 410",
+  "texto": "É o benefício de importação mais usado do país. O ICMS do desembaraço é diferido e a empresa antecipa só uma parcela; na revenda interestadual, um crédito presumido derruba o imposto efetivo. Exige desembaraço por portos ou aeroportos catarinenses (Itajaí, Navegantes, Itapoá, São Francisco do Sul, Imbituba), despachante de SC, contribuição a fundos estaduais e investimento no estado. O TTD 410 não dá crédito presumido quando a industrialização acontece fora de SC.",
+  "numeros": "Antecipação no desembaraço: 2,6% nos primeiros 36 meses e 1% a partir do 37º. Carga efetiva na venda interestadual (destaque de 4%): 3,0% nos primeiros 36 meses e 1,4% depois.",
+  "condicoes": "Não vale para mercadorias do Decreto SC 2.128/2009 nem para bens usados; pode ser revogado se não houver desembaraço em 6 meses.",
+  "fonte": "Guia TTD 409 2027 (Regência Contabilidade); Consulta COPAT 74/2025", "link": "https://irp.cdn-website.com/66d73fc5/files/uploaded/Ebook+TTD+409+-+Ano+2027+%281%29.pdf"},
+ {"id": "mg", "uf": "MG", "titulo": "Minas Gerais: Corredor de Importação",
+  "texto": "Regime especial (Tratamento Tributário Setorial) concedido por termo de acordo com a Sefaz MG: difere o ICMS da importação de mercadorias para revenda ou industrialização. Desde a Resolução SEF 6.079, de 01/10/2026, o importador mineiro pode pedir o diferimento também com desembaraço fora de MG, cumprindo condições de custo. Isso permite usar Santos ou Viracopos com o benefício mineiro.",
+  "fonte": "Econet; Diário do Comércio; Resolução SEF MG 6.079/2026", "link": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/resolucoes/2026/rr6079_2026.html"},
+ {"id": "es", "uf": "ES", "titulo": "Espírito Santo: COMPETE Atacadista",
+  "texto": "Programa do ES (Lei 10.568/2016) que dá crédito presumido de ICMS a atacadistas e distribuidores instalados no estado. É mais voltado a quem distribui a partir do ES; a Sefaz ES entende que vendas à ordem para outros estados devem ser parcela minoritária das operações.",
+  "fonte": "Sedes ES, Guia de Tributação do Comércio Atacadista; Parecer GETRI 99/2026", "link": "https://sedes.es.gov.br/media/invistanoes/Guia%20Tributa%C3%A7%C3%A3o%20do%20Com%C3%A9rcio%20Atacadista.pdf"},
+ {"id": "reforma", "uf": "Geral", "titulo": "A reforma tributária encerra esses benefícios",
+  "texto": "O ICMS será substituído pelo IBS, cobrado no destino do consumo, o que acaba com a guerra fiscal. Os benefícios de ICMS seguem integrais até 2028 e encolhem junto com o imposto: 90% em 2029, 80% em 2030, 70% em 2031, 60% em 2032. Em 2033 o ICMS deixa de existir. Um fundo da União compensa até 2032 parte dos benefícios convalidados pela LC 160/2017. Na prática, quem muda de estado hoje só pelo ICMS tem cerca de dois anos de benefício cheio e quatro de benefício decrescente.",
+  "fonte": "CNN Brasil; Ministério da Fazenda; Jornal Contábil", "link": "https://www.cnnbrasil.com.br/economia/macroeconomia/reforma-tributaria-saiba-como-sera-o-cronograma-de-implementacao/"}
+]

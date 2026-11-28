@@ -1,0 +1,62 @@
+[
+{
+"ordem": 1,
+"categoria": "Frete marítimo",
+"titulo": "Frete Ásia x costa leste da América do Sul cai 35% em 30 dias",
+"resumo": "Índice chegou a US$ 3.860 por contêiner de 40 pés em 18/11. A Maersk cancelou uma saída de dezembro da Ásia para o Brasil.",
+"uso_cliente": "Janela para fixar rate de Q1 antes da recomposição: blank sailings mostram que os armadores vão tentar segurar o preço.",
+"fonte": "FUP News",
+"data": "2026-11-19",
+"link": "https://fupnews.substack.com/p/frete-cai-3529-em-30-dias"
+},
+{
+"ordem": 2,
+"categoria": "Frete marítimo",
+"titulo": "Maersk corta pela metade a sobretaxa de pico Ásia x Brasil",
+"resumo": "A PSS passou a US$ 500 por contêiner para embarques a partir de 9/11. Os serviços Ásia x costa leste mudam em dezembro.",
+"uso_cliente": "Revise as cotações em aberto: bookings que zarparem depois de 9/11 tendem a entrar na tabela nova.",
+"fonte": "Prensa Mercosur",
+"data": "2026-11-06",
+"link": "https://prensamercosur.org/2026/11/06/brasil-maersk-corta-a-metade-sobretaxa-de-pico-e-alivia-quem-importa-da-asia/"
+},
+{
+"ordem": 3,
+"categoria": "Geopolítica",
+"titulo": "Estreito de Ormuz segue fechado ao tráfego comercial",
+"resumo": "Petroleiros voltaram a ser atingidos. O IMF PortWatch registrou 2 travessias em 15/11, contra cerca de 85 por dia antes da crise.",
+"uso_cliente": "Bunker e seguro de guerra seguem pressionados: surcharges não somem tão cedo, mesmo com o frete base caindo.",
+"fonte": "Straits Daily Brief",
+"data": "2026-11-22",
+"link": "https://straits.live/briefs/2026-11-22"
+},
+{
+"ordem": 4,
+"categoria": "Mercado global",
+"titulo": "Demanda marítima modera; segurança no Oriente Médio piora",
+"resumo": "Novembro começou com demanda mais fraca nas principais rotas de importação, enquanto mais serviços de contêiner voltam ao Mar Vermelho e ao Canal de Suez.",
+"uso_cliente": "Mercado com sobra de capacidade favorece negociação de contrato, mas o risco de rota justifica plano B de roteamento.",
+"fonte": "C.H. Robinson",
+"data": "2026-11-05",
+"link": "https://www.chrobinson.com/pt-br/resources/insights-and-advisories/north-america-freight-insights/nov-2026-freight-market-update/ocean/"
+},
+{
+"ordem": 5,
+"categoria": "Câmbio e juros",
+"titulo": "Copom mantém Selic em 13,75%; dólar acima de R$ 5,58",
+"resumo": "Em 10/11 o dólar fechou a R$ 5,586. O Copom projetou inflação de 4,7% para 2027.",
+"uso_cliente": "Importador com dólar alto e frete caindo vai pedir desconto: venda previsibilidade (contrato, rate fixo), não só preço.",
+"fonte": "Jornal Grande Bahia",
+"data": "2026-11-11",
+"link": "https://jornalgrandebahia.com.br/2026/11/dolar-supera-r-558-copom-mantem-selic-em-1375-e-inflacao-ameaca-economia-brasileira-em-2027/"
+},
+{
+"ordem": 6,
+"categoria": "Câmbio e juros",
+"titulo": "Focus eleva dólar para R$ 5,40 no fim de 2026 e reduz PIB",
+"resumo": "Boletim de 16/11 projeta inflação de 5,11% e crescimento de 1,72% em 2026, quinta semana seguida de corte no PIB.",
+"uso_cliente": "Clientes devem segurar volume no Q1: bom momento para propor consolidação e redução de custo total, não só frete.",
+"fonte": "Jornal Grande Bahia",
+"data": "2026-11-21",
+"link": "https://jornalgrandebahia.com.br/2026/11/mercado-financeiro-reduz-projecao-da-inflacao-e-do-pib-em-2026-e-eleva-estimativa-do-dolar-aponta-banco-central/"
+}
+]

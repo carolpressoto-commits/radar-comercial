@@ -1,0 +1,125 @@
+[
+ {
+  "setor": "Automotivo",
+  "manchete": "Carro importado cresce quase 30% no ano, e a China já é a maior origem",
+  "fatos": [
+   "A produção de outubro foi de 254,5 mil veículos: 2,7% acima de outubro de 2025, mas 5,1% abaixo de setembro.",
+   "As importações de veículos subiram 22,3% em outubro e acumulam alta de 29,5% em 2026.",
+   "As exportações para a Argentina, o principal destino, caíram 36,6% no ano.",
+   "De janeiro a setembro, 434 mil eletrificados foram emplacados; só 72 mil eram nacionais."
+  ],
+  "logistica": "Entra mais carro pronto vindo da Ásia, em navio ro-ro e em contêiner, e sai menos carga por rodovia para a Argentina. As montadoras locais ficam com custo mais apertado e continuam comprando muita peça de fora.",
+  "oportunidade": "Fornecedores de autopeças que trazem componentes da Ásia e da Europa costumam aceitar conversa sobre contrato de rate, consolidação de compras no exterior e sea air para peça que não pode faltar na linha.",
+  "fontes": [
+   {
+    "titulo": "Anfavea: importações sobem 22,3% em outubro (Paraíba Business)",
+    "link": "https://paraibabusiness.com.br/importacoes-de-veiculos-sobem-223-em-outubro-e-exportacoes-caem-283-diz-anfavea/"
+   },
+   {
+    "titulo": "Produção recua em outubro e elétricos ganham espaço (Diário do Comércio)",
+    "link": "https://diariodocomercio.com.br/economia/producao-de-veiculos-no-mercado/"
+   },
+   {
+    "titulo": "Eletrificados nacionais e balança do setor (Movimento Econômico)",
+    "link": "https://movimentoeconomico.com.br/?p=130605"
+   }
+  ]
+ },
+ {
+  "setor": "Industrial",
+  "manchete": "Indústria desacelera; máquinas para infraestrutura são a exceção",
+  "fatos": [
+   "A produção industrial caiu 0,8% de agosto para setembro, quarta queda em cinco meses.",
+   "A indústria de máquinas faturou R$ 23,44 bilhões em setembro e usou 79,5% da capacidade.",
+   "No acumulado do ano, o setor de máquinas ainda está 13,4% abaixo de 2025.",
+   "Em 2026, só infraestrutura e indústria de base aumentaram a compra de máquinas nacionais."
+  ],
+  "logistica": "Com juro alto e pouca demanda, o cliente industrial segura estoque e compra mais perto da hora de usar. Os embarques ficam menores e mais frequentes, cresce o LCL, e o aéreo aparece quando falta uma peça.",
+  "oportunidade": "LCL consolidado, armazenagem com gestão de estoque e carga de projeto para obras de infraestrutura, que é o pedaço da indústria que ainda está comprando.",
+  "fontes": [
+   {
+    "titulo": "Produção da indústria recua 0,8% em setembro (Mercado&Consumo)",
+    "link": "https://mercadoeconsumo.com.br/05/11/2026/economia/producao-da-industria-recua-08-em-setembro-4a-queda-em-cinco-meses/"
+   },
+   {
+    "titulo": "Abimaq: receita do setor em setembro (Tribuna do Sertão)",
+    "link": "https://tribunadosertao.com.br/geral/2026/10/28/1008294-abimaq-receita-liquida-total-do-setor-cresceu-16-em-setembro"
+   },
+   {
+    "titulo": "Receita da indústria de máquinas sobe 1,6% em setembro (Canal Rural)",
+    "link": "https://www.canalrural.com.br/economia/receita-da-industria-de-maquinas-sobe-16-em-setembro-diz-abimaq/"
+   }
+  ]
+ },
+ {
+  "setor": "Consumo",
+  "manchete": "Varejo termina 2026 praticamente parado",
+  "fatos": [
+   "A CNC estima R$ 11,52 bilhões em vendas na Black Friday de 2026, 1,8% acima de 2025.",
+   "A projeção do IBEVAR FIA é de varejo quase sem crescimento na passagem para 2027.",
+   "Farmácias e equipamentos de escritório vendem mais; móveis e vestuário vendem menos."
+  ],
+  "logistica": "A carga do fim de ano já chegou. O próximo aperto é a reposição antes do Ano Novo Chinês. Com margem curta, o varejista pressiona o frete e quer pedidos menores e mais rápidos.",
+  "oportunidade": "Para importadores de cosméticos, alimentos e eletroportáteis: reservar espaço antes do Ano Novo Chinês e juntar fornecedores asiáticos num mesmo embarque para baixar o custo por unidade.",
+  "fontes": [
+   {
+    "titulo": "Black Friday 2026 deve movimentar R$ 11,52 bi, diz CNC (IstoÉ Dinheiro)",
+    "link": "https://istoedinheiro.com.br/?p=3482999"
+   },
+   {
+    "titulo": "Varejo fecha 2026 quase sem crescimento (Times Brasil)",
+    "link": "https://timesbrasil.com.br/empresas-e-negocios/servicos-e-varejo/varejo-fecha-2026-quase-sem-crescimento-projecao-ibevar-fia/"
+   }
+  ]
+ },
+ {
+  "setor": "Hi tech",
+  "manchete": "Importação de chips sobe 51%, mas tarifa e licença dos EUA atrasam data centers",
+  "fatos": [
+   "Segundo a Abinee, o Brasil importou US$ 6,8 bilhões em semicondutores de janeiro a setembro, 51% a mais que em 2025.",
+   "Os EUA passaram a exigir licença para vender chips avançados de IA ao Brasil, o que afeta projetos de data center.",
+   "A Resolução Gecex 852/2026 subiu o imposto de importação de servidores, switches e roteadores para até 25%."
+  ],
+  "logistica": "É carga cara e com prazo curto, que viaja muito de avião. Licença e tarifa nova deixam o cronograma incerto, e o importador passa a precisar de mais planejamento aduaneiro e de armazém alfandegado.",
+  "oportunidade": "Integradores, fabricantes de equipamentos e projetos de data center: aéreo para carga urgente, entreposto aduaneiro e ajuda com classificação fiscal e regimes especiais.",
+  "fontes": [
+   {
+    "titulo": "Restrição dos EUA a chips pode encarecer data centers (Correio da Manhã)",
+    "link": "https://www.correiodamanha.com.br/economia/2026/11/335817-restricao-dos-eua-a-chips-de-ia-pode-encarecer-data-centers-no-brasil-e-desafiar-incentivos-do-redata.html"
+   },
+   {
+    "titulo": "EUA incluem Brasil em lista com restrições para chips (TNH1/Folhapress)",
+    "link": "https://www.tnh1.com.br/noticia/nid/eua-incluem-brasil-em-lista-de-paises-com-restricoes-para-comprar-chips-para-data-centers/"
+   },
+   {
+    "titulo": "Abes: tarifas da Gecex 852/2026 e o Redata (DCD)",
+    "link": "https://www.datacenterdynamics.com/br/not%C3%ADcias/abes-contradi%C3%A7%C3%A3o-entre-resolu%C3%A7%C3%A3o-gecex-n%C2%BA-8522026-e-redata-pode-prejudicar-competitividade-da-economia-digital-brasileira/"
+   }
+  ]
+ },
+ {
+  "setor": "Farmacêutico",
+  "manchete": "Remédio no Brasil ainda depende de insumo importado",
+  "fatos": [
+   "Um censo do setor mostra que, em média, 72,6% dos insumos da indústria farmacêutica brasileira são importados.",
+   "Cerca de 95% do IFA usado no país vem de fora, principalmente da China e da Índia.",
+   "A patente da semaglutida caiu em 2026, e a disputa pelas canetas emagrecedoras deve mudar o volume e o tipo de carga do setor."
+  ],
+  "logistica": "Boa parte da carga exige temperatura controlada (2 a 8 °C), vai de avião e passa por fiscalização rigorosa. A reforma tributária deve encarecer transporte e armazenagem no curto prazo.",
+  "oportunidade": "Importadores de IFA da Índia e da China e laboratórios: aéreo com embalagem térmica, rotas com poucas conexões e monitoramento de temperatura durante a viagem. Antes de oferecer, confirme se o seu parceiro aéreo tem estrutura de cadeia fria.",
+  "fontes": [
+   {
+    "titulo": "Dependência de 72,6% de insumos importados (Futuro da Saúde)",
+    "link": "https://futurodasaude.com.br/?p=52687"
+   },
+   {
+    "titulo": "Potência em genéricos e a semaglutida (Futuro da Saúde)",
+    "link": "https://futurodasaude.com.br/?p=35906"
+   },
+   {
+    "titulo": "Mercado farmacêutico desafia a logística (Mundo Logística)",
+    "link": "https://mundologistica.com.br/noticias/expectativa-alta-mercado-farmaceutico-brasil-desafia-logistica"
+   }
+  ]
+ }
+]

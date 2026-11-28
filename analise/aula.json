@@ -1,0 +1,285 @@
+[
+{
+"setor": "Automotivo",
+"resumo": "A montadora monta; quem fabrica a maior parte do carro são os sistemistas e fornecedores de peças. Por isso a maior parte da importação automotiva de SP é peça e componente, não carro pronto. A linha de montagem trabalha com estoque mínimo, então um atraso de dias pode parar uma fábrica inteira.",
+"cadeia": [
+"Fornecedores de matéria prima e componentes básicos (aço, plástico, eletrônicos), muitas vezes na Ásia e na Europa.",
+"Sistemistas de primeiro nível (Tier 1): entregam módulos prontos para a montadora, como freios, bancos, chicotes elétricos e câmbio. Aptiv, Bosch, Schaeffler, Valeo e ZF são exemplos de nomes desse grupo.",
+"Montadora (OEM): recebe os módulos em sequência e monta o veículo. Em SP, os polos são o ABC, Sorocaba, Vale do Paraíba e a região de Campinas e Piracicaba.",
+"Distribuição: concessionárias no Brasil e exportação, principalmente para a Argentina e o resto da América Latina.",
+"Reposição (aftermarket): peças vendidas para oficinas e lojas depois que o carro já está rodando. É outro cliente, com outra lógica de estoque."
+],
+"por_que_importa": "O Brasil monta muito, mas não fabrica tudo. Eletrônica embarcada, motores de certas plataformas e componentes de alta tecnologia vêm de fora porque a escala local não compensa ou porque a matriz centraliza a produção num país. Com o avanço dos híbridos e elétricos, cresce a importação de baterias, motores elétricos e eletrônica de potência, que quase não têm produção nacional.",
+"modais": "O grosso viaja em contêiner marítimo, em fluxo contínuo e programado (muitas vezes FCL semanal da mesma origem). O aéreo entra quando a linha está para parar: é caro, mas parar a montadora custa muito mais. Carro pronto viaja em navio roll on/roll off (ro ro). Para a Argentina, o rodoviário domina.",
+"incoterms": "Na importação de peças, o comum é FCA ou FOB com o frete contratado pelo comprador no Brasil, muitas vezes por um contrato global negociado pela matriz. Quando a peça vem de outra unidade do mesmo grupo, quem decide o frete pode estar lá fora. Pergunte sempre quem nomeia o agente de carga e se a decisão é local ou global.",
+"sazonalidade": "A produção acompanha o calendário de vendas e as paradas programadas (férias coletivas, geralmente em dezembro e janeiro). O Ano Novo Chinês, entre janeiro e fevereiro, interrompe fornecedores asiáticos por duas a três semanas, então os pedidos se antecipam em dezembro.",
+"regulatorio": "Peças com exigência de certificação Inmetro, regimes como o Drawback (suspende tributos de insumos usados em produtos exportados) e programas de incentivo do setor (hoje o Mover) influenciam onde e como a empresa importa. Não precisa dominar a regra; precisa saber perguntar se o cliente usa algum regime especial, porque isso muda o desembaraço.",
+"dores": [
+"Risco de parada de linha: o estoque costuma cobrir poucos dias, e o custo de uma parada é alto.",
+"Variabilidade de transit time marítimo e rolagem de carga em portos asiáticos.",
+"Custo de frete pressionando margem, porque a montadora repassa pressão de preço ao fornecedor.",
+"Visibilidade: saber onde está cada contêiner para replanejar a produção.",
+"Embalagens retornáveis e racks que precisam voltar para a origem."
+],
+"kpis": [
+{"k": "OTIF", "v": "Percentual de entregas no prazo e completas. É o número que o cliente usa para avaliar o fornecedor."},
+{"k": "Cobertura de estoque", "v": "Quantos dias de produção o estoque aguenta. Quanto menor, maior o risco e maior o valor de um frete confiável."},
+{"k": "Custo de frete emergencial", "v": "Quanto a empresa gasta em aéreo por falha de planejamento. Reduzir isso é um argumento forte."},
+{"k": "Lead time porta a porta", "v": "Do fornecedor até a doca da fábrica, incluindo desembaraço."}
+],
+"perguntas": [
+"Quantos dias de estoque vocês trabalham hoje para as peças importadas?",
+"Quantas vezes no último ano precisaram trocar o marítimo pelo aéreo para não parar a linha?",
+"A decisão do agente de carga é local ou vem de um contrato global da matriz?",
+"Quais origens mais dão dor de cabeça em prazo hoje?",
+"Vocês consolidam fornecedores na origem ou cada um embarca separado?",
+"Como acompanham hoje a posição dos contêineres? Alguém faz isso na mão?",
+"Usam algum regime especial, como Drawback ou entreposto?",
+"O volume vai mudar com novos modelos ou com a produção de híbridos?",
+"Quem participa da escolha do fornecedor de logística: compras, supply chain ou comex?",
+"Quando é o próximo BID ou renovação de contrato?"
+],
+"objecoes": [
+{"o": "Já temos contrato global com outro agente.", "r": "Normal no setor. Contratos globais costumam deixar espaço para spot, emergências e rotas que o titular não cobre bem. Peço para entrar como segunda opção nessas situações e mostrar desempenho."},
+{"o": "Seu preço está acima do atual.", "r": "Vale comparar o custo total: quanto vocês gastaram em aéreo emergencial e em armazenagem por atraso no último ano. Um rate um pouco maior com menos falha costuma sair mais barato no fim."},
+{"o": "Não temos problema com o fornecedor atual.", "r": "Ótimo. A pergunta é se vocês têm alternativa testada se algo der errado. Uma operação piloto pequena garante isso sem risco."},
+{"o": "Isso é decidido pela matriz.", "r": "Entendo. Posso ajudar a montar os números locais de desempenho e custo para vocês levarem à matriz na próxima revisão."},
+{"o": "Agora não é o momento, estamos em redução de custos.", "r": "Justamente por isso: consolidação na origem e planejamento de embarques reduzem custo sem mexer no prazo. Posso trazer uma simulação com os volumes de vocês."}
+],
+"glossario": [
+{"t": "OEM", "d": "A montadora, dona da marca do veículo."},
+{"t": "Tier 1, Tier 2", "d": "Níveis de fornecedores. O Tier 1 entrega direto para a montadora; o Tier 2 fornece para o Tier 1."},
+{"t": "Just in time", "d": "Produção com estoque mínimo, recebendo a peça perto da hora de usar."},
+{"t": "CKD e SKD", "d": "Veículos enviados desmontados (completamente ou parcialmente) para montagem em outro país."},
+{"t": "Milk run", "d": "Coleta programada em vários fornecedores num mesmo roteiro, comum no transporte local até a fábrica."},
+{"t": "Ro ro", "d": "Navio em que os veículos entram e saem rodando, sem contêiner."}
+],
+"frase": "A pergunta que abre a conversa: quantas vezes no último ano vocês trocaram o marítimo pelo aéreo para não parar a linha?"
+},
+{
+"setor": "Industrial",
+"resumo": "É o setor mais amplo do painel: máquinas, equipamentos elétricos, plásticos, borracha, ferramentas e instrumentos. Quem importa aqui é a fábrica que compra máquina para produzir, peça para manter a máquina rodando ou insumo para transformar. A lógica de compra depende muito do investimento da empresa e do juro.",
+"cadeia": [
+"Fabricantes de máquinas e componentes no exterior (Alemanha, Itália, China, Estados Unidos e Japão são origens fortes).",
+"Distribuidores e representantes no Brasil, ou a própria filial do fabricante.",
+"Indústria compradora: usa a máquina na produção ou a peça na manutenção.",
+"Assistência técnica e reposição: peças de manutenção (MRO) com urgência alta quando a máquina para."
+],
+"por_que_importa": "Máquina de alta precisão e componente industrial com tecnologia específica têm pouca produção nacional. Para bens de capital sem similar no Brasil, existe o Ex tarifário, que reduz o imposto de importação. Isso faz muita empresa importar o equipamento em vez de comprar aqui.",
+"modais": "Peças e componentes vão em contêiner (FCL e muito LCL, porque os volumes são menores e frequentes). Máquinas grandes podem exigir contêiner especial (flat rack ou open top) ou carga de projeto (breakbulk), com planejamento de içamento e transporte especial no Brasil. Peça para máquina parada vai de avião.",
+"incoterms": "Varia muito. Máquina grande costuma vir em FOB ou FCA com o comprador cuidando do frete, ou em CIF quando o fabricante oferece o pacote. Instalação e comissionamento às vezes entram no contrato, o que muda quem responde pelo transporte até a fábrica.",
+"sazonalidade": "Menos ligada ao calendário e mais ao ciclo de investimento: orçamento aprovado no começo do ano, entregas concentradas no segundo semestre. Juro alto adia compra de máquina e aumenta a compra de reposição.",
+"regulatorio": "Ex tarifário (redução de imposto para bens de capital sem produção nacional), licenças de importação para alguns produtos e, em plásticos e químicos, regras de carga perigosa. Máquina usada tem regras próprias e mais restritas.",
+"dores": [
+"Máquina parada por falta de peça: custo diário alto e urgência imediata.",
+"Carga fora de padrão: dimensões e peso que exigem equipamento e licença especial no transporte.",
+"Prazo de entrega de projetos atrelado a cronograma de obra ou de instalação.",
+"Compras pequenas e frequentes de várias origens, que encarecem o frete unitário.",
+"Avarias em equipamento caro e sensível."
+],
+"kpis": [
+{"k": "Disponibilidade de máquina", "v": "Tempo em que o equipamento fica rodando. Frete rápido de peça protege esse número."},
+{"k": "Custo de manutenção", "v": "Inclui o frete das peças de reposição. Consolidação reduz."},
+{"k": "Prazo de projeto", "v": "Data em que a máquina precisa estar instalada. Atraso pode gerar multa contratual."},
+{"k": "Avarias e sinistros", "v": "Frequência de dano em transporte, decisiva em carga de alto valor."}
+],
+"perguntas": [
+"Vocês importam mais máquina nova ou peça de reposição?",
+"Quando uma máquina para por falta de peça, quanto tempo leva para a peça chegar?",
+"Têm algum projeto de expansão ou troca de linha previsto para os próximos 12 meses?",
+"Usam Ex tarifário nas compras de equipamento?",
+"Quantos fornecedores no exterior vocês têm e de quais países?",
+"As compras são consolidadas ou cada fornecedor embarca quando fica pronto?",
+"Já tiveram problema com carga fora de padrão ou avaria em equipamento?",
+"Quem cuida do transporte da máquina do porto até a fábrica?",
+"A instalação é feita pelo fabricante? O cronograma depende da chegada?",
+"Como é o processo de cotação: spot a cada embarque ou contrato?"
+],
+"objecoes": [
+{"o": "Nosso volume é pequeno, não interessa a vocês.", "r": "Volume pequeno e frequente é exatamente onde consolidação faz diferença. Juntar fornecedores num mesmo embarque reduz o custo por quilo."},
+{"o": "O fabricante já entrega aqui (CIF).", "r": "No CIF o frete vem embutido no preço e vocês não controlam prazo nem custo real. Vale simular o mesmo embarque em FOB para comparar."},
+{"o": "Não temos projeto novo agora.", "r": "E a reposição? Peça para máquina parada é onde o agente de carga mais faz diferença, e não depende de investimento novo."},
+{"o": "Já tivemos problema com carga especial e não queremos arriscar.", "r": "Por isso o planejamento começa antes: vistoria, plano de içamento e rota definidos antes de embarcar. Posso mostrar como seria o passo a passo."},
+{"o": "Compramos tudo por cotação spot.", "r": "Tudo bem. Peço para entrar na lista de cotação e ser medido por prazo de resposta e custo. Se fizer sentido depois, conversamos sobre um acordo."}
+],
+"glossario": [
+{"t": "Bens de capital (BK)", "d": "Máquinas e equipamentos usados para produzir outros bens."},
+{"t": "Ex tarifário", "d": "Redução temporária do imposto de importação para bens de capital e de informática sem produção nacional."},
+{"t": "MRO", "d": "Manutenção, reparo e operação: peças e materiais que mantêm a fábrica rodando."},
+{"t": "Breakbulk", "d": "Carga solta, fora de contêiner, como máquinas grandes."},
+{"t": "Flat rack e open top", "d": "Contêineres sem laterais ou sem teto, para carga alta ou larga."},
+{"t": "Comissionamento", "d": "Instalação e teste da máquina no local até ela funcionar."}
+],
+"frase": "A pergunta que abre a conversa: quando uma máquina para por falta de peça importada, quantos dias ela fica parada?"
+},
+{
+"setor": "Consumo",
+"resumo": "Bens que chegam ao consumidor final: cosméticos, alimentos, bebidas, eletroportáteis, móveis, vestuário, brinquedos. A importação é puxada pelo calendário do varejo e pela margem, que é apertada. Na exportação, o painel mostra que o segmento é dominado por açúcar e suco de laranja, que seguem outra lógica (commodity agrícola).",
+"cadeia": [
+"Fabricante no exterior (muito na China e no Sudeste Asiático para eletroportáteis e utilidades; Europa e Estados Unidos para cosméticos e alimentos especiais).",
+"Importador: a filial da marca, um distribuidor ou o próprio varejista.",
+"Centro de distribuição no Brasil, onde a carga é armazenada e separada.",
+"Varejo físico e digital, que vende ao consumidor."
+],
+"por_que_importa": "Muita coisa vendida no Brasil é produzida em escala na Ásia, onde o custo é menor. Marcas globais também importam linhas que não fabricam aqui. Câmbio e frete pesam muito no preço final, então o importador acompanha esses dois números de perto.",
+"modais": "Quase tudo em contêiner marítimo, com bastante LCL para importadores menores ou linhas novas. Aéreo só para lançamentos, reposição urgente ou itens de alto valor. Dentro do Brasil, rodoviário do porto para o centro de distribuição.",
+"incoterms": "FOB é comum quando o importador quer controlar o frete. Muitos fornecedores asiáticos vendem em CIF ou CFR, o que tira o controle do importador. Converter CIF em FOB é uma conversa clássica de venda: mostra o custo real do frete e dá previsibilidade.",
+"sazonalidade": "É o setor mais sazonal. A carga para Black Friday e Natal embarca da Ásia entre agosto e outubro. O Ano Novo Chinês (janeiro ou fevereiro) fecha fábricas por semanas, então quem não antecipa pedido fica sem produto em março. Datas como Dia das Mães (maio) e Dia das Crianças (outubro) também puxam embarques.",
+"regulatorio": "Depende do produto: cosméticos e alimentos precisam de regularização na Anvisa (e alimentos de origem animal passam pelo MAPA); brinquedos e muitos eletroportáteis exigem certificação do Inmetro. Produto sem a documentação certa fica parado no porto, gerando armazenagem.",
+"dores": [
+"Perder a data de venda: produto que chega depois da Black Friday vira estoque encalhado.",
+"Margem apertada, sensível a qualquer aumento de frete ou câmbio.",
+"Muitos fornecedores pequenos na Ásia, cada um embarcando separado.",
+"Carga retida no porto por falta de licença ou registro.",
+"Custos de armazenagem e demurrage quando o desembaraço atrasa."
+],
+"kpis": [
+{"k": "Ruptura", "v": "Falta de produto na prateleira. É o que o varejo mais teme."},
+{"k": "Custo landed por unidade", "v": "Preço do produto mais frete, seguro, impostos e despesas até o centro de distribuição, dividido por unidade."},
+{"k": "Giro de estoque", "v": "Quantas vezes o estoque se renova. Produto que chega atrasado derruba o giro."},
+{"k": "Free time e demurrage", "v": "Dias livres para devolver o contêiner e a multa diária depois disso."}
+],
+"perguntas": [
+"Quando vocês colocam os pedidos para o fim de ano? Já estão olhando o Ano Novo Chinês?",
+"Quantos fornecedores na Ásia vocês têm e eles embarcam juntos ou separados?",
+"Vocês compram em FOB ou o fornecedor entrega em CIF?",
+"Já perderam alguma data de venda por atraso de carga?",
+"Quanto gastaram com armazenagem e demurrage no último ano?",
+"Quais produtos precisam de Anvisa ou Inmetro? Já tiveram carga retida?",
+"O centro de distribuição de vocês fica onde? O desembaraço é em Santos ou em porto seco?",
+"Vocês vendem também online? A operação muda no pico?",
+"Quais linhas vão crescer no próximo ano?",
+"Quem decide o agente de carga: comex, compras ou supply chain?"
+],
+"objecoes": [
+{"o": "O fornecedor já cuida do frete.", "r": "No CIF o frete está no preço do produto e vocês não sabem quanto pagam. Posso simular o mesmo embarque em FOB para comparar o custo real."},
+{"o": "Frete é commodity, o mais barato ganha.", "r": "No pico de fim de ano, o mais barato muitas vezes é o que rola a carga. Espaço garantido no navio vale mais que alguns dólares por contêiner."},
+{"o": "Nosso volume é baixo.", "r": "Consolidação de fornecedores na origem foi feita para isso: vários embarques pequenos viram um só, com custo menor."},
+{"o": "Já fechamos o planejamento do ano.", "r": "Ótimo, então sabemos o que vem. Posso cotar desde já os embarques do pico para garantir espaço e preço."},
+{"o": "Tivemos problema com outro agente e não queremos trocar agora.", "r": "Entendo. Uma operação piloto com um fornecedor só, fora do pico, mostra o serviço sem risco para vocês."}
+],
+"glossario": [
+{"t": "Custo landed", "d": "Custo total do produto colocado no armazém: preço, frete, seguro, impostos e despesas."},
+{"t": "LCL", "d": "Carga fracionada, que divide o contêiner com outros importadores."},
+{"t": "Buyer's consolidation", "d": "Consolidação, na origem, das mercadorias de vários fornecedores de um mesmo comprador."},
+{"t": "Ruptura", "d": "Falta do produto para venda."},
+{"t": "Demurrage", "d": "Multa por ficar com o contêiner além do prazo livre."},
+{"t": "Porto seco", "d": "Recinto alfandegado no interior, onde a carga pode ser desembaraçada longe do porto."}
+],
+"frase": "A pergunta que abre a conversa: os pedidos para antes do Ano Novo Chinês já saíram?"
+},
+{
+"setor": "Hi tech",
+"resumo": "Chips, computadores, celulares, equipamentos de rede e partes. É carga de alto valor por quilo, que viaja muito de avião, tem risco alto de roubo no transporte rodoviário e ciclos de produto curtos. A região de Campinas, Jundiaí e Barueri concentra boa parte dessa importação em SP.",
+"cadeia": [
+"Fabricantes de semicondutores e componentes (Taiwan, Coreia do Sul, China, Estados Unidos).",
+"Montadores e fabricantes contratados (EMS) que produzem placas e equipamentos, na Ásia, no México ou no Brasil.",
+"Fábricas no Brasil que montam computadores, celulares e equipamentos usando componentes importados, muitas com incentivo fiscal.",
+"Distribuidores e integradores, que vendem para empresas, operadoras e data centers.",
+"Varejo, para produtos de consumo."
+],
+"por_que_importa": "O Brasil quase não fabrica chips. Mesmo o que é montado aqui depende de componentes importados. A demanda por data centers e redes faz crescer a importação de servidores e equipamentos de rede, que estão sujeitos a mudanças de tarifa e a controles de exportação de outros países.",
+"modais": "Aéreo predomina para componentes e produtos de alto valor, porque o custo do frete é pequeno perto do valor da carga e o prazo importa. Produtos acabados de menor valor e volumes grandes podem ir de navio. No Brasil, o transporte rodoviário exige escolta, rastreamento e seguro reforçado.",
+"incoterms": "FCA no aeroporto de origem é muito comum, com o importador escolhendo o agente. Grandes fabricantes globais costumam ter contratos regionais. Distribuidores menores às vezes compram em CPT ou CIP, com o fornecedor cuidando do frete.",
+"sazonalidade": "Lançamentos de produtos e fim de ano puxam o consumo. O mercado corporativo segue orçamentos de TI e projetos de data center. A disponibilidade de chips no mundo afeta prazos de forma imprevisível.",
+"regulatorio": "Equipamentos de telecomunicação precisam de homologação da Anatel. Incentivos como a Lei de Informática e o Processo Produtivo Básico (PPB) definem o que é fabricado aqui. Ex tarifário também vale para bens de informática sem produção nacional. Mudanças de tarifa, como a Resolução Gecex 852/2026, e controles de exportação dos Estados Unidos afetam prazo e custo.",
+"dores": [
+"Roubo de carga no transporte rodoviário em SP.",
+"Prazo curto e janelas de lançamento que não podem atrasar.",
+"Mudanças de tarifa e de regras de exportação na origem.",
+"Seguro caro e exigências de segurança da seguradora.",
+"Classificação fiscal complexa, com risco de multa."
+],
+"kpis": [
+{"k": "Lead time aéreo porta a porta", "v": "Do fornecedor até o armazém, incluindo desembaraço em Viracopos ou Guarulhos."},
+{"k": "Índice de sinistro", "v": "Roubos e avarias. Define o custo do seguro."},
+{"k": "Prazo de liberação aduaneira", "v": "Dias entre a chegada e a liberação. Classificação correta reduz."},
+{"k": "Custo de frete sobre valor da carga", "v": "Em hi tech costuma ser baixo, o que deixa espaço para vender serviço e segurança, não só preço."}
+],
+"perguntas": [
+"Quanto do volume de vocês vem de avião e quanto de navio?",
+"Desembaraçam em Viracopos, Guarulhos ou outro aeroporto?",
+"Como fazem a segurança no trecho do aeroporto até o armazém?",
+"Já tiveram sinistro ou roubo de carga? Como a seguradora reagiu?",
+"Vocês têm algum incentivo, como Lei de Informática, PPB ou Ex tarifário?",
+"A mudança de tarifa em servidores e equipamentos de rede afetou algum projeto?",
+"Algum produto depende de licença de exportação na origem?",
+"Há lançamentos previstos para o próximo semestre?",
+"O frete é decidido aqui ou por contrato regional?",
+"Usam entreposto aduaneiro para manter estoque sem pagar imposto antes da venda?"
+],
+"objecoes": [
+{"o": "Nosso contrato é regional.", "r": "Contratos regionais costumam deixar de fora urgências e rotas específicas. Posso ficar como alternativa para esses casos e no trecho rodoviário no Brasil."},
+{"o": "Aéreo está caro.", "r": "Em hi tech o frete costuma ser uma fração pequena do valor da carga. O que pesa é atraso e sinistro. Vale olhar o custo total, incluindo seguro e risco."},
+{"o": "Segurança é com a transportadora.", "r": "A segurança precisa ser planejada do aeroporto ao armazém: horário de retirada, rastreamento, escolta. Quando isso está integrado ao frete internacional, há menos pontos de falha."},
+{"o": "Não sabemos ainda como fica a tarifa nova.", "r": "Justamente: entreposto aduaneiro e planejamento de classificação ajudam a atravessar a mudança. Posso trazer um especialista em aduana para uma conversa."},
+{"o": "Estamos satisfeitos.", "r": "Ótimo. Proponho uma cotação para o próximo lançamento, só para vocês terem uma referência de prazo e preço."}
+],
+"glossario": [
+{"t": "EMS", "d": "Empresa que fabrica eletrônicos sob contrato para outras marcas."},
+{"t": "PPB", "d": "Processo Produtivo Básico: etapas mínimas de fabricação no Brasil para ter incentivo fiscal."},
+{"t": "Homologação Anatel", "d": "Aprovação obrigatória para vender equipamentos de telecomunicação no Brasil."},
+{"t": "Entreposto aduaneiro", "d": "Armazém onde a mercadoria importada fica com impostos suspensos até ser vendida."},
+{"t": "Valor por quilo", "d": "Valor da carga dividido pelo peso. Quanto maior, mais faz sentido o aéreo."},
+{"t": "Controle de exportação", "d": "Regras do país de origem que exigem licença para vender certos produtos a outros países."}
+],
+"frase": "A pergunta que abre a conversa: como vocês protegem a carga no trecho entre o aeroporto e o armazém?"
+},
+{
+"setor": "Farmacêutico",
+"resumo": "No painel, o farmacêutico é o capítulo 30: medicamentos prontos, vacinas e derivados de sangue. O insumo farmacêutico ativo (IFA), que vem principalmente da China e da Índia, entra no capítulo 29 de químicos e não aparece nesse número. É carga regulada, muitas vezes com temperatura controlada, e quem compra exige processos bem documentados.",
+"cadeia": [
+"Produtores de IFA e excipientes (China e Índia concentram o IFA; Europa e Estados Unidos produzem moléculas mais complexas).",
+"Laboratórios fabricantes, no Brasil ou no exterior, que transformam o IFA em medicamento.",
+"Importadores: filiais de multinacionais que trazem medicamentos prontos, vacinas e biológicos.",
+"Distribuidores e operadores logísticos com armazém autorizado pela Anvisa.",
+"Farmácias, hospitais e o governo (compras públicas de vacinas e medicamentos)."
+],
+"por_que_importa": "Medicamentos de alta complexidade, vacinas e biológicos são produzidos em poucos lugares do mundo. Multinacionais concentram a fabricação em alguns países e distribuem a partir deles. Por isso Estados Unidos, Alemanha, Itália e Suíça aparecem como principais origens do medicamento pronto importado por SP.",
+"modais": "Aéreo predomina para medicamentos de alto valor e produtos com temperatura controlada, com embalagens térmicas ou contêineres refrigerados aéreos. Marítimo refrigerado (reefer) é usado para volumes maiores e produtos mais estáveis. Viracopos e Guarulhos têm áreas próprias para carga farmacêutica.",
+"incoterms": "Multinacionais costumam usar FCA ou contratos globais com operadores especializados. Em compras públicas, o fornecedor pode entregar com frete incluso. A responsabilidade pela temperatura ao longo do caminho precisa estar clara no contrato.",
+"sazonalidade": "Vacinas seguem calendários de campanha (a da gripe, por exemplo, concentra entregas no começo do ano). O resto é relativamente estável, com picos ligados a lançamentos e a compras governamentais.",
+"regulatorio": "A empresa precisa de autorização da Anvisa para importar, e a importação passa por anuência da Anvisa. Também são exigidas boas práticas de armazenagem e distribuição, registro de temperatura durante todo o trajeto e rastreabilidade. Uma excursão de temperatura pode invalidar o lote inteiro.",
+"dores": [
+"Excursão de temperatura que inutiliza o lote.",
+"Atrasos na anuência da Anvisa e no desembaraço.",
+"Conexões longas em aeroportos sem estrutura de frio.",
+"Exigência de documentação e auditoria dos fornecedores de logística.",
+"Custo alto de embalagens térmicas e de espaço refrigerado."
+],
+"kpis": [
+{"k": "Excursões de temperatura", "v": "Quantas vezes a carga saiu da faixa permitida. A meta é zero."},
+{"k": "Tempo de liberação", "v": "Dias entre a chegada e a liberação pela Anvisa e pela Receita."},
+{"k": "Conformidade de auditoria", "v": "Resultado das auditorias que o cliente faz nos fornecedores de logística."},
+{"k": "Perdas de produto", "v": "Valor descartado por avaria ou temperatura."}
+],
+"perguntas": [
+"Quais produtos de vocês precisam de temperatura controlada e em qual faixa?",
+"Já tiveram alguma excursão de temperatura? O que aconteceu com o lote?",
+"Quanto tempo leva hoje a anuência da Anvisa nos seus processos?",
+"Vocês exigem auditoria dos fornecedores de logística? Quais certificações pedem?",
+"Desembaraçam em Viracopos ou em Guarulhos?",
+"Usam embalagem térmica passiva, ativa ou contêiner refrigerado?",
+"Importam também IFA? De onde?",
+"Têm vendas para o governo? Como funciona a logística nesses casos?",
+"Há lançamentos ou novos produtos biológicos previstos?",
+"Quem aprova um novo fornecedor de logística: qualidade, supply chain ou comex?"
+],
+"objecoes": [
+{"o": "Só trabalhamos com operador certificado para farma.", "r": "Correto e esperado. Posso apresentar as certificações e a estrutura de frio disponíveis e passar pela auditoria de vocês antes de qualquer embarque."},
+{"o": "Não podemos arriscar trocar fornecedor.", "r": "Concordo que o risco é alto. Por isso a proposta começa com produtos de temperatura ambiente ou uma rota secundária, para vocês avaliarem o serviço com segurança."},
+{"o": "O preço está acima do atual.", "r": "Em farma, uma única excursão de temperatura pode custar mais que um ano de diferença de frete. Vale comparar histórico de perdas e prazos, não só a tarifa."},
+{"o": "A matriz define os fornecedores.", "r": "Entendo. Posso preparar os dados locais de desempenho para a próxima revisão global e me colocar como opção para rotas fora do contrato."},
+{"o": "A Anvisa é o gargalo, não o frete.", "r": "Parte do atraso vem de documentação incompleta na chegada. Um agente que confere a documentação antes do embarque reduz o tempo de anuência."}
+],
+"glossario": [
+{"t": "IFA", "d": "Insumo farmacêutico ativo: a substância que produz o efeito do medicamento."},
+{"t": "Cadeia fria", "d": "Transporte e armazenagem com temperatura controlada do início ao fim."},
+{"t": "Excursão de temperatura", "d": "Momento em que a carga sai da faixa de temperatura permitida."},
+{"t": "Anuência da Anvisa", "d": "Autorização da Anvisa exigida no processo de importação de produtos sob vigilância sanitária."},
+{"t": "Biológicos", "d": "Medicamentos produzidos a partir de organismos vivos, como vacinas e anticorpos."},
+{"t": "Embalagem passiva e ativa", "d": "Passiva mantém a temperatura com gelo ou material isolante; ativa usa energia para refrigerar."}
+],
+"frase": "A pergunta que abre a conversa: quando foi a última excursão de temperatura que vocês tiveram e o que custou?"
+}
+]

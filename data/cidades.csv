@@ -1,0 +1,494 @@
+cidade,regiao,regiao_imediata
+Adamantina,Presidente Prudente,Adamantina - Lucélia
+Aguaí,Campinas,São João da Boa Vista
+Agudos,Bauru,Bauru
+Alambari,Sorocaba,Itapetininga
+Alfredo Marcondes,Presidente Prudente,Presidente Prudente
+Altair,São José do Rio Preto,São José do Rio Preto
+Altinópolis,Ribeirão Preto,Ribeirão Preto
+Alto Alegre,Araçatuba,Birigui - Penápolis
+Alumínio,Sorocaba,Sorocaba
+Alvinlândia,Marília,Marília
+Americana,Campinas,Campinas
+Amparo,Campinas,Amparo
+Américo Brasiliense,Araraquara,Araraquara
+Américo de Campos,São José do Rio Preto,Votuporanga
+Analândia,Campinas,Rio Claro
+Andradina,Araçatuba,Andradina
+Angatuba,Sorocaba,Itapetininga
+Anhembi,Bauru,Botucatu
+Anhumas,Presidente Prudente,Presidente Prudente
+Aparecida,São José dos Campos,Guaratinguetá
+Apiaí,Sorocaba,Itapeva
+Araraquara,Araraquara,Araraquara
+Araras,Campinas,Araras
+Araçariguama,Sorocaba,Sorocaba
+Araçatuba,Araçatuba,Araçatuba
+Araçoiaba da Serra,Sorocaba,Sorocaba
+Areiópolis,Bauru,Botucatu
+Ariranha,São José do Rio Preto,Catanduva
+Artur Nogueira,Campinas,Campinas
+Arujá,São Paulo,São Paulo
+Assis,Marília,Assis
+Atibaia,Campinas,Bragança Paulista
+Auriflama,Araçatuba,Araçatuba
+Avanhandava,Araçatuba,Birigui - Penápolis
+Avaré,Sorocaba,Avaré
+Avaí,Bauru,Bauru
+Bady Bassitt,São José do Rio Preto,São José do Rio Preto
+Balbinos,Bauru,Bauru
+Bananal,São José dos Campos,Cruzeiro
+Bariri,Bauru,Jaú
+Barra Bonita,Bauru,Jaú
+Barra do Chapéu,Sorocaba,Itapeva
+Barretos,Ribeirão Preto,Barretos
+Barrinha,Ribeirão Preto,Ribeirão Preto
+Barueri,São Paulo,São Paulo
+Bastos,Marília,Tupã
+Batatais,Ribeirão Preto,Ribeirão Preto
+Bauru,Bauru,Bauru
+Bebedouro,Ribeirão Preto,Barretos
+Bento de Abreu,Araçatuba,Araçatuba
+Bernardino de Campos,Marília,Ourinhos
+Bertioga,São Paulo,Santos
+Bilac,Araçatuba,Birigui - Penápolis
+Birigui,Araçatuba,Birigui - Penápolis
+Biritiba Mirim,São Paulo,São Paulo
+Bocaina,Bauru,Jaú
+Bofete,Bauru,Botucatu
+Boituva,Sorocaba,Sorocaba
+Bom Jesus dos Perdões,Campinas,Bragança Paulista
+Boracéia,Bauru,Jaú
+Borborema,Araraquara,Araraquara
+Borá,Marília,Assis
+Botucatu,Bauru,Botucatu
+Bragança Paulista,Campinas,Bragança Paulista
+Brejo Alegre,Araçatuba,Birigui - Penápolis
+Brodowski,Ribeirão Preto,Ribeirão Preto
+Brotas,Bauru,Jaú
+Buri,Sorocaba,Itapeva
+Buritama,Araçatuba,Birigui - Penápolis
+Bálsamo,São José do Rio Preto,São José do Rio Preto
+Cabreúva,Campinas,Jundiaí
+Cachoeira Paulista,São José dos Campos,Cruzeiro
+Caconde,Campinas,São José do Rio Pardo - Mococa
+Cafelândia,Bauru,Lins
+Caiabu,Presidente Prudente,Presidente Prudente
+Caieiras,São Paulo,São Paulo
+Cajamar,São Paulo,São Paulo
+Cajati,Sorocaba,Registro
+Cajobi,Ribeirão Preto,Barretos
+Cajuru,Ribeirão Preto,Ribeirão Preto
+Campina do Monte Alegre,Sorocaba,Itapetininga
+Campinas,Campinas,Campinas
+Campo Limpo Paulista,Campinas,Jundiaí
+Campos Novos Paulista,Marília,Marília
+Campos do Jordão,São José dos Campos,Taubaté - Pindamonhangaba
+Cananéia,Sorocaba,Registro
+Canas,São José dos Campos,Guaratinguetá
+Canitar,Marília,Ourinhos
+Capela do Alto,Sorocaba,Sorocaba
+Capivari,Campinas,Piracicaba
+Capão Bonito,Sorocaba,Itapeva
+Caraguatatuba,São José dos Campos,Caraguatatuba - Ubatuba - São Sebastião
+Carapicuíba,São Paulo,São Paulo
+Cardoso,São José do Rio Preto,Votuporanga
+Casa Branca,Campinas,São João da Boa Vista
+Catanduva,São José do Rio Preto,Catanduva
+Catiguá,São José do Rio Preto,Catanduva
+Caçapava,São José dos Campos,São José dos Campos
+Cedral,São José do Rio Preto,São José do Rio Preto
+Cerqueira César,Sorocaba,Avaré
+Cerquilho,Sorocaba,Sorocaba
+Cesário Lange,Sorocaba,Tatuí
+Charqueada,Campinas,Piracicaba
+Chavantes,Marília,Ourinhos
+Clementina,Araçatuba,Birigui - Penápolis
+Colina,Ribeirão Preto,Barretos
+Colômbia,Ribeirão Preto,Barretos
+Conchal,Campinas,Araras
+Conchas,Bauru,Botucatu
+Cordeirópolis,Campinas,Limeira
+Coroados,Araçatuba,Birigui - Penápolis
+Corumbataí,Campinas,Rio Claro
+Cosmorama,São José do Rio Preto,Votuporanga
+Cosmópolis,Campinas,Campinas
+Cotia,São Paulo,São Paulo
+Cravinhos,Ribeirão Preto,Ribeirão Preto
+Cristais Paulista,Ribeirão Preto,Franca
+Cruzeiro,São José dos Campos,Cruzeiro
+Cubatão,São Paulo,Santos
+Cunha,São José dos Campos,Guaratinguetá
+Cândido Mota,Marília,Assis
+Descalvado,Araraquara,São Carlos
+Diadema,São Paulo,São Paulo
+Divinolândia,Campinas,São José do Rio Pardo - Mococa
+Dobrada,Araraquara,Araraquara
+Dois Córregos,Bauru,Jaú
+Dolcinópolis,São José do Rio Preto,Jales
+Dourado,Araraquara,São Carlos
+Dracena,Presidente Prudente,Dracena
+Duartina,Bauru,Bauru
+Dumont,Ribeirão Preto,Ribeirão Preto
+Echaporã,Marília,Marília
+Eldorado,Sorocaba,Registro
+Elias Fausto,Campinas,Campinas
+Elisiário,São José do Rio Preto,Catanduva
+Embu das Artes,São Paulo,São Paulo
+Embu-Guaçu,São Paulo,São Paulo
+Engenheiro Coelho,Campinas,Limeira
+Espírito Santo do Pinhal,Campinas,São João da Boa Vista
+Estiva Gerbi,Campinas,Mogi Guaçu
+Estrela d'Oeste,São José do Rio Preto,Fernandópolis
+Fartura,Marília,Piraju
+Fernando Prestes,São José do Rio Preto,Catanduva
+Fernandópolis,São José do Rio Preto,Fernandópolis
+Ferraz de Vasconcelos,São Paulo,São Paulo
+Franca,Ribeirão Preto,Franca
+Francisco Morato,São Paulo,São Paulo
+Franco da Rocha,São Paulo,São Paulo
+Garça,Marília,Marília
+Gavião Peixoto,Araraquara,Araraquara
+Getulina,Marília,Marília
+Glicério,Araçatuba,Birigui - Penápolis
+Guaiçara,Bauru,Lins
+Guapiaçu,São José do Rio Preto,São José do Rio Preto
+Guaraci,Ribeirão Preto,Barretos
+Guararapes,Araçatuba,Araçatuba
+Guararema,São Paulo,São Paulo
+Guaratinguetá,São José dos Campos,Guaratinguetá
+Guareí,Sorocaba,Itapetininga
+Guariba,Ribeirão Preto,Ribeirão Preto
+Guarujá,São Paulo,Santos
+Guarulhos,São Paulo,São Paulo
+Guará,Ribeirão Preto,Ituverava
+Guatapará,Ribeirão Preto,Ribeirão Preto
+Guaíra,Ribeirão Preto,Barretos
+Gália,Marília,Marília
+Holambra,Campinas,Campinas
+Hortolândia,Campinas,Campinas
+Iacanga,Bauru,Bauru
+Iacri,Marília,Tupã
+Ibaté,Araraquara,São Carlos
+Ibirarema,Marília,Ourinhos
+Ibirá,São José do Rio Preto,São José do Rio Preto
+Ibitinga,Araraquara,Araraquara
+Ibiúna,Sorocaba,Sorocaba
+Igarapava,Ribeirão Preto,Ituverava
+Igaratá,São José dos Campos,São José dos Campos
+Igaraçu do Tietê,Bauru,Jaú
+Ilha Comprida,Sorocaba,Registro
+Ilha Solteira,Araçatuba,Andradina
+Ilhabela,São José dos Campos,Caraguatatuba - Ubatuba - São Sebastião
+Indaiatuba,Campinas,Campinas
+Indiana,Presidente Prudente,Presidente Prudente
+Ipaussu,Marília,Ourinhos
+Iperó,Sorocaba,Sorocaba
+Ipeúna,Campinas,Rio Claro
+Ipiguá,São José do Rio Preto,São José do Rio Preto
+Iracemápolis,Campinas,Limeira
+Irapuru,Presidente Prudente,Dracena
+Irapuã,São José do Rio Preto,São José do Rio Preto
+Itaberá,Sorocaba,Itapeva
+Itajobi,São José do Rio Preto,Catanduva
+Itaju,Bauru,Jaú
+Itanhaém,São Paulo,Santos
+Itapecerica da Serra,São Paulo,São Paulo
+Itapetininga,Sorocaba,Itapetininga
+Itapeva,Sorocaba,Itapeva
+Itapevi,São Paulo,São Paulo
+Itapira,Campinas,Mogi Guaçu
+Itaporanga,Sorocaba,Itapeva
+Itapuí,Bauru,Jaú
+Itaquaquecetuba,São Paulo,São Paulo
+Itararé,Sorocaba,Itapeva
+Itariri,São Paulo,Santos
+Itatiba,Campinas,Jundiaí
+Itaí,Sorocaba,Avaré
+Itirapina,Araraquara,São Carlos
+Itirapuã,Ribeirão Preto,Franca
+Itobi,Campinas,São José do Rio Pardo - Mococa
+Itu,Sorocaba,Sorocaba
+Itupeva,Campinas,Jundiaí
+Ituverava,Ribeirão Preto,Ituverava
+Itápolis,Araraquara,Araraquara
+Jaborandi,Ribeirão Preto,Barretos
+Jaboticabal,Ribeirão Preto,Ribeirão Preto
+Jacareí,São José dos Campos,São José dos Campos
+Jaci,São José do Rio Preto,São José do Rio Preto
+Jacupiranga,Sorocaba,Registro
+Jaguariúna,Campinas,Campinas
+Jales,São José do Rio Preto,Jales
+Jambeiro,São José dos Campos,São José dos Campos
+Jandira,São Paulo,São Paulo
+Jardinópolis,Ribeirão Preto,Ribeirão Preto
+Jarinu,Campinas,Jundiaí
+Jaú,Bauru,Jaú
+Jeriquara,Ribeirão Preto,Franca
+José Bonifácio,São José do Rio Preto,São José do Rio Preto
+Jundiaí,Campinas,Jundiaí
+Junqueirópolis,Presidente Prudente,Dracena
+Juquitiba,São Paulo,São Paulo
+Laranjal Paulista,Campinas,Piracicaba
+Lavrinhas,São José dos Campos,Cruzeiro
+Leme,Campinas,Araras
+Lençóis Paulista,Bauru,Bauru
+Limeira,Campinas,Limeira
+Lindóia,Campinas,Amparo
+Lins,Bauru,Lins
+Lorena,São José dos Campos,Guaratinguetá
+Louveira,Campinas,Jundiaí
+Lucélia,Presidente Prudente,Adamantina - Lucélia
+Luís Antônio,Ribeirão Preto,Ribeirão Preto
+Macatuba,Bauru,Bauru
+Macedônia,São José do Rio Preto,Fernandópolis
+Mairinque,Sorocaba,Sorocaba
+Mairiporã,São Paulo,São Paulo
+Manduri,Sorocaba,Avaré
+Maracaí,Marília,Assis
+Marapoama,São José do Rio Preto,Catanduva
+Martinópolis,Presidente Prudente,Presidente Prudente
+Marília,Marília,Marília
+Matão,Araraquara,Araraquara
+Mauá,São Paulo,São Paulo
+Mendonça,São José do Rio Preto,São José do Rio Preto
+Meridiano,São José do Rio Preto,Fernandópolis
+Miguelópolis,Ribeirão Preto,Ituverava
+Mineiros do Tietê,Bauru,Jaú
+Miracatu,Sorocaba,Registro
+Mirandópolis,Araçatuba,Andradina
+Mirante do Paranapanema,Presidente Prudente,Presidente Prudente
+Mirassol,São José do Rio Preto,São José do Rio Preto
+Mirassolândia,São José do Rio Preto,São José do Rio Preto
+Mococa,Campinas,São José do Rio Pardo - Mococa
+Mogi Guaçu,Campinas,Mogi Guaçu
+Mogi Mirim,Campinas,Mogi Guaçu
+Mogi das Cruzes,São Paulo,São Paulo
+Mongaguá,São Paulo,Santos
+Monte Alegre do Sul,Campinas,Amparo
+Monte Alto,Ribeirão Preto,Ribeirão Preto
+Monte Aprazível,São José do Rio Preto,São José do Rio Preto
+Monte Azul Paulista,Ribeirão Preto,Barretos
+Monte Mor,Campinas,Campinas
+Monções,Araçatuba,Araçatuba
+Morro Agudo,Ribeirão Preto,São Joaquim da Barra ¿ Orlândia
+Morungaba,Campinas,Jundiaí
+Motuca,Araraquara,Araraquara
+Narandiba,Presidente Prudente,Presidente Prudente
+Nazaré Paulista,Campinas,Bragança Paulista
+Neves Paulista,São José do Rio Preto,São José do Rio Preto
+Nova Aliança,São José do Rio Preto,São José do Rio Preto
+Nova Campina,Sorocaba,Itapeva
+Nova Europa,Araraquara,Araraquara
+Nova Granada,São José do Rio Preto,São José do Rio Preto
+Nova Independência,Araçatuba,Andradina
+Nova Odessa,Campinas,Campinas
+Novo Horizonte,São José do Rio Preto,São José do Rio Preto
+Nuporanga,Ribeirão Preto,São Joaquim da Barra ¿ Orlândia
+Olímpia,Ribeirão Preto,Barretos
+Onda Verde,São José do Rio Preto,São José do Rio Preto
+Oriente,Marília,Marília
+Orindiúva,São José do Rio Preto,São José do Rio Preto
+Orlândia,Ribeirão Preto,São Joaquim da Barra ¿ Orlândia
+Osasco,São Paulo,São Paulo
+Oscar Bressane,Marília,Marília
+Osvaldo Cruz,Presidente Prudente,Adamantina - Lucélia
+Ourinhos,Marília,Ourinhos
+Ouro Verde,Presidente Prudente,Dracena
+Ouroeste,São José do Rio Preto,Fernandópolis
+Palestina,São José do Rio Preto,São José do Rio Preto
+Palmital,Marília,Assis
+Panorama,Presidente Prudente,Dracena
+Paraguaçu Paulista,Marília,Assis
+Paraibuna,São José dos Campos,São José dos Campos
+Paranapanema,Sorocaba,Avaré
+Parapuã,Marília,Tupã
+Paraíso,São José do Rio Preto,Catanduva
+Pardinho,Bauru,Botucatu
+Pariquera-Açu,Sorocaba,Registro
+Patrocínio Paulista,Ribeirão Preto,Franca
+Paulicéia,Presidente Prudente,Dracena
+Paulínia,Campinas,Campinas
+Pederneiras,Bauru,Bauru
+Pedra Bela,Campinas,Bragança Paulista
+Pedregulho,Ribeirão Preto,Franca
+Pedreira,Campinas,Campinas
+Pedrinhas Paulista,Marília,Assis
+Penápolis,Araçatuba,Birigui - Penápolis
+Pereira Barreto,Araçatuba,Andradina
+Pereiras,Sorocaba,Tatuí
+Peruíbe,São Paulo,Santos
+Piacatu,Araçatuba,Birigui - Penápolis
+Piedade,Sorocaba,Sorocaba
+Pilar do Sul,Sorocaba,Sorocaba
+Pindamonhangaba,São José dos Campos,Taubaté - Pindamonhangaba
+Pindorama,São José do Rio Preto,Catanduva
+Pinhalzinho,Campinas,Bragança Paulista
+Piquete,São José dos Campos,Guaratinguetá
+Piracaia,Campinas,Bragança Paulista
+Piracicaba,Campinas,Piracicaba
+Piraju,Marília,Piraju
+Pirangi,São José do Rio Preto,Catanduva
+Pirapora do Bom Jesus,São Paulo,São Paulo
+Pirapozinho,Presidente Prudente,Presidente Prudente
+Pirassununga,Araraquara,São Carlos
+Piratininga,Bauru,Bauru
+Pitangueiras,Ribeirão Preto,Ribeirão Preto
+Planalto,São José do Rio Preto,São José do Rio Preto
+Poloni,São José do Rio Preto,São José do Rio Preto
+Pompéia,Marília,Marília
+Pontal,Ribeirão Preto,Ribeirão Preto
+Pontes Gestal,São José do Rio Preto,Votuporanga
+Porto Feliz,Sorocaba,Sorocaba
+Porto Ferreira,Araraquara,São Carlos
+Potim,São José dos Campos,Guaratinguetá
+Potirendaba,São José do Rio Preto,São José do Rio Preto
+Poá,São Paulo,São Paulo
+Pradópolis,Ribeirão Preto,Ribeirão Preto
+Praia Grande,São Paulo,Santos
+Pratânia,Bauru,Botucatu
+Presidente Bernardes,Presidente Prudente,Presidente Prudente
+Presidente Epitácio,Presidente Prudente,Presidente Epitácio-Presidente Venceslau
+Presidente Prudente,Presidente Prudente,Presidente Prudente
+Presidente Venceslau,Presidente Prudente,Presidente Epitácio-Presidente Venceslau
+Promissão,Bauru,Lins
+Quadra,Sorocaba,Tatuí
+Quatá,Presidente Prudente,Presidente Prudente
+Queiroz,Marília,Tupã
+Queluz,São José dos Campos,Cruzeiro
+Quintana,Marília,Marília
+Rafard,Campinas,Piracicaba
+Rancharia,Presidente Prudente,Presidente Prudente
+Redenção da Serra,São José dos Campos,Taubaté - Pindamonhangaba
+Regente Feijó,Presidente Prudente,Presidente Prudente
+Registro,Sorocaba,Registro
+Restinga,Ribeirão Preto,Franca
+Ribeirão Bonito,Araraquara,São Carlos
+Ribeirão Branco,Sorocaba,Itapeva
+Ribeirão Corrente,Ribeirão Preto,Franca
+Ribeirão Pires,São Paulo,São Paulo
+Ribeirão Preto,Ribeirão Preto,Ribeirão Preto
+Ribeirão do Sul,Marília,Ourinhos
+Rifaina,Ribeirão Preto,Franca
+Rinópolis,Marília,Tupã
+Rio Claro,Campinas,Rio Claro
+Rio Grande da Serra,São Paulo,São Paulo
+Rio das Pedras,Campinas,Piracicaba
+Riolândia,São José do Rio Preto,Votuporanga
+Rosana,Presidente Prudente,Presidente Prudente
+Roseira,São José dos Campos,Guaratinguetá
+Rubinéia,São José do Rio Preto,Santa Fé do Sul
+Rubiácea,Araçatuba,Araçatuba
+Sales,São José do Rio Preto,São José do Rio Preto
+Sales Oliveira,Ribeirão Preto,São Joaquim da Barra ¿ Orlândia
+Salesópolis,São Paulo,São Paulo
+Saltinho,Campinas,Piracicaba
+Salto,Sorocaba,Sorocaba
+Salto Grande,Marília,Ourinhos
+Salto de Pirapora,Sorocaba,Sorocaba
+Santa Adélia,São José do Rio Preto,Catanduva
+Santa Albertina,São José do Rio Preto,Jales
+Santa Branca,São José dos Campos,São José dos Campos
+Santa Bárbara d'Oeste,Campinas,Campinas
+Santa Clara d'Oeste,São José do Rio Preto,Santa Fé do Sul
+Santa Cruz da Conceição,Campinas,Araras
+Santa Cruz da Esperança,Ribeirão Preto,Ribeirão Preto
+Santa Cruz das Palmeiras,Campinas,São João da Boa Vista
+Santa Cruz do Rio Pardo,Marília,Ourinhos
+Santa Fé do Sul,São José do Rio Preto,Santa Fé do Sul
+Santa Gertrudes,Campinas,Rio Claro
+Santa Isabel,São Paulo,São Paulo
+Santa Lúcia,Araraquara,Araraquara
+Santa Maria da Serra,Campinas,Piracicaba
+Santa Rita d'Oeste,São José do Rio Preto,Santa Fé do Sul
+Santa Rita do Passa Quatro,Araraquara,São Carlos
+Santa Rosa de Viterbo,Ribeirão Preto,Ribeirão Preto
+Santana de Parnaíba,São Paulo,São Paulo
+Santo Anastácio,Presidente Prudente,Presidente Prudente
+Santo André,São Paulo,São Paulo
+Santo Antônio da Alegria,Ribeirão Preto,Ribeirão Preto
+Santo Antônio de Posse,Campinas,Campinas
+Santo Antônio do Aracanguá,Araçatuba,Araçatuba
+Santo Antônio do Jardim,Campinas,São João da Boa Vista
+Santos,São Paulo,Santos
+Sarapuí,Sorocaba,Sorocaba
+Sarutaiá,Marília,Piraju
+Sebastianópolis do Sul,São José do Rio Preto,Votuporanga
+Serra Negra,Campinas,Amparo
+Serrana,Ribeirão Preto,Ribeirão Preto
+Sertãozinho,Ribeirão Preto,Ribeirão Preto
+Sete Barras,Sorocaba,Registro
+Socorro,Campinas,Bragança Paulista
+Sorocaba,Sorocaba,Sorocaba
+Sud Mennucci,Araçatuba,Andradina
+Sumaré,Campinas,Campinas
+Suzano,São Paulo,São Paulo
+São Bento do Sapucaí,São José dos Campos,Taubaté - Pindamonhangaba
+São Bernardo do Campo,São Paulo,São Paulo
+São Caetano do Sul,São Paulo,São Paulo
+São Carlos,Araraquara,São Carlos
+São Joaquim da Barra,Ribeirão Preto,São Joaquim da Barra ¿ Orlândia
+São José do Rio Pardo,Campinas,São José do Rio Pardo - Mococa
+São José do Rio Preto,São José do Rio Preto,São José do Rio Preto
+São José dos Campos,São José dos Campos,São José dos Campos
+São João da Boa Vista,Campinas,São João da Boa Vista
+São Lourenço da Serra,São Paulo,São Paulo
+São Manuel,Bauru,Botucatu
+São Miguel Arcanjo,Sorocaba,Itapetininga
+São Paulo,São Paulo,São Paulo
+São Pedro,Campinas,Piracicaba
+São Pedro do Turvo,Marília,Ourinhos
+São Roque,Sorocaba,Sorocaba
+São Sebastião,São José dos Campos,Caraguatatuba - Ubatuba - São Sebastião
+São Sebastião da Grama,Campinas,São José do Rio Pardo - Mococa
+São Simão,Ribeirão Preto,Ribeirão Preto
+São Vicente,São Paulo,Santos
+Tabatinga,Araraquara,Araraquara
+Taboão da Serra,São Paulo,São Paulo
+Taciba,Presidente Prudente,Presidente Prudente
+Taguaí,Sorocaba,Avaré
+Taiaçu,Ribeirão Preto,Barretos
+Taiúva,Ribeirão Preto,Barretos
+Tambaú,Campinas,São João da Boa Vista
+Tanabi,São José do Rio Preto,São José do Rio Preto
+Tapiratiba,Campinas,São José do Rio Pardo - Mococa
+Tapiraí,Sorocaba,Sorocaba
+Taquaritinga,Araraquara,Araraquara
+Taquarituba,Sorocaba,Avaré
+Taquarivaí,Sorocaba,Itapeva
+Tarabai,Presidente Prudente,Presidente Prudente
+Tarumã,Marília,Assis
+Tatuí,Sorocaba,Tatuí
+Taubaté,São José dos Campos,Taubaté - Pindamonhangaba
+Terra Roxa,Ribeirão Preto,Barretos
+Tietê,Sorocaba,Sorocaba
+Torre de Pedra,Sorocaba,Tatuí
+Torrinha,Bauru,Jaú
+Tremembé,São José dos Campos,Taubaté - Pindamonhangaba
+Tuiuti,Campinas,Bragança Paulista
+Tupi Paulista,Presidente Prudente,Dracena
+Tupã,Marília,Tupã
+Ubarana,São José do Rio Preto,São José do Rio Preto
+Ubatuba,São José dos Campos,Caraguatatuba - Ubatuba - São Sebastião
+Ubirajara,Bauru,Bauru
+Uchoa,São José do Rio Preto,São José do Rio Preto
+Urupês,São José do Rio Preto,São José do Rio Preto
+Urânia,São José do Rio Preto,Jales
+Valentim Gentil,São José do Rio Preto,Votuporanga
+Valinhos,Campinas,Campinas
+Valparaíso,Araçatuba,Araçatuba
+Vargem,Campinas,Bragança Paulista
+Vargem Grande Paulista,São Paulo,São Paulo
+Vargem Grande do Sul,Campinas,São João da Boa Vista
+Vera Cruz,Marília,Marília
+Vinhedo,Campinas,Campinas
+Viradouro,Ribeirão Preto,Barretos
+Vista Alegre do Alto,São José do Rio Preto,Catanduva
+Votorantim,Sorocaba,Sorocaba
+Votuporanga,São José do Rio Preto,Votuporanga
+Várzea Paulista,Campinas,Jundiaí
+Águas da Prata,Campinas,São João da Boa Vista
+Águas de Lindóia,Campinas,Amparo
+Águas de Santa Bárbara,Sorocaba,Avaré
+Águas de São Pedro,Campinas,Piracicaba
+Álvares Machado,Presidente Prudente,Presidente Prudente

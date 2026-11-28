@@ -1,0 +1,32 @@
+[
+ {
+  "chave": "CRESCIMENTO|São Paulo|3004|Farmacêutico",
+  "contexto": "Boom das canetas GLP-1 (Ozempic, Mounjaro): importação desses medicamentos subiu mais de 85% de jan a jul de 2026; EUA aparece entre as origens principais, ligado à tirzepatida.",
+  "fonte": "Times Brasil",
+  "link": "https://timesbrasil.com.br/brasil/importacoes-de-medicamentos-ligados-as-canetas-emagrecedoras-avancam-85-no-brasil/"
+ },
+ {
+  "chave": "CRESCIMENTO|Atibaia|8542|Hi tech",
+  "contexto": "Zilia Technologies (ex SMART Modular) anunciou R$ 650 mi de investimento, com ampliação da fábrica de Atibaia e nova linha de chips de memória para exportação em parceria com a Longsys.",
+  "fonte": "Baguete",
+  "link": "https://www.baguete.com.br/noticias/zilia-anuncia-investimento-de-r-650-mi-no-brasil"
+ },
+ {
+  "chave": "ACELERAÇÃO|Atibaia||Hi tech",
+  "contexto": "Zilia Technologies (ex SMART Modular) anunciou R$ 650 mi de investimento, com ampliação da fábrica de Atibaia e nova linha de chips de memória para exportação em parceria com a Longsys.",
+  "fonte": "Baguete",
+  "link": "https://www.baguete.com.br/noticias/zilia-anuncia-investimento-de-r-650-mi-no-brasil"
+ },
+ {
+  "chave": "CARGA NOVA|Iracemápolis|8703|Automotivo",
+  "contexto": "Fábrica da GWM (antiga Mercedes) em operação desde ago/2025; a montadora trouxe lotes do Haval feitos na China enquanto a linha local ganhava ritmo e prevê fechar 2026 com 32 mil veículos produzidos.",
+  "fonte": "GWM Brasil",
+  "link": "https://www.gwmmotors.com.br/pt/media-center/news/2026/um-ano-apos-inauguracao-fabrica-da-gwm-em-iracemapolis-consolida-operacao-industrial-e-impulsiona-crescimento-da-marca-no-brasil"
+ },
+ {
+  "chave": "NOVA ORIGEM|Iracemápolis|8703|Automotivo",
+  "contexto": "Fábrica da GWM (antiga Mercedes) em operação desde ago/2025; a montadora trouxe lotes do Haval feitos na China enquanto a linha local ganhava ritmo e prevê fechar 2026 com 32 mil veículos produzidos.",
+  "fonte": "GWM Brasil",
+  "link": "https://www.gwmmotors.com.br/pt/media-center/news/2026/um-ano-apos-inauguracao-fabrica-da-gwm-em-iracemapolis-consolida-operacao-industrial-e-impulsiona-crescimento-da-marca-no-brasil"
+ }
+]

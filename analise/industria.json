@@ -1,0 +1,871 @@
+{
+ "atualizado": "2026-11-24",
+ "nota": "Elos e tendências: pesquisa do Radar com fontes públicas (lista em cada setor). Empresas de cada elo: Receita Federal (CNPJ ativos de médio e grande porte em SP), pela atividade principal (CNAE). As ligações entre elos mostram como a cadeia funciona, não contratos entre empresas específicas.",
+ "setores": [
+  {
+   "setor": "Automotivo",
+   "visual": "carro",
+   "lead": "Do aço ao carro na concessionária: a montadora compra sistemas prontos dos Tier 1, que compram componentes dos Tier 2, que dependem de insumos e processos dos Tier 3. Cada elo importa em momentos diferentes.",
+   "elos": [
+    {
+     "id": "t3",
+     "nome": "Tier 3",
+     "sub": "Insumos e processos",
+     "desc": "Fundição, aço, alumínio, arames e laminados que viram peça bruta.",
+     "produtos": "Peças fundidas, ligas de alumínio, arames, chapas e laminados plásticos",
+     "importa": "Ligas especiais, resinas, aço de qualidade automotiva",
+     "cnae": [
+      "2451",
+      "2452",
+      "2441",
+      "2424",
+      "2221"
+     ]
+    },
+    {
+     "id": "t2",
+     "nome": "Tier 2",
+     "sub": "Componentes",
+     "desc": "Usinagem, estampagem, borracha, plástico técnico, rolamentos, chicotes e eletrônicos que vão dentro dos sistemas.",
+     "produtos": "Peças usinadas e estampadas, vedações, rolamentos, cabos, placas eletrônicas",
+     "importa": "Semicondutores, rolamentos, conectores, moldes e ferramentas",
+     "cnae": [
+      "2539",
+      "2532",
+      "2219",
+      "2229",
+      "2815",
+      "2733",
+      "2610"
+     ]
+    },
+    {
+     "id": "t1",
+     "nome": "Tier 1",
+     "sub": "Sistemistas",
+     "desc": "Entregam sistemas completos direto na linha da montadora: motor, transmissão, freios, direção, eletrônica, bancos e pneus.",
+     "produtos": "Sistemas de motor, transmissão, freio, direção e suspensão, módulos eletrônicos, bancos, pneus",
+     "importa": "Módulos eletrônicos, turbos, componentes de motor e câmbio, sensores",
+     "cnae": [
+      "2941",
+      "2942",
+      "2943",
+      "2944",
+      "2945",
+      "2949",
+      "2211"
+     ]
+    },
+    {
+     "id": "oem",
+     "nome": "OEM",
+     "sub": "Montadoras e implementadores",
+     "desc": "Montam o veículo e definem quem fornece. Implementadores transformam o chassi em caminhão de carga, baú ou ônibus.",
+     "produtos": "Automóveis, comerciais leves, caminhões, ônibus, carrocerias",
+     "importa": "Kits CKD e SKD, motores, baterias, eletrônica embarcada, veículos prontos",
+     "cnae": [
+      "2910",
+      "2920",
+      "2930"
+     ]
+    },
+    {
+     "id": "rep",
+     "nome": "Reposição",
+     "sub": "Aftermarket",
+     "desc": "Distribuidores de peças e recondicionadores que abastecem oficinas e lojas para a frota em circulação.",
+     "produtos": "Peças de reposição, motores recondicionados, acessórios",
+     "importa": "Peças de reposição em grande variedade, muito LCL e aéreo de urgência",
+     "cnae": [
+      "4530",
+      "2950"
+     ]
+    }
+   ],
+   "ligacoes": [
+    [
+     "t3",
+     "t2",
+     "peça bruta e matéria-prima"
+    ],
+    [
+     "t2",
+     "t1",
+     "componentes"
+    ],
+    [
+     "t1",
+     "oem",
+     "sistemas no just in time"
+    ],
+    [
+     "oem",
+     "rep",
+     "peças originais"
+    ],
+    [
+     "t1",
+     "rep",
+     "peças de reposição"
+    ]
+   ],
+   "hotspots": [
+    [
+     "t1",
+     "motor",
+     0.2,
+     0.53
+    ],
+    [
+     "t1",
+     "freios e pneus",
+     0.24,
+     0.8
+    ],
+    [
+     "t1",
+     "direção",
+     0.37,
+     0.6
+    ],
+    [
+     "t1",
+     "eletrônica",
+     0.46,
+     0.42
+    ],
+    [
+     "t1",
+     "bancos",
+     0.58,
+     0.52
+    ],
+    [
+     "oem",
+     "carroceria",
+     0.68,
+     0.3
+    ],
+    [
+     "t1",
+     "transmissão",
+     0.5,
+     0.75
+    ]
+   ],
+   "tendencias": {
+    "tecnologia": [
+     "Eletrificação ganhou escala com produção local: BYD em Camaçari (BA) e GWM em Iracemápolis (SP) operam desde 2025 e os eletrificados passaram de 150 mil emplacamentos no primeiro semestre de 2026.",
+     "O elo fraco é a cadeia do elétrico: baterias, motores elétricos e eletrônica de potência ainda vêm quase todos de fora.",
+     "Software e eletrônica embarcada pesam cada vez mais no valor do carro; IA entra em projeto, qualidade de linha e diagnóstico."
+    ],
+    "geopolitica": [
+     "Imposto de importação de eletrificados chegou a 35% em julho de 2026, com cota de US$ 463 milhões para kits SKD e CKD renovada pelo governo.",
+     "China já forneceu 26,9% das autopeças importadas em agosto de 2026; de janeiro a agosto foram US$ 3,78 bilhões, alta de 31%.",
+     "Programa Mover amarra incentivo a eficiência, eletrificação e conteúdo local."
+    ],
+    "concorrentes": [
+     "Cerca de 15 marcas chinesas devem estar no Brasil até o fim de 2026; Omoda e Jaecoo e GAC confirmaram produção local.",
+     "Montadoras chinesas consultam autopeças brasileiras, mas o preço ainda trava; tendem a trazer fornecedores da própria cadeia.",
+     "Consolidação dos Tier 2 e Tier 3, menores e familiares, é vista como inevitável pelo Sindipeças."
+    ],
+    "crescendo": [
+     "Híbridos e elétricos",
+     "Eletrônica embarcada e sensores",
+     "Reposição para frota mais velha",
+     "Peças importadas da China"
+    ],
+    "declinando": [
+     "Componentes exclusivos de motor a combustão no longo prazo",
+     "Fornecedor local sem escala ou tecnologia"
+    ],
+    "perspectivas": {
+     "3": "Disputa entre importação chinesa e produção local; mais kits CKD e SKD entrando por Santos e Paranaguá e mais LCL de peças.",
+     "5": "Parte relevante da produção local eletrificada; pressão para localizar baterias e eletrônica de potência, ou o déficit em peças cresce.",
+     "10": "Cadeia reorganizada em torno de plataformas elétricas e híbridas a etanol; a reposição de veículos a combustão segue grande por causa da frota."
+    },
+    "frete": [
+     "Montadoras e sistemistas importam no just in time: valorizam confiabilidade de schedule, armazém alfandegado perto da fábrica e plano de contingência aéreo.",
+     "Peças chinesas e kits CKD são volume regular de FCL; reposição gera LCL e aéreo de urgência (AOG automotivo)."
+    ]
+   },
+   "fontes": [
+    [
+     "AutoData, comércio exterior (fev 2026)",
+     "https://www.autodata.com.br/revistas/flipbook/429-2026-02/27/"
+    ],
+    [
+     "Vrum/ABVE, eletrificados 2026",
+     "https://www.vrum.com.br/mercado/2026/09/7507555-producao-local-consolida-avanco-de-veiculos-eletrificados-no-brasil-em-2026.html"
+    ],
+    [
+     "eixos, cota de importação",
+     "https://eixos.com.br/politica/governo-renova-cota-de-importacao-de-veiculos-eletricos-e-anfavea-promete-ir-a-justica/"
+    ],
+    [
+     "Autopeças da China (set 2026)",
+     "https://www.despachantedok.com.br/blog/?p=38133"
+    ],
+    [
+     "Datamar, Abipeças",
+     "https://datamarnews.com/?p=71013"
+    ],
+    [
+     "AutoData, Sindipeças Perspectivas 2027",
+     "https://www.autodata.com.br/?p=140453"
+    ],
+    [
+     "eixos, cadeia de eletrificados",
+     "https://eixos.com.br/newsletters/dialogos-da-transicao/brasil-precisa-correr-atras-da-cadeia-de-valor-de-eletrificados/"
+    ]
+   ]
+  },
+  {
+   "setor": "Farmacêutico",
+   "visual": "capsula",
+   "lead": "O remédio nasce no princípio ativo (IFA), quase todo importado da China e da Índia, ganha forma na fábrica, vai para a distribuidora e chega à farmácia e ao hospital.",
+   "elos": [
+    {
+     "id": "ifa",
+     "nome": "IFA",
+     "sub": "Farmoquímicos",
+     "desc": "Produzem o insumo farmacêutico ativo, a molécula que faz o remédio funcionar. O Brasil produz entre 150 e 160 IFAs e importa a maior parte do resto.",
+     "produtos": "Princípios ativos e intermediários",
+     "importa": "IFAs e intermediários da China e da Índia, solventes e reagentes",
+     "cnae": [
+      "2110"
+     ]
+    },
+    {
+     "id": "emb",
+     "nome": "Embalagem",
+     "sub": "Insumos de forma e embalagem",
+     "desc": "Frascos, blísteres e embalagens primárias que precisam de padrão sanitário.",
+     "produtos": "Frascos, tampas, blísteres, embalagens plásticas",
+     "importa": "Resinas, filmes, vidro farmacêutico",
+     "cnae": [
+      "2222"
+     ]
+    },
+    {
+     "id": "hum",
+     "nome": "Laboratórios",
+     "sub": "Medicamentos de uso humano",
+     "desc": "Formulam, produzem e registram o remédio na Anvisa: genéricos, similares, referência e biológicos.",
+     "produtos": "Comprimidos, injetáveis, canetas, biológicos e biossimilares",
+     "importa": "IFA, excipientes, biológicos prontos, equipamentos; carga com temperatura controlada",
+     "cnae": [
+      "2121",
+      "2123"
+     ]
+    },
+    {
+     "id": "vet",
+     "nome": "Saúde animal",
+     "sub": "Uso veterinário",
+     "desc": "Medicamentos e vacinas para pets e para o agro, com cadeia parecida com a humana.",
+     "produtos": "Antiparasitários, vacinas, antibióticos veterinários",
+     "importa": "IFA veterinário e vacinas",
+     "cnae": [
+      "2122"
+     ]
+    },
+    {
+     "id": "dist",
+     "nome": "Distribuição",
+     "sub": "Atacado e importadores",
+     "desc": "Distribuidoras e importadoras que abastecem farmácias, hospitais e governo.",
+     "produtos": "Medicamentos acabados, linha hospitalar",
+     "importa": "Medicamento acabado importado, biológicos, produtos de alto valor",
+     "cnae": [
+      "4644"
+     ]
+    }
+   ],
+   "ligacoes": [
+    [
+     "ifa",
+     "hum",
+     "princípio ativo"
+    ],
+    [
+     "ifa",
+     "vet",
+     "princípio ativo"
+    ],
+    [
+     "emb",
+     "hum",
+     "embalagem primária"
+    ],
+    [
+     "hum",
+     "dist",
+     "medicamento acabado"
+    ],
+    [
+     "vet",
+     "dist",
+     "medicamento veterinário"
+    ]
+   ],
+   "tendencias": {
+    "tecnologia": [
+     "Canetas GLP-1: a patente da semaglutida caiu em 20 de março de 2026; a Anvisa aprovou a semaglutida sintética da EMS (Ozivy) em maio e o primeiro genérico em agosto.",
+     "Biológicos e biossimilares crescem e exigem cadeia fria de ponta a ponta.",
+     "46% das empresas citam IA e aprendizado de máquina como tendência relevante (censo Sindusfarma e Datafolha)."
+    ],
+    "geopolitica": [
+     "A dependência média de IFA importado é de 72,6% entre as fábricas instaladas no país (Sindusfarma); a China responde por mais de 40% da produção global de IFAs.",
+     "Governo prepara lista de IFAs prioritários e aproximação com a Índia para reduzir a dependência.",
+     "Conflitos e mudanças de rota encarecem o frete aéreo de IFAs vindos da Ásia."
+    ],
+    "concorrentes": [
+     "Corrida nacional pelo GLP-1: EMS, Germed, Biolab com Sandoz, Biomm e Cimed.",
+     "O Brasil já fabrica cerca de 70% dos remédios que consome; os laboratórios nacionais buscam subir de genéricos para inovação.",
+     "Redes de farmácia e atacarejos abrindo farmácias próprias pressionam a distribuição."
+    ],
+    "crescendo": [
+     "Canetas GLP-1 e obesidade",
+     "Biossimilares e biológicos",
+     "Saúde animal (pets)",
+     "IFA nacional em nichos"
+    ],
+    "declinando": [
+     "Margem de genéricos antigos muito disputados",
+     "Dependência de um único país de origem para o IFA"
+    ],
+    "perspectivas": {
+     "3": "Volume alto de IFA e insumos de GLP-1 entrando por aéreo; disputa de preço nas canetas após os genéricos.",
+     "5": "Mais biossimilares produzidos ou embalados aqui; exigência maior de cadeia fria validada (GDP) nos fornecedores logísticos.",
+     "10": "Algum avanço de IFA nacional em moléculas estratégicas, mas a Ásia segue como origem principal."
+    },
+    "frete": [
+     "Carga farma é aérea, de alto valor e com temperatura controlada (2 a 8 °C ou 15 a 25 °C): certificação CEIV Pharma e GDP abrem porta.",
+     "IFA da Índia e da China tem picos antes de lançamentos e de compras públicas; plano de contingência e rastreio de temperatura pesam mais que o preço do kg."
+    ]
+   },
+   "fontes": [
+    [
+     "Futuro da Saúde, censo Sindusfarma",
+     "https://futurodasaude.com.br/?p=52687"
+    ],
+    [
+     "Valor Setorial Saúde 2026 (Abiquifi)",
+     "https://cristalia.com.br/arquivos/728/RevistavalorSetorialSaude_2026.pdf"
+    ],
+    [
+     "CFF, genérico de semaglutida",
+     "https://site.cff.org.br/noticia/Noticias-gerais/17/08/2026/anvisa-aprova-primeiro-generico-de-semaglutida-em-caneta-no-brasil"
+    ],
+    [
+     "Meio & Mensagem, canetas",
+     "https://www.meioemensagem.com.br/marketing/brasil-ganha-novas-marcas-de-canetas-emagrecedoras"
+    ],
+    [
+     "Times Brasil, Brasil 2030 saúde",
+     "https://timesbrasil.com.br/brasil/brasil-2030-executivos-alertam-para-dependencia-de-ifas-corrida-por-glp-1-e-foco-na-experiencia-do-paciente/"
+    ],
+    [
+     "ICTQ, IFA nacional",
+     "https://ictq.com.br/industria-farmaceutica/4514-producao-nacional-de-ifas-avanca-e-reacende-esperanca-de-autonomia-para-o-brasil"
+    ]
+   ]
+  },
+  {
+   "setor": "Hi tech",
+   "visual": "placa",
+   "lead": "Chips e componentes chegam da Ásia, são montados em computadores, servidores, celulares e equipamentos de rede e saem pelos distribuidores para empresas, varejo e data centers.",
+   "elos": [
+    {
+     "id": "comp",
+     "nome": "Componentes",
+     "sub": "Semicondutores e eletrônicos",
+     "desc": "Fabricam e encapsulam componentes: chips, memórias, placas e módulos.",
+     "produtos": "Semicondutores, memórias, placas montadas, módulos",
+     "importa": "Wafers, chips, memórias, componentes passivos",
+     "cnae": [
+      "2610"
+     ]
+    },
+    {
+     "id": "cabo",
+     "nome": "Conexão",
+     "sub": "Cabos e conectores",
+     "desc": "Fios, cabos e conectores que ligam equipamentos e data centers.",
+     "produtos": "Cabos de dados e energia, fibra, conectores",
+     "importa": "Fibra óptica, conectores, cobre trabalhado",
+     "cnae": [
+      "2733"
+     ]
+    },
+    {
+     "id": "eqp",
+     "nome": "Equipamentos",
+     "sub": "Montadoras de eletrônicos (EMS)",
+     "desc": "Montam computadores, servidores, periféricos, celulares, telecom e áudio e vídeo, muitas vezes para marcas globais.",
+     "produtos": "Notebooks, servidores, celulares, roteadores, TVs, periféricos",
+     "importa": "Kits de componentes, placas, telas, baterias",
+     "cnae": [
+      "2621",
+      "2622",
+      "2631",
+      "2632",
+      "2640"
+     ]
+    },
+    {
+     "id": "dist",
+     "nome": "Distribuição",
+     "sub": "Atacado de TI e componentes",
+     "desc": "Distribuidores e importadores que levam equipamento e componente até revendas, integradores e empresas.",
+     "produtos": "Equipamento de TI pronto, componentes, peças de reposição",
+     "importa": "Produto acabado da Ásia e dos EUA, muito aéreo",
+     "cnae": [
+      "4651",
+      "4652"
+     ]
+    }
+   ],
+   "ligacoes": [
+    [
+     "comp",
+     "eqp",
+     "chips e placas"
+    ],
+    [
+     "cabo",
+     "eqp",
+     "conexão"
+    ],
+    [
+     "eqp",
+     "dist",
+     "equipamento pronto"
+    ],
+    [
+     "comp",
+     "dist",
+     "componentes avulsos"
+    ]
+   ],
+   "tendencias": {
+    "tecnologia": [
+     "A demanda global por IA encareceu memórias e componentes: 47% das indústrias eletroeletrônicas relatavam pressão de custo em abril de 2026 (Abinee).",
+     "Data centers para IA puxam servidores, armazenamento, rede e energia.",
+     "O Brasil importou US$ 6,8 bilhões em semicondutores de janeiro a setembro de 2026, alta de 51% (Abinee)."
+    ],
+    "geopolitica": [
+     "Redata (Lei 15.504, de 15 de setembro de 2026) suspende por cinco anos II, PIS/Cofins e IPI na compra de equipamentos para data centers.",
+     "Ao mesmo tempo, a Resolução Gecex 852/2026 subiu o imposto de importação de servidores e equipamentos para até 25%.",
+     "Os EUA passaram a exigir licença para exportar chips avançados de IA ao Brasil (novembro de 2026)."
+    ],
+    "concorrentes": [
+     "Hyperscalers e operadores de data center (próprios ou colocation) viram compradores diretos de infraestrutura.",
+     "Montadoras de eletrônicos ampliam linhas de servidores no país para atender o Redata com conteúdo local.",
+     "Marketplaces e importação direta disputam o varejo de eletrônicos."
+    ],
+    "crescendo": [
+     "Servidores e infraestrutura de data center",
+     "Memórias e semicondutores",
+     "Equipamentos de rede e fibra",
+     "Energia e refrigeração para data center"
+    ],
+    "declinando": [
+     "Eletrônicos de consumo de baixo valor feitos aqui sem escala",
+     "Produtos dependentes de chips com licença restrita"
+    ],
+    "perspectivas": {
+     "3": "Ondas de importação de servidores e componentes para data centers; volatilidade de preço e prazo de memórias.",
+     "5": "Polos de data center no Sudeste e no Nordeste; mais montagem local de servidores para cumprir conteúdo nacional.",
+     "10": "O Brasil como hub de processamento na América Latina, se energia e regra tributária se mantiverem estáveis."
+    },
+    "frete": [
+     "Equipamento de TI é aéreo de alto valor e alto risco de roubo: segurança, seguro e escolta no rodoviário pesam.",
+     "Projetos de data center geram cargas de projeto (racks, geradores, chillers) com janela rígida: project cargo e entrega técnica."
+    ]
+   },
+   "fontes": [
+    [
+     "Correio da Manhã, chips de IA e Redata",
+     "https://www.correiodamanha.com.br/economia/2026/11/amp/335817-restricao-dos-eua-a-chips-de-ia-pode-encarecer-data-centers-no-brasil-e-desafiar-incentivos-do-redata.html"
+    ],
+    [
+     "Startups, Lei 15.504",
+     "https://startups.com.br/negocios/lula-sanciona-redata-e-cria-regime-fiscal-para-data-centers-no-brasil/"
+    ],
+    [
+     "Teletime, Abes e Gecex 852",
+     "https://teletime.com.br/06/02/2026/abes-incoerencia-governo-redata/"
+    ],
+    [
+     "Teletime, pressão de custos",
+     "https://teletime.com.br/22/04/2026/industria-sente-pressao-de-custos-e-preve-impacto-no-preco-de-eletronicos/"
+    ],
+    [
+     "Abinee, desempenho 2025",
+     "https://www.abinee.org.br/wp-content/uploads/2026/04/aval2025a.pdf"
+    ]
+   ]
+  },
+  {
+   "setor": "Consumo",
+   "visual": "gondola",
+   "lead": "Matéria-prima do campo e embalagem entram na fábrica de alimentos, higiene, beleza e moda; o atacado distribui e o varejo coloca na gôndola. Margem apertada e muitos SKUs.",
+   "elos": [
+    {
+     "id": "agro",
+     "nome": "Matérias-primas",
+     "sub": "Agro e primeira transformação",
+     "desc": "Frigoríficos, café, açúcar e outros insumos do campo já beneficiados.",
+     "produtos": "Carnes, café, açúcar, polpas",
+     "importa": "Pouco; exporta muito. Importa aditivos, aromas e cacau",
+     "cnae": [
+      "1011",
+      "1012",
+      "1013",
+      "1081",
+      "1071"
+     ]
+    },
+    {
+     "id": "emb",
+     "nome": "Embalagens",
+     "sub": "Plástico e metal",
+     "desc": "Embalagens plásticas e metálicas que definem custo e prateleira.",
+     "produtos": "Frascos, potes, filmes, latas",
+     "importa": "Resinas, filmes especiais, folhas metálicas",
+     "cnae": [
+      "2222",
+      "2591"
+     ]
+    },
+    {
+     "id": "ali",
+     "nome": "Alimentos e bebidas",
+     "sub": "Fabricantes",
+     "desc": "Laticínios, panificação, chocolates, massas, temperos, sucos, água e pet food.",
+     "produtos": "Alimentos industrializados, bebidas, pet food",
+     "importa": "Cacau, aromas, ingredientes funcionais, maquinário de linha",
+     "cnae": [
+      "1052",
+      "1091",
+      "1093",
+      "1094",
+      "1095",
+      "1099",
+      "1033",
+      "1121",
+      "1066"
+     ]
+    },
+    {
+     "id": "hpc",
+     "nome": "Higiene e beleza",
+     "sub": "HPC",
+     "desc": "Cosméticos, perfumaria e limpeza, com forte uso de insumos importados.",
+     "produtos": "Cosméticos, perfumes, limpeza",
+     "importa": "Fragrâncias, ativos, embalagens premium, produtos acabados",
+     "cnae": [
+      "2063",
+      "2062"
+     ]
+    },
+    {
+     "id": "moda",
+     "nome": "Moda e casa",
+     "sub": "Têxtil, vestuário e calçados",
+     "desc": "Tecidos, malhas, confecção e calçados.",
+     "produtos": "Roupas, calçados, cama e banho",
+     "importa": "Fios, tecidos, aviamentos, peças prontas da Ásia",
+     "cnae": [
+      "1412",
+      "1411",
+      "1531",
+      "1330",
+      "1323"
+     ]
+    },
+    {
+     "id": "atac",
+     "nome": "Atacado",
+     "sub": "Distribuição e importadores",
+     "desc": "Atacadistas e importadores de alimentos, café, cosméticos, vestuário e eletroportáteis.",
+     "produtos": "Mix completo para o varejo",
+     "importa": "Produto acabado: eletroportáteis, cosméticos, vestuário, alimentos importados",
+     "cnae": [
+      "4639",
+      "4637",
+      "4646",
+      "4642",
+      "4649",
+      "4641",
+      "4643"
+     ]
+    }
+   ],
+   "ligacoes": [
+    [
+     "agro",
+     "ali",
+     "matéria-prima"
+    ],
+    [
+     "emb",
+     "ali",
+     "embalagem"
+    ],
+    [
+     "emb",
+     "hpc",
+     "embalagem"
+    ],
+    [
+     "ali",
+     "atac",
+     "produto"
+    ],
+    [
+     "hpc",
+     "atac",
+     "produto"
+    ],
+    [
+     "moda",
+     "atac",
+     "produto"
+    ]
+   ],
+   "tendencias": {
+    "tecnologia": [
+     "Pedidos online de bens de consumo massivo cresceram 13,8%; duas em cada cinco compras passam pelo WhatsApp (Worldpanel).",
+     "Dados de varejo, retail media e IA para prever demanda e reduzir ruptura.",
+     "O consumidor usa em média oito canais de compra."
+    ],
+    "geopolitica": [
+     "Reforma tributária: 2026 é ano de teste (CBS 0,9% e IBS 0,1%), com transição até 2033, fim da substituição tributária do ICMS e split payment.",
+     "Incentivos fiscais estaduais perdem força ao longo da transição, o que muda onde vale ter centro de distribuição.",
+     "Acordo Mercosul e União Europeia em vigor desde maio de 2026 reduz tarifas sobre alimentos, bebidas e cosméticos europeus aos poucos."
+    ],
+    "concorrentes": [
+     "Plataformas asiáticas de e-commerce disputam moda, casa e eletroportáteis.",
+     "Atacarejos ampliam formatos (farmácia, conveniência) e pressionam marcas por preço.",
+     "Marcas nativas digitais e marcas próprias do varejo."
+    ],
+    "crescendo": [
+     "Funcionais e proteicos",
+     "Bebidas sem ou com pouco álcool",
+     "Premium e kits",
+     "Pet food",
+     "Limpeza com mais conveniência"
+    ],
+    "declinando": [
+     "Canais e CDs montados só por benefício fiscal de ICMS",
+     "SKUs sem diferenciação"
+    ],
+    "perspectivas": {
+     "3": "Revisão da malha logística e de fornecedores por causa da reforma; importação de cosméticos e ingredientes europeus fica mais barata aos poucos.",
+     "5": "Com a substituição tributária extinta e a guerra fiscal enfraquecida, centros de distribuição migram para perto do consumo.",
+     "10": "Varejo omnicanal com reposição automática; marcas que não dominarem dados e custo logístico perdem espaço."
+    },
+    "frete": [
+     "Importação regular, sazonal (Natal, Páscoa, Dia das Mães, Black Friday) e sensível a custo: FCL com bom free time e armazenagem.",
+     "Cosméticos e alimentos exigem registro (Anvisa, MAPA) e às vezes temperatura; erro de documento parado no porto custa caro."
+    ]
+   },
+   "fontes": [
+    [
+     "EY, reforma tributária no consumo",
+     "https://www.ey.com/pt_br/newsroom/2026/06/impactos-reforma-tributaria-setor-bens-consumo-varejo"
+    ],
+    [
+     "Mercado&Consumo, Worldpanel 2026",
+     "https://mercadoeconsumo.com.br/13/01/2026/consumo/as-10-tendencias-que-vao-moldar-o-consumo-no-brasil-em-2026/"
+    ],
+    [
+     "Mercado&Consumo, alíquotas teste",
+     "https://mercadoeconsumo.com.br/23/09/2025/artigos/a-reforma-tributaria-sobre-o-consumo-nao-pode-afetar-precos-em-2026/"
+    ],
+    [
+     "trade.gov, acordo Mercosul e UE",
+     "https://www.trade.gov/market-intelligence/brazil-eu-mercosur-agreement"
+    ]
+   ]
+  },
+  {
+   "setor": "Industrial",
+   "visual": "engrenagens",
+   "lead": "Uma engrenagem move a outra: aço e metal viram componentes, componentes viram máquinas e equipamentos elétricos, e o distribuidor leva tudo para agro, mineração, energia e para a própria indústria.",
+   "elos": [
+    {
+     "id": "base",
+     "nome": "Insumos básicos",
+     "sub": "Metalurgia",
+     "desc": "Fundição de ferro e aço, metais não ferrosos, alumínio e arames.",
+     "produtos": "Peças fundidas, perfis, arames, lingotes",
+     "importa": "Sucata especial, ligas, coque e insumos de fundição",
+     "cnae": [
+      "2451",
+      "2452",
+      "2441",
+      "2424"
+     ]
+    },
+    {
+     "id": "comp",
+     "nome": "Componentes",
+     "sub": "Transformação e peças",
+     "desc": "Usinagem, estampagem, trefilados, borracha, plástico técnico, rolamentos, hidráulica e válvulas.",
+     "produtos": "Peças usinadas, vedações, rolamentos, cilindros, válvulas",
+     "importa": "Rolamentos, componentes hidráulicos, aços especiais, ferramentas",
+     "cnae": [
+      "2539",
+      "2532",
+      "2592",
+      "2219",
+      "2815",
+      "2812",
+      "2813"
+     ]
+    },
+    {
+     "id": "maq",
+     "nome": "Máquinas",
+     "sub": "Bens de capital",
+     "desc": "Máquinas industriais, agrícolas, máquinas-ferramenta, movimentação e refrigeração.",
+     "produtos": "Máquinas de processo, tratores e implementos, tornos, empilhadeiras, refrigeração",
+     "importa": "CNC, automação, motores, máquinas completas (muitas via ex-tarifário)",
+     "cnae": [
+      "2829",
+      "2869",
+      "2833",
+      "2840",
+      "2822",
+      "2823",
+      "2862"
+     ]
+    },
+    {
+     "id": "ele",
+     "nome": "Elétricos",
+     "sub": "Equipamentos elétricos",
+     "desc": "Geradores, painéis, cabos, iluminação e instrumentos de medição.",
+     "produtos": "Geradores, painéis, cabos, lâmpadas, instrumentos",
+     "importa": "Componentes eletrônicos, semicondutores de potência, instrumentos",
+     "cnae": [
+      "2710",
+      "2731",
+      "2733",
+      "2740",
+      "2651"
+     ]
+    },
+    {
+     "id": "dist",
+     "nome": "Distribuição",
+     "sub": "Atacado técnico",
+     "desc": "Distribuidores de máquinas, bombas, compressores e peças para a indústria e o agro.",
+     "produtos": "Máquinas, bombas, compressores, peças de reposição",
+     "importa": "Máquinas e peças prontas, grande parte da China, Alemanha, Itália e EUA",
+     "cnae": [
+      "4661",
+      "4662",
+      "4663",
+      "4664",
+      "4665",
+      "4669"
+     ]
+    }
+   ],
+   "ligacoes": [
+    [
+     "base",
+     "comp",
+     "metal"
+    ],
+    [
+     "comp",
+     "maq",
+     "componentes"
+    ],
+    [
+     "comp",
+     "ele",
+     "componentes"
+    ],
+    [
+     "ele",
+     "maq",
+     "motores e painéis"
+    ],
+    [
+     "maq",
+     "dist",
+     "máquinas"
+    ],
+    [
+     "ele",
+     "dist",
+     "equipamentos"
+    ]
+   ],
+   "tendencias": {
+    "tecnologia": [
+     "Automação, robótica e manutenção preditiva com IA entram na linha; máquinas passam a vir conectadas.",
+     "Eletrificação de equipamentos e eficiência energética como critério de compra."
+    ],
+    "geopolitica": [
+     "Tarifa adicional de 25% dos EUA sobre produtos brasileiros desde julho de 2026 ameaça cerca de US$ 3,2 bilhões em exportações de máquinas (Abimaq).",
+     "Acordo Mercosul e União Europeia em vigor desde 1º de maio de 2026: o Mercosul zera tarifas de 91% dos bens europeus em até 15 anos, o que aumenta a concorrência em bens de capital.",
+     "Ex-tarifário segue como porta de entrada de máquina sem similar nacional."
+    ],
+    "concorrentes": [
+     "Máquinas chinesas ganham espaço, de tratores pequenos a equipamentos de processo.",
+     "Fabricantes europeus ficam mais competitivos com o acordo.",
+     "Venda de máquina como serviço (aluguel, contrato por uso) e plataformas de peças."
+    ],
+    "crescendo": [
+     "Automação e robótica",
+     "Equipamentos para energia e data centers",
+     "Máquinas importadas da China",
+     "Peças de reposição e serviço"
+    ],
+    "declinando": [
+     "Fabricante local de máquinas simples sem diferencial",
+     "Exportação de máquinas para os EUA"
+    ],
+    "perspectivas": {
+     "3": "Abimaq prevê queda de 8,4% nas vendas em 2026; mais importação de máquinas da China e da Europa, menos exportação aos EUA.",
+     "5": "Desgravação do acordo com a UE avança e fornecedores europeus ganham preço; a indústria local busca nicho e serviço.",
+     "10": "Base industrial mais automatizada e dependente de componentes importados de alto valor."
+    },
+    "frete": [
+     "Máquinas geram carga de projeto, flat rack, open top e breakbulk; vistoria, embalagem e içamento são parte da venda.",
+     "Peças e componentes são recorrentes em LCL e aéreo de urgência para parada de linha."
+    ]
+   },
+   "fontes": [
+    [
+     "Times Brasil, Abimaq 2026",
+     "https://timesbrasil.com.br/empresas-e-negocios/abimaq-piora-projecao-e-preve-queda-de-84-nas-vendas-de-maquinas-em-2026/"
+    ],
+    [
+     "Times Brasil, tarifa e máquinas",
+     "https://timesbrasil.com.br/mundo/tarifas-trump/tarifaco-ameaca-us-32-bilhoes-em-maquinas-brasileiras-diz-abimaq/"
+    ],
+    [
+     "trade.gov, bens de capital e acordo UE",
+     "https://www.trade.gov/market-intelligence/brazil-eu-mercosur-agreement"
+    ],
+    [
+     "Agência Brasil, promulgação do acordo",
+     "https://www.diariodepernambuco.com.br/amp/economia/2026/03/11710128-congresso-nacional-promulga-acordo-mercosul-uniao-europeia.html"
+    ],
+    [
+     "Canal Rural, tratores da China",
+     "https://www.canalrural.com.br/economia/importacoes-da-china-avancam-em-tratores-pequenos-diz-pedro-estevao/"
+    ]
+   ]
+  }
+ ]
+}

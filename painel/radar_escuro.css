@@ -1,0 +1,107 @@
+/* Radar Comercial · tema escuro (html[data-tema="escuro"]) e botão de tema */
+.rc-tabs { align-items: center; }
+.rc .rc-tema-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--rc-line-2); background: transparent; color: var(--rc-mute); font: inherit; font-size: 13px; font-weight: 550; cursor: pointer; transition: background .2s, color .2s, transform .15s var(--rc-ease); }
+.rc .rc-tema-btn:hover { color: var(--rc-ink); transform: translateY(-1px); }
+.rc .rc-tema-btn:active { transform: scale(.97); }
+.rc .rc-tema-btn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.rc .rc-tema-btn .rc-tema-sol { display: none; }
+html[data-tema="escuro"] .rc .rc-tema-btn .rc-tema-sol { display: inline; } html[data-tema="escuro"] .rc .rc-tema-btn .rc-tema-lua { display: none; }
+
+html[data-tema="escuro"], html[data-tema="escuro"] body { background: #060b16; }
+html[data-tema="escuro"] .rc {
+  --color-bg: #0a1222; --color-panel: #0d1729; --color-fg: #e6edf8; --color-fg-muted: #93a3bd; --color-border-line: #1e2b44;
+  --rc-ink: #e6edf8; --rc-mute: #93a3bd; --rc-line: #1e2b44; --rc-line-2: #2a3a58; --rc-bg: #0a1222; --rc-card: #0d1729;
+  --rc-navy: #2f6df0; --rc-navy-2: #1f56d8; --rc-blue: #4f8cff;
+  --rt-s1: #0d1729; --rt-s2: #111d33; --rt-s3: #16243e; --rt-hi: #172a4d;
+  color: var(--rc-ink); background: transparent;
+}
+/* superfícies */
+html[data-tema="escuro"] .rc .rc-block, html[data-tema="escuro"] .rc .rc-card, html[data-tema="escuro"] .rc .rc-filters,
+html[data-tema="escuro"] .rc .rc-com-item, html[data-tema="escuro"] .rc .rc-ind-hz, html[data-tema="escuro"] .rc .rc-not, html[data-tema="escuro"] .rc .rc-vis-card,
+html[data-tema="escuro"] .rc .rc-sub, html[data-tema="escuro"] .rc .rc-mi-passo, html[data-tema="escuro"] .rc .rc-ind-tag, html[data-tema="escuro"] .rc .rc-btn,
+html[data-tema="escuro"] .rc .rc-seg button[aria-pressed="true"], html[data-tema="escuro"] .rc .rc-ind-elo-btn, html[data-tema="escuro"] .rc .rc-ind-emp,
+html[data-tema="escuro"] .rc .rc-cart-etapa, html[data-tema="escuro"] .rc .rc-hj-cart, html[data-tema="escuro"] .rc .rc-mi-filho {
+  background: var(--rt-s1); border-color: var(--rc-line); color: var(--rc-ink);
+}
+html[data-tema="escuro"] .rc .rc-block { background: linear-gradient(180deg, #0f1a2f, #0c1527); box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 20px 40px -30px rgba(0, 0, 0, .8); }
+html[data-tema="escuro"] .rc .rc-seg, html[data-tema="escuro"] .rc .rc-input, html[data-tema="escuro"] .rc .dash-select, html[data-tema="escuro"] .rc .rc-vis-obj,
+html[data-tema="escuro"] .rc .rc-rt-card, html[data-tema="escuro"] .rc .rc-not-por, html[data-tema="escuro"] .rc .rc-pv-bloco, html[data-tema="escuro"] .rc pre {
+  background: var(--rt-s2); border-color: var(--rc-line-2); color: var(--rc-ink);
+}
+html[data-tema="escuro"] .rc .rc-seg button[aria-pressed="true"] { background: var(--rt-s3); color: #fff; box-shadow: 0 0 0 1px #2f4b7a inset; }
+html[data-tema="escuro"] .rc .rc-btn:hover, html[data-tema="escuro"] .rc .rc-mi-passo:hover:not(:disabled), html[data-tema="escuro"] .rc .rc-hj-op:hover,
+html[data-tema="escuro"] .rc .rc-table tr.rc-click:hover td, html[data-tema="escuro"] .rc .rc-rt-li:hover, html[data-tema="escuro"] .rc .rc-rt-li:focus-visible { background: var(--rt-hi); border-color: #34518a; }
+html[data-tema="escuro"] .rc .rc-rt-li-sel, html[data-tema="escuro"] .rc tr.rc-sel td { background: #13264a; }
+html[data-tema="escuro"] .rc .rc-tabs { background: rgba(8, 14, 28, .72); border-color: var(--rc-line); }
+html[data-tema="escuro"] .rc .rc-tab { color: var(--rc-mute); } html[data-tema="escuro"] .rc .rc-tab:hover { color: #fff; }
+html[data-tema="escuro"] .rc .rc-tab[aria-selected="true"] { background: linear-gradient(180deg, #2f6df0, #1f56d8); color: #fff; box-shadow: 0 6px 20px -8px rgba(47, 109, 240, .7); }
+html[data-tema="escuro"] .rc .rc-sub button { color: var(--rc-mute); } html[data-tema="escuro"] .rc .rc-sub button[aria-selected="true"] { background: #2f6df0; color: #fff; }
+/* trilhas, barras, etiquetas */
+html[data-tema="escuro"] .rc .rc-rt-bar, html[data-tema="escuro"] .rc .rc-mi-barra { background: #1a2740; }
+html[data-tema="escuro"] .rc .rc-score, html[data-tema="escuro"] .rc .rc-etapa, html[data-tema="escuro"] .rc .rc-badge-unid, html[data-tema="escuro"] .rc .rc-badge { background: #1a2740; color: #c7d4ea; }
+html[data-tema="escuro"] .rc .rc-score-media, html[data-tema="escuro"] .rc .rc-etapa-contato { background: #142c57; color: #9cc0ff; }
+html[data-tema="escuro"] .rc .rc-etapa-proposta, html[data-tema="escuro"] .rc .rc-ind-down { background: #3a2312; color: #f5b98a; }
+html[data-tema="escuro"] .rc .rc-etapa-cliente, html[data-tema="escuro"] .rc .rc-imp-op { background: #10301f; color: #7fdba6; }
+html[data-tema="escuro"] .rc .rc-imp-risco, html[data-tema="escuro"] .rc .rc-erro { background: #3a1414; color: #fca5a5; border-color: #5c1f1f; }
+html[data-tema="escuro"] .rc .rc-imp-at { background: #3a2a10; color: #f8cf7a; }
+html[data-tema="escuro"] .rc .rc-ind-up { background: #10233f; }
+html[data-tema="escuro"] .rc .rc-ind-perfil, html[data-tema="escuro"] .rc .rc-mi-ccard, html[data-tema="escuro"] .rc .rc-cart-form { background: linear-gradient(180deg, #111e36, #0d1729); border-color: var(--rc-line); }
+/* tabelas e textos */
+html[data-tema="escuro"] .rc .rc-table th { color: var(--rc-mute); border-color: var(--rc-line); }
+html[data-tema="escuro"] .rc .rc-table td { border-color: var(--rc-line); }
+html[data-tema="escuro"] .rc a { color: #8db4ff; }
+html[data-tema="escuro"] .rc .rc-good { color: #4ade80; } html[data-tema="escuro"] .rc .rc-bad { color: #fb923c; }
+/* gráficos */
+html[data-tema="escuro"] .rc svg text { fill: #a9b8d0; }
+html[data-tema="escuro"] .rc .rc-chart svg .domain, html[data-tema="escuro"] .rc .rc-chart svg .tick line { stroke: #24334f; }
+html[data-tema="escuro"] .rc .rc-rt-mapa { background: radial-gradient(120% 120% at 50% 0%, #0f1d38 0%, #070d1a 70%); }
+html[data-tema="escuro"] .rc .rc-rt-terra { fill: #16233b; stroke: #0a1222; }
+html[data-tema="escuro"] .rc .rc-rt-tem:hover { fill: #22345a; }
+html[data-tema="escuro"] .rc .rc-rt-rot { fill: #9fb0cc; stroke: #070d1a; }
+html[data-tema="escuro"] .rc .rc-rt-rot-sel { fill: #fff; }
+html[data-tema="escuro"] .rc .rc-rt-br { fill: #38bdf8; stroke: #070d1a; filter: drop-shadow(0 0 6px rgba(56, 189, 248, .8)); }
+html[data-tema="escuro"] .rc .rc-rt-arco { filter: drop-shadow(0 0 3px rgba(79, 140, 255, .45)); }
+html[data-tema="escuro"] .rc .rc-geo-mapa svg { background: transparent; }
+html[data-tema="escuro"] .rc .rc-al-carganova { color: #f5b98a; } html[data-tema="escuro"] .rc .rc-al-queda { color: #fca5a5; }
+html[data-tema="escuro"] .rc .rc-al-crescimento { color: #9cc0ff; background: rgba(79, 140, 255, .16); }
+html[data-tema="escuro"] .rc .rc-pulso-card { background: linear-gradient(180deg, #0f1a2f, #0c1527); }
+html[data-tema="escuro"] .rc .rc-pulso-card:hover { box-shadow: 0 0 0 1px #2a4677, 0 18px 40px -24px rgba(47, 109, 240, .55); }
+html[data-tema="escuro"] .rc .rc-pulso-hero { color: #4f8cff; background: radial-gradient(120% 100% at 100% 100%, rgba(47, 109, 240, .22), transparent 60%), linear-gradient(180deg, #10203d, #0c1527); border-color: #22406f; }
+html[data-tema="escuro"] .rc .rc-pulso-hero .rc-pulso-ponto { filter: drop-shadow(0 0 6px #4f8cff); }
+html[data-tema="escuro"] .rc .rc-pulso-delta.rc-up, html[data-tema="escuro"] .rc .rc-pulso-sub.rc-up { color: #4ade80; } html[data-tema="escuro"] .rc .rc-pulso-delta.rc-down, html[data-tema="escuro"] .rc .rc-pulso-sub.rc-down { color: #fb923c; }
+html[data-tema="escuro"] .rc .rc-pulso-alerta { background: #2a1608; border-color: #5a2f12; color: #f5b98a; }
+.rc .rc-up-num { color: #17733f; } html[data-tema="escuro"] .rc .rc-up-num { color: #4ade80; }
+html[data-tema="escuro"] .rc .rc-hj-corpo .rc-btn, html[data-tema="escuro"] .rc .rc-pv-ir-ncm { background: linear-gradient(180deg, #2f6df0, #1f56d8); border-color: #2f6df0; color: #fff; }
+html[data-tema="escuro"] .rc .rc-hj-corpo .rc-btn:hover { background: linear-gradient(180deg, #3a78f5, #2460e0); }
+html[data-tema="escuro"] .rc .rc-gl-o1 { stop-color: #10264a; } html[data-tema="escuro"] .rc .rc-gl-o2 { stop-color: #060c19; }
+html[data-tema="escuro"] .rc .rc-gl-h { stop-color: #2f6df0; }
+html[data-tema="escuro"] .rc .rc-gl-grade { stroke: #1a2c4d; }
+html[data-tema="escuro"] .rc .rc-gl-terra { fill: #1b2d4d; stroke: #0b1428; }
+html[data-tema="escuro"] .rc .rc-gl-arco { stroke: #4f8cff; stroke-opacity: .5; filter: drop-shadow(0 0 4px rgba(79, 140, 255, .55)); }
+html[data-tema="escuro"] .rc .rc-gl-sel { stroke-opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+html[data-tema="escuro"] .rc .rc-gl-fluxo { stroke: #e0f2ff; }
+html[data-tema="escuro"] .rc .rc-gl-ponto { fill: #4f8cff; stroke: #0b1428; }
+html[data-tema="escuro"] .rc .rc-gl-rot { fill: #a9b8d0; stroke: #070d1a; } html[data-tema="escuro"] .rc .rc-gl-rot-sel { fill: #fff; }
+html[data-tema="escuro"] .rc .rc-gl-br { fill: #38bdf8; stroke: #070d1a; filter: drop-shadow(0 0 8px rgba(56, 189, 248, .9)); }
+/* Mapa da cadeia no escuro: blueprint */
+html[data-tema="escuro"] .rc .rc-ind-mapa { border-color: #1e2b44; background-color: #08122a; background-image: radial-gradient(90% 70% at 50% 40%, rgba(47, 109, 240, .16), transparent 70%), linear-gradient(rgba(79, 140, 255, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(79, 140, 255, .08) 1px, transparent 1px); background-size: auto, 24px 24px, 24px 24px; }
+html[data-tema="escuro"] .rc .rc-ind-carro { fill: rgba(47, 109, 240, .10); stroke: #4f8cff; filter: drop-shadow(0 0 6px rgba(79, 140, 255, .45)); }
+html[data-tema="escuro"] .rc .rc-ind-vidro { fill: rgba(56, 189, 248, .14); }
+html[data-tema="escuro"] .rc .rc-ind-roda { fill: #040a17; stroke: #2f4b7a; stroke-width: 2; } html[data-tema="escuro"] .rc .rc-ind-aro { fill: #2f4b7a; }
+html[data-tema="escuro"] .rc .rc-ind-chao { stroke: #22406f; }
+html[data-tema="escuro"] .rc .rc-ind-card { fill: #0d1830; stroke: #2a3f66; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .5)); }
+html[data-tema="escuro"] .rc .rc-ind-no-nome { fill: #e6edf8; } html[data-tema="escuro"] .rc .rc-ind-no-sub { fill: #93a3bd; } html[data-tema="escuro"] .rc .rc-ind-no-n { fill: #6fd3ff; }
+html[data-tema="escuro"] .rc .rc-ind-no-on .rc-ind-card { fill: #1f56d8; stroke: #6fd3ff; filter: drop-shadow(0 0 10px rgba(79, 140, 255, .7)); }
+html[data-tema="escuro"] .rc .rc-ind-lig { stroke: #2f4b7a; } html[data-tema="escuro"] .rc .rc-ind-lig-on { stroke: #4f8cff; filter: drop-shadow(0 0 4px rgba(79, 140, 255, .8)); }
+html[data-tema="escuro"] .rc .rc-ind-hot circle:last-of-type { fill: #38bdf8; stroke: #08122a; filter: drop-shadow(0 0 6px rgba(56, 189, 248, .9)); }
+html[data-tema="escuro"] .rc .rc-ind-hot-pulso { fill: rgba(56, 189, 248, .3); }
+html[data-tema="escuro"] .rc .rc-ind-hot-on circle:last-of-type { fill: #f0884f; filter: drop-shadow(0 0 8px rgba(240, 136, 79, .9)); }
+html[data-tema="escuro"] .rc .rc-ind-hot-rot { fill: #dbe7ff; stroke: #08122a; }
+html[data-tema="escuro"] .rc .rc-ind-gear { fill: #12213d; stroke: #34518a; } html[data-tema="escuro"] .rc .rc-ind-gear-miolo { fill: #08122a; stroke: #34518a; }
+html[data-tema="escuro"] .rc .rc-ind-no:hover .rc-ind-gear { fill: #1a2f55; } html[data-tema="escuro"] .rc .rc-ind-no-on .rc-ind-gear { fill: #1f56d8; filter: drop-shadow(0 0 8px rgba(79, 140, 255, .7)); }
+html[data-tema="escuro"] .rc .rc-ind-estante { fill: #0d1830; stroke: #2a3f66; } html[data-tema="escuro"] .rc .rc-ind-prateleira { fill: #2a3f66; }
+html[data-tema="escuro"] .rc .rc-ind-carrinho { stroke: #6f87ad; } html[data-tema="escuro"] .rc .rc-ind-carrinho-roda { fill: #6f87ad; }
+html[data-tema="escuro"] .rc .rc-ind-caps-a { fill: #16305c; } html[data-tema="escuro"] .rc .rc-ind-caps-b { fill: #4a2a16; } html[data-tema="escuro"] .rc .rc-ind-grao { fill: #6f8fd0; }
+html[data-tema="escuro"] .rc .rc-ind-fim { fill: #93a3bd; }
+html[data-tema="escuro"] .rc .rc-ind-elo-btn:hover, html[data-tema="escuro"] .rc .rc-ind-emp:hover { border-color: #34518a; }
+html[data-tema="escuro"] .rc .rc-ind-v-placa .rc-ind-lig { stroke: #6fd3ff; stroke-opacity: .7; }

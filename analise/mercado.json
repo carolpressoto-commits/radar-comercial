@@ -1,0 +1,37 @@
+[
+{
+"indicador": "Dólar",
+"valor": "R$ 5,586",
+"detalhe": "Fechamento de 10/11",
+"fonte": "Jornal Grande Bahia",
+"link": "https://jornalgrandebahia.com.br/2026/11/dolar-supera-r-558-copom-mantem-selic-em-1375-e-inflacao-ameaca-economia-brasileira-em-2027/"
+},
+{
+"indicador": "Brent",
+"valor": "US$ 92,57",
+"detalhe": "Em 22/11",
+"fonte": "Straits.live",
+"link": "https://straits.live/"
+},
+{
+"indicador": "Frete Ásia x Brasil",
+"valor": "US$ 3.860",
+"detalhe": "Por 40', em 18/11, queda de 35% em 30 dias",
+"fonte": "FUP News",
+"link": "https://fupnews.substack.com/p/frete-cai-3529-em-30-dias"
+},
+{
+"indicador": "Ormuz",
+"valor": "Fechado",
+"detalhe": "2 travessias em 15/11 (normal: cerca de 85 por dia)",
+"fonte": "Straits Daily Brief",
+"link": "https://straits.live/briefs/2026-11-22"
+},
+{
+"indicador": "Selic",
+"valor": "13,75%",
+"detalhe": "Mantida pelo Copom em 04/11",
+"fonte": "Jornal Grande Bahia",
+"link": "https://jornalgrandebahia.com.br/2026/11/dolar-supera-r-558-copom-mantem-selic-em-1375-e-inflacao-ameaca-economia-brasileira-em-2027/"
+}
+]
