@@ -425,7 +425,7 @@
 @media (prefers-reduced-motion: reduce) { .rc .rc-pulso-linha { animation: none; stroke-dashoffset: 0; } .rc .rc-pulso-ponto, .rc .rc-pulso-pino, .rc .rc-pulso-carregando .rc-pulso-card { animation: none; } }
 /* Globo das rotas */
 .rc .rc-rt-modo { margin: 0 0 8px; }
-.rc .rc-rt-globo { position: relative; max-width: 620px; margin: 0 auto; }
+.rc .rc-rt-globo { position: relative; max-width: 360px; margin: 0 auto; }
 .rc .rc-rt-globo svg { width: 100%; height: auto; display: block; cursor: grab; touch-action: none; outline: none; }
 .rc .rc-rt-globo svg:active { cursor: grabbing; }
 .rc .rc-rt-globo svg:focus-visible { outline: 2px solid var(--rc-blue); outline-offset: 4px; border-radius: 50%; }
@@ -439,10 +439,10 @@
 @keyframes rc-fluxo { to { stroke-dashoffset: -16; } }
 .rc .rc-gl-ponto { fill: #3b5b8c; fill-opacity: .45; stroke: #fff; stroke-width: 1; cursor: pointer; }
 .rc .rc-gl-psel { fill-opacity: .95; }
-.rc .rc-gl-rot { font-size: 12px; fill: #475569; paint-order: stroke; stroke: #eef3fa; stroke-width: 3px; pointer-events: none; }
+.rc .rc-gl-rot { font-size: 19px; fill: #475569; paint-order: stroke; stroke: #eef3fa; stroke-width: 4px; pointer-events: none; }
 .rc .rc-gl-rot-sel { fill: #0b1b34; font-weight: 650; }
 .rc .rc-gl-br { fill: #0b1b34; stroke: #fff; stroke-width: 2; }
-.rc .rc-gl-pausa { position: absolute; right: 0; bottom: 6px; min-height: 34px; font-size: 12.5px; }
+.rc .rc-gl-pausa { position: static; display: block; margin: 6px auto 0; min-height: 32px; font-size: 12.5px; }
 @media (prefers-reduced-motion: reduce) { .rc .rc-gl-fluxo { animation: none; stroke-dasharray: none; stroke-opacity: .5; } }
 /* Mapa da cadeia: prancheta técnica com grade */
 .rc .rc-ind-mapa { border-radius: 16px; overflow: hidden; border: 1px solid var(--rc-line); background-color: #f6f8fc; background-image: linear-gradient(rgba(37, 99, 235, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 99, 235, .06) 1px, transparent 1px); background-size: 24px 24px; }
