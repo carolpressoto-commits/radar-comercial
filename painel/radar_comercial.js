@@ -39,13 +39,14 @@ dash.calc('com_base', {
     const alerta = new Set(alertas.filter((a) => RC_ALERTA_POSITIVO.has(a.tipo)).map((a) => a.cidade + '|' + a.setor));
     const tel = new Set(empresas.filter((e) => String(e.telefone || '').trim()).map((e) => String(e.cnpj).replace(/\D/g, '')));
     const geo = new Map(dim.map((d) => [d.cidade, { lat: RC.num(d.latitude), lon: RC.num(d.longitude) }]));
-    const base = geo.get(p.base || 'Campinas') || geo.get('Campinas');
+    const semDist = p.base === 'Brasil';
+    const base = semDist ? null : (geo.get(p.base || 'Campinas') || geo.get('Campinas'));
     return perfis.map((x) => {
       const k = x.cidade + '|' + x.setor, c = mapCs.get(k), e = ev.get(x.basico) || { ab: 0, en: 0 };
       const f = RC.scoreFit({ importa: importa.has(String(x.cnae).slice(0, 4)), pctMercado: pct(c ? c.fob_2026 : 0), capital: x.capital, multinacional: x.capital_origem === 'Multinacional' });
       const m = RC.scoreMomento({ variacao: c ? c.variacao : null, situacao: c ? c.situacao : null, aberturas: e.ab, encerramentos: e.en, alerta: alerta.has(k) });
-      const km = RC.distKm(base, geo.get(x.cidade));
-      const a = RC.scoreAcesso({ km, unidades: x.unidades, matriz: x.tipo === 'Matriz', telefone: tel.has(x.cnpj) });
+      const km = semDist ? null : RC.distKm(base, geo.get(x.cidade));
+      const a = RC.scoreAcesso({ km, unidades: x.unidades, matriz: x.tipo === 'Matriz', telefone: tel.has(x.cnpj), semDistancia: semDist });
       return { basico: x.basico, cnpj: x.cnpj, nome: x.nome, cidade: x.cidade, regiao: x.regiao, setor: x.setor, cnae: x.cnae, capital: x.capital, capital_origem: x.capital_origem, pais: x.pais, unidades: x.unidades, km: km == null ? null : Math.round(km), fit: f.nota, momento: m.nota, acesso: a.nota, total: RC.scoreTotal(f.nota, m.nota, a.nota), motivos_fit: f.motivos.join(' · '), motivos_momento: m.motivos.join(' · '), motivos_acesso: a.motivos.join(' · ') };
     });
   }
@@ -87,6 +88,7 @@ dash.draw('com_controles', (el) => {
   const lab = document.createElement('label'); lab.className = 'rc-com-base'; lab.append('Base: ');
   const sel = document.createElement('select'); sel.className = 'dash-select'; sel.setAttribute('aria-label', 'Cidade base para a distância');
   const cid = g.status === 'ok' ? g.data.map((d) => d.cidade).sort((a, b) => a.localeCompare(b, 'pt')) : ['Campinas'];
+  sel.append(new Option('Brasil (sem distância)', 'Brasil'));
   cid.forEach((c) => sel.append(new Option(c, c)));
   sel.value = p.base || 'Campinas';
   sel.addEventListener('change', () => dash.setParams({ base: sel.value === 'Campinas' ? null : sel.value }));

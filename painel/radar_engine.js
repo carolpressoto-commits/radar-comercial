@@ -149,6 +149,7 @@
     const u = RC.clamp01(((x.unidades || 1) - 1) / 3); s += w.unidades * u; if ((x.unidades || 1) > 1) m.push(x.unidades + ' unidades em SP');
     if (x.matriz) { s += w.matriz; m.push('matriz em SP'); }
     if (x.telefone) s += w.telefone;
+    if (x.semDistancia) s = s * 100 / (100 - w.distancia);
     return { nota: Math.round(s), motivos: m };
   };
   RC.scoreTotal = (f, mo, a) => { const w = RC.PESOS_SCORE.total; return Math.round(w.fit * f + w.momento * mo + w.acesso * a); };
