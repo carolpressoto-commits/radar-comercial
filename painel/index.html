@@ -335,9 +335,38 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
     <button type="button" class="rc-tab" role="tab" data-tab="aprender" aria-selected="false">Inteligência</button>
   </div>
   <nav class="rc-grupo-nav" id="rc-grupo-nav" aria-label="Partes da seção"></nav>
+  <div class="rc-gfiltros" id="rc-gfiltros">
+  <div class="rc-filters" id="filtros">
+    <div class="rc-field">
+      <label for="f-setor">Setor</label>
+      <select id="f-setor" class="dash-select">
+        <option value="">Todos os setores</option>
+        <option value="Consumo">Consumo</option>
+        <option value="Automotivo">Automotivo</option>
+        <option value="Industrial">Industrial</option>
+        <option value="Hi tech">Hi tech</option>
+        <option value="Farmacêutico">Farmacêutico</option>
+      </select>
+    </div>
+    <div class="rc-field">
+      <label for="f-regiao">Região (IBGE)</label>
+      <select id="f-regiao" class="dash-select" data-draw="sel_regiao" data-source="cidades_opcoes"></select>
+    </div>
+    <div class="rc-field">
+      <label for="f-cidade">Cidade</label>
+      <select id="f-cidade" class="dash-select" data-draw="sel_cidade" data-source="cidades_opcoes"></select>
+    </div>
+    <div class="rc-field">
+      <label for="f-pais">País de origem</label>
+      <select id="f-pais" class="dash-select" data-draw="sel_pais" data-source="lista_paises"></select>
+    </div>
+    <button type="button" class="rc-btn" id="limpar">Limpar filtros</button>
+  </div>
+  <div class="rc-chips" id="filtros-ativos" data-draw="chips"></div>
+  </div>
 
   <section id="hoje" class="rc-panel">
-    <section class="rc-block rc-hj-busca" id="hj-busca-bloco">
+    <section class="rc-block rc-hj-busca rc-sem-filtro" id="hj-busca-bloco">
       <div class="rc-vi-busca">
         <div class="rc-field">
           <label for="hj-busca">Briefing de empresa</label>
@@ -564,33 +593,6 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
   </section>
 
   <section id="importacoes" class="rc-panel" hidden>
-  <div class="rc-filters" id="filtros">
-    <div class="rc-field">
-      <label for="f-setor">Setor</label>
-      <select id="f-setor" class="dash-select">
-        <option value="">Todos os setores</option>
-        <option value="Consumo">Consumo</option>
-        <option value="Automotivo">Automotivo</option>
-        <option value="Industrial">Industrial</option>
-        <option value="Hi tech">Hi tech</option>
-        <option value="Farmacêutico">Farmacêutico</option>
-      </select>
-    </div>
-    <div class="rc-field">
-      <label for="f-regiao">Região (IBGE)</label>
-      <select id="f-regiao" class="dash-select" data-draw="sel_regiao" data-source="cidades_opcoes"></select>
-    </div>
-    <div class="rc-field">
-      <label for="f-cidade">Cidade</label>
-      <select id="f-cidade" class="dash-select" data-draw="sel_cidade" data-source="cidades_opcoes"></select>
-    </div>
-    <div class="rc-field">
-      <label for="f-pais">País de origem</label>
-      <select id="f-pais" class="dash-select" data-draw="sel_pais" data-source="lista_paises"></select>
-    </div>
-    <button type="button" class="rc-btn" id="limpar">Limpar filtros</button>
-  </div>
-  <div class="rc-chips" id="filtros-ativos" data-draw="chips"></div>
   <div class="rc-sub" role="tablist" aria-label="Partes da importação"><button type="button" data-sub="resumo" aria-selected="true">Resumo</button><button type="button" data-sub="ranking" aria-selected="false">Cidades e produtos</button><button type="button" data-sub="empresas" aria-selected="false">Empresas</button></div>
 
   <div class="rc-kpis" id="indicadores">
@@ -996,7 +998,7 @@ document.querySelectorAll('.rc-key-26').forEach((k) => { k.style.background = da
 document.querySelectorAll('#f-setor').forEach((sel) => {
   sel.addEventListener('change', () => dash.setParams({ setor: sel.value || null }));
 });
-document.querySelectorAll('#limpar').forEach((b) => b.addEventListener('click', () => dash.resetParams()));
+document.querySelectorAll('#limpar').forEach((b) => b.addEventListener('click', () => dash.setParams({ setor: null, regiao: null, cidade: null, pais: null, sh4: null })));
 dash.onData(() => {
   const p = dash.params();
   document.querySelectorAll('#f-setor').forEach((sel) => { if (document.activeElement !== sel) sel.value = p.setor || ''; });
@@ -2154,6 +2156,7 @@ dash.draw('aula_corpo', (el) => {
 <script src="radar_tema.js"></script>
 <script src="radar_contatos.js"></script>
 <script src="radar_busca.js"></script>
+<script src="radar_filtros.js"></script>
 <script>
 dash.calc('lista_paises', {
   title: 'Países de origem da importação',
@@ -2182,14 +2185,15 @@ dash.onData(() => {
 
 window.rcAl = { tipo: '', setor: '', cidade: '', limite: 50 };
 window.RC_AL_TIPOS = { 'CRESCIMENTO': 'Crescimento', 'CARGA NOVA': 'Carga nova', 'ACELERAÇÃO': 'Aceleração', 'NOVA ORIGEM': 'Nova origem', 'QUEDA': 'Queda' };
-window.rcAlFiltro = (rows) => rows.filter((r) => (!rcAl.tipo || r.tipo === rcAl.tipo) && (!rcAl.setor || r.setor === rcAl.setor) && (!rcAl.cidade || r.cidade === rcAl.cidade));
+window.rcAlPais = (r) => { const pp = dash.params().pais; return !pp || r.pais === pp; };
+window.rcAlFiltro = (rows) => rows.filter((r) => (!rcAl.tipo || r.tipo === rcAl.tipo) && (!rcAl.setor || r.setor === rcAl.setor) && (!rcAl.cidade || r.cidade === rcAl.cidade) && rcAlPais(r));
 const rcAlRedesenha = () => { rcAl.limite = 50; ['al_resumo', 'al_lista', 'al_sel_cidade'].forEach((d) => dash.draw(d)); };
 document.querySelectorAll('#al-tipo').forEach((s) => s.addEventListener('change', () => { rcAl.tipo = s.value; rcAlRedesenha(); }));
 document.querySelectorAll('#al-setor').forEach((s) => s.addEventListener('change', () => { rcAl.setor = s.value; rcAlRedesenha(); }));
 
 dash.draw('al_sel_cidade', (sel) => {
   const g = dash.data('alertas');
-  const rows = g.status === 'ok' && Array.isArray(g.data) ? g.data.filter((r) => (!rcAl.tipo || r.tipo === rcAl.tipo) && (!rcAl.setor || r.setor === rcAl.setor)) : [];
+  const rows = g.status === 'ok' && Array.isArray(g.data) ? g.data.filter((r) => (!rcAl.tipo || r.tipo === rcAl.tipo) && (!rcAl.setor || r.setor === rcAl.setor) && rcAlPais(r)) : [];
   const cs = [...new Set(rows.map((r) => r.cidade))].sort((a, b) => a.localeCompare(b, 'pt'));
   if (rcAl.cidade && !cs.includes(rcAl.cidade)) cs.unshift(rcAl.cidade);
   sel.replaceChildren(new Option('Todas as cidades', ''), ...cs.map((c) => new Option(c, c)));
@@ -2201,7 +2205,7 @@ dash.draw('al_resumo', (el) => {
   const g = dash.data('alertas');
   el.replaceChildren();
   if (g.status !== 'ok' || !Array.isArray(g.data)) return;
-  const base = g.data.filter((r) => (!rcAl.setor || r.setor === rcAl.setor) && (!rcAl.cidade || r.cidade === rcAl.cidade));
+  const base = g.data.filter((r) => (!rcAl.setor || r.setor === rcAl.setor) && (!rcAl.cidade || r.cidade === rcAl.cidade) && rcAlPais(r));
   const tot = document.createElement('button'); tot.type = 'button'; tot.className = 'rc-chip rc-al-chip' + (rcAl.tipo ? '' : ' rc-al-on');
   tot.textContent = 'Todos · ' + base.length; tot.addEventListener('click', () => { rcAl.tipo = ''; document.querySelectorAll('#al-tipo').forEach((s) => { s.value = ''; }); rcAlRedesenha(); });
   el.append(tot);

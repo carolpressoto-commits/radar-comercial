@@ -472,7 +472,7 @@
 
 /* Briefing de empresa na Visão geral */
 .rc .rc-hj-busca{display:flex;flex-direction:column;gap:14px}
-.rc .rc-hj-busca .rc-vi-busca{align-items:flex-end}
+.rc .rc-hj-busca .rc-vi-busca{align-items:flex-end;flex:0 0 auto}
 .rc .rc-hj-busca .rc-field{flex:1;min-width:min(100%,280px)}
 .rc .rc-hj-busca .rc-em-grid:empty,.rc .rc-hj-busca [data-draw]:empty{display:none}
 .rc .rc-hj-busca #hj-ir{background:linear-gradient(180deg,#2f6df0,#1f56d8);border-color:#1f56d8;color:#fff}
@@ -483,3 +483,18 @@
 .rc .rc-ct-sim label{font-size:13px;color:var(--rc-mute)}
 .rc .rc-ct-res ol{margin:8px 0 6px;padding-left:22px;font-size:14px;line-height:1.7}
 .rc .rc-ct-res code{font-family:var(--rc-mono);font-size:13px;color:var(--rc-ink);user-select:all}
+
+/* Filtros globais */
+.rc .rc-gfiltros{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.rc .rc-gfiltros[hidden]{display:none}
+.rc .rc-panel.rc-esmaecido > *:not(.rc-atalho-filtro):not(.rc-sem-filtro){opacity:.38;filter:saturate(.4);transition:opacity .2s ease}
+.rc .rc-atalho-filtro{display:flex;justify-content:flex-start;margin-bottom:12px}
+.rc .rc-atalho-filtro .rc-btn{border-color:var(--rc-blue);color:var(--rc-blue);font-weight:600}
+@media (prefers-reduced-motion: reduce){.rc .rc-panel.rc-esmaecido > *{transition:none}}
+@media (max-width: 640px){
+  .rc .rc-gfiltros #filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:10px 12px}
+  .rc .rc-gfiltros #filtros .rc-field{min-width:0}
+  .rc .rc-gfiltros #filtros label{font-size:10.5px}
+  .rc .rc-gfiltros #filtros select{min-height:36px;font-size:13px;padding-top:0;padding-bottom:0}
+  .rc .rc-gfiltros #limpar{grid-column:1 / -1;min-height:34px}
+}
