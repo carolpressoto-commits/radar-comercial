@@ -456,6 +456,8 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
   <section id="visita" class="rc-panel" hidden>
     <section class="rc-block rc-pv" id="pv">
       <h2>Briefing de conta</h2>
+      <div data-draw="pv_mapa" data-source="conta_mapa macro_br pv_mercado hj_busca_cart"></div>
+      <div data-draw="pv_lista" data-source="pv_grupos"></div>
       <div class="rc-filters rc-pv-filtros">
         <div class="rc-vi-busca">
           <div class="rc-field">
@@ -469,8 +471,6 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
           <input id="pv-ncm" class="rc-input" type="search" placeholder="Ex.: 8481.80.94 ou 8481" autocomplete="off">
         </div>
       </div>
-      <div data-draw="pv_lista" data-source="pv_grupos"></div>
-      <div data-draw="pv_mapa" data-source="conta_mapa macro_br"></div>
       <div class="rc-em-grid rc-pv-grupo" data-draw="hj_emp" data-source="emp_unidades emp_analise"></div>
       <div data-draw="pv_pipe" data-source="hj_busca_cart"></div>
       <div data-draw="pv_painel" data-source="pv_unidade pv_homonimos pv_mercado pv_alertas pv_reg"></div>
@@ -2473,7 +2473,9 @@ dash.calc('pv_unidade', {
   fn: (grupos, empresas, cnaes, fab, fabCn) => {
     const p = dash.params();
     const umaRaiz = grupos.length && grupos.every((x) => x.basico === grupos[0].basico) ? grupos[0].basico : null;
-    const doGrupo = (p.em_b || umaRaiz) ? grupos.filter((x) => x.basico === (p.em_b || umaRaiz)).sort((a, b) => (a.tipo === 'Matriz' ? -1 : 1)) : [];
+    // sem escolha: abre direto a maior empresa encontrada (a lista de outras com o mesmo nome fica logo acima)
+    const raizAlvo = p.em_b || umaRaiz || (grupos[0] && grupos[0].basico);
+    const doGrupo = raizAlvo ? grupos.filter((x) => x.basico === raizAlvo).sort((a, b) => (a.tipo === 'Matriz' ? -1 : 1)) : [];
     const alvo = String(p.pv_u || '') || (grupos.length === 1 ? grupos[0].cnpj.replace(/\D/g, '') : doGrupo.length ? doGrupo[0].cnpj.replace(/\D/g, '') : '');
     if (!alvo) return [];
     const e = rcEmpBR(empresas, fab).find((x) => (x.cnpj || '').replace(/\D/g, '') === alvo);
@@ -2637,7 +2639,7 @@ dash.draw('pv_lista', (el) => {
     // conta aberta: as outras empresas com o mesmo nome (outra raiz de CNPJ, ex.: Eaton Ltda e Eaton Indústria e Comércio)
     const outras = [...porRaiz.values()].filter((o) => o.r.basico !== u.data[0].basico);
     if (!outras.length) return;
-    const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Outras empresas com esse nome (' + outras.length + '):'; box.append(t);
+    const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Não é essa? Outras empresas com esse nome (' + outras.length + '):'; box.append(t);
     outras.slice(0, 8).forEach((o) => box.append(card(o)));
     const d = document.createElement('details'); d.className = 'rc-pv-outras';
     if (outras.length > 8) { const sm = document.createElement('summary'); sm.textContent = 'Ver mais ' + (outras.length - 8); d.append(sm); outras.slice(8).forEach((o) => d.append(card(o))); box.append(d); }

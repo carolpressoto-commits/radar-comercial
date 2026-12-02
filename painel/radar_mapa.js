@@ -45,20 +45,35 @@
     if (g.status !== 'ok' || !g.data.length) return;
     const rows = g.data, sec = el('section', 'rc-block rc-cm');
     const mb = dash.data('macro_br'); const ate = mb.status === 'ok' && String(mb.data.ano) === rows[0].ano_imp && mb.data.mes < 12 ? ' até ' + ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][mb.data.mes - 1] : '';
-    sec.append(el('h2', 'rc-cm-t', 'Mapa da conta · ' + nomeCurto(rows[0].razao)));
-    // números do grupo
+    sec.append(el('h2', 'rc-cm-t', nomeCurto(rows[0].razao)));
+    // resumo da conta: o que um NAM precisa ter na cabeça antes de ligar
     const porRaiz = new Map(); rows.forEach((r) => { if (!porRaiz.has(r.basico)) porRaiz.set(r.basico, []); porRaiz.get(r.basico).push(r); });
     const ufs = new Set(rows.map((r) => r.uf)), cids = new Set(rows.map((r) => r.uf + r.cidade));
     const cap = [...porRaiz.values()].reduce((s, l) => s + Math.max(...l.map((x) => x.capital)), 0);
-    const kp = el('div', 'rc-cm-kpis');
-    const k = (v, r) => { const d = el('div'); d.append(el('b', null, v), el('span', null, r)); kp.append(d); };
-    k(String(rows.length), rows.length === 1 ? 'unidade' : 'unidades');
-    k(String(cids.size), cids.size === 1 ? 'cidade' : 'cidades');
-    k(String(ufs.size), ufs.size === 1 ? 'estado' : 'estados');
-    k(String(porRaiz.size), porRaiz.size === 1 ? 'CNPJ' : 'CNPJs');
-    k(rows[0].origem === 'Multinacional' ? (rows[0].pais || 'Exterior') : 'Nacional', rows[0].origem === 'Multinacional' ? 'sócio estrangeiro' : 'capital');
-    k(rcBRL(cap), 'capital social');
-    sec.append(kp);
+    const aberta = rows.find((r) => r.sel) || rows[0];
+    const merc = dash.data('pv_mercado'), cart = dash.data('hj_busca_cart');
+    const grid = el('div', 'rc-cm-res');
+    const tile = (rot, val, sub, cls) => { const d = el('div', 'rc-cm-tile' + (cls ? ' ' + cls : '')); d.append(el('span', 'rc-cm-tile-r', rot), el('b', null, val)); if (sub) d.append(el('span', 'rc-cm-tile-s', sub)); grid.append(d); return d; };
+    const multi = rows[0].origem === 'Multinacional';
+    tile('Origem', multi ? 'Multinacional' : 'Nacional', multi ? 'sócio em ' + (rows[0].pais || 'exterior') + ' · frete pode vir nomeado' : 'frete decidido no Brasil', multi ? 'rc-cm-tile-multi' : '');
+    tile('Presença', rows.length + (rows.length === 1 ? ' unidade' : ' unidades'), cids.size + (cids.size === 1 ? ' cidade' : ' cidades') + ' em ' + ufs.size + (ufs.size === 1 ? ' estado' : ' estados') + (porRaiz.size > 1 ? ' · ' + porRaiz.size + ' CNPJs' : ''));
+    tile('Porte', rcBRL(cap), 'capital social' + (aberta.desde ? ' · unidade desde ' + aberta.desde : ''));
+    const c0 = cart.status === 'ok' && cart.data[0];
+    const tp = tile('Pipeline', c0 ? (RC_ETAPA_NOME[c0.etapa] || c0.etapa) : 'Fora do pipeline', c0 && c0.proximo ? 'próximo: ' + c0.proximo : 'toque para abrir o pipeline', c0 ? 'rc-cm-tile-pipe' : 'rc-cm-tile-off');
+    tp.tabIndex = 0; tp.setAttribute('role', 'button'); tp.addEventListener('click', () => { rcAbrir('carteira'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    tile('O que faz', aberta.atividade || '—', aberta.cidade + '/' + aberta.uf + ' · ' + (aberta.tipo || 'unidade'), 'rc-cm-tile-wide');
+    if (merc.status === 'ok' && merc.data.length) {
+      const m0 = merc.data[0];
+      tile('Comex na cidade', String(m0.produto || '').split(/[;(]/)[0].trim().slice(0, 48), rcUSD(m0.fob_2026) + (m0.variacao != null && isFinite(m0.variacao) ? ' · ' + (m0.variacao >= 0 ? '▲ ' : '▼ ') + Math.abs(m0.variacao * 100).toFixed(1).replace('.', ',') + '%' : '') + (m0.top ? ' · ' + m0.top.split(',')[0] : ''), 'rc-cm-tile-wide');
+    } else if (aberta.imp_cidade) tile('Comex na cidade', rcUSD(aberta.imp_cidade), 'importação total de ' + aberta.cidade + ' (' + aberta.ano_imp + ate + ')', 'rc-cm-tile-wide');
+    sec.append(grid);
+    const nm = nomeCurto(rows[0].razao);
+    const acoes = el('div', 'rc-cm-acoes');
+    const lk = (t, u) => { const a = el('a', 'rc-btn rc-cm-bt', t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; acoes.append(a); };
+    lk('Comex no LinkedIn', 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent('comex ' + nm));
+    lk('Site', 'https://www.google.com/search?q=' + encodeURIComponent(nm + ' site oficial'));
+    lk('Notícias', 'https://news.google.com/search?q=' + encodeURIComponent('"' + nm + '"') + '&hl=pt-BR&gl=BR&ceid=BR:pt-419');
+    sec.append(acoes);
     // mapa
     if (geo.status === 'ok') {
       const W = 420, H = 380, feats = geo.data.features;
