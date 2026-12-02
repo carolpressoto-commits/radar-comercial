@@ -105,3 +105,7 @@ html[data-tema="escuro"] .rc .rc-ind-caps-a { fill: #16305c; } html[data-tema="e
 html[data-tema="escuro"] .rc .rc-ind-fim { fill: #93a3bd; }
 html[data-tema="escuro"] .rc .rc-ind-elo-btn:hover, html[data-tema="escuro"] .rc .rc-ind-emp:hover { border-color: #34518a; }
 html[data-tema="escuro"] .rc .rc-ind-v-placa .rc-ind-lig { stroke: #6fd3ff; stroke-opacity: .7; }
+html[data-tema="escuro"] .rc .rc-mc-var.rc-up,html[data-tema="escuro"] .rc .rc-mc-kv-sub.rc-up{color:#4ade80}
+html[data-tema="escuro"] .rc .rc-mc-var.rc-down,html[data-tema="escuro"] .rc .rc-mc-kv-sub.rc-down{color:#fb923c}
+html[data-tema="escuro"] .rc .rc-mc-bolha{stroke:#0b1220}
+html[data-tema="escuro"] .rc .rc-mc-leg-barra{background:linear-gradient(90deg,#d9622b,#1e293b,#2f6df0)}
