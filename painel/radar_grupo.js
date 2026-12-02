@@ -6,6 +6,8 @@ window.rcSetorCnae = (c) => { c = String(c || '').padStart(7, '0'); const d = c.
   if (['10', '11', '13', '14', '15', '31', '32'].includes(d) || ['2062', '2063', '1742', '4637', '4639', '4641', '4642', '4643', '4646', '4649'].includes(cl)) return 'Consumo';
   if (['22', '24', '25', '26', '27', '28'].includes(d) || cl.slice(0, 3) === '466') return 'Industrial';
   return 'Outras indústrias'; };
+// Nome bate com a busca: todas as palavras no nome, ou a busca colada bate com o nome colado ("araymond" acha "A. RAYMOND")
+window.rcNomeBate = (nome, q) => { const n = rcNorm(nome), t = rcNorm(q).split(/\s+/).filter(Boolean); if (t.every((w) => n.includes(w))) return true; const qc = rcNorm(q).replace(/[^A-Z0-9]/g, ''); return qc.length >= 4 && n.replace(/[^A-Z0-9]/g, '').includes(qc); };
 let rcEmpBRc = null;
 window.rcEmpBR = (empresas, fab) => {
   if (rcEmpBRc && rcEmpBRc.a === empresas && rcEmpBRc.b === fab) return rcEmpBRc.v;
@@ -28,7 +30,7 @@ dash.calc('emp_grupos', {
     const g = new Map();
     for (const e of rcEmpBR(empresas, fab)) {
       const b = (e.cnpj || '').replace(/\D/g, '').slice(0, 8);
-      const ok = porCnpj ? (e.cnpj || '').replace(/\D/g, '').startsWith(dig.slice(0, Math.min(dig.length, 14))) || b === dig.slice(0, 8) : toks.every((t) => rcNorm(e.razao_social + ' ' + e.nome_fantasia).includes(t));
+      const ok = porCnpj ? (e.cnpj || '').replace(/\D/g, '').startsWith(dig.slice(0, Math.min(dig.length, 14))) || b === dig.slice(0, 8) : rcNomeBate(e.razao_social + ' ' + e.nome_fantasia, q);
       if (!ok) continue;
       const o = g.get(b) || { basico: b, razao_social: e.razao_social, nome: '', unidades: 0, cidades: new Set(), capital_social: +e.capital_social || 0, capital_origem: e.capital_origem, pais_socio: e.pais_socio, cnpj_matriz: '' };
       o.unidades++; o.cidades.add(e.cidade);

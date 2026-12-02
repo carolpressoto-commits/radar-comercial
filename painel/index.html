@@ -2449,9 +2449,9 @@ window.rcPvChave = (nome) => (rcNorm(nome).replace(/[^A-Z0-9 ]/g, ' ').split(/\s
 
 dash.calc('pv_grupos', {
   title: 'Busca da empresa da visita',
-  description: 'Unidades (estabelecimentos) da base de empresas cujo nome, nome fantasia ou CNPJ bate com a busca, das maiores para as menores pelo capital social da empresa. Até 60.',
-  inputs: ['empresas'],
-  fn: (empresas) => {
+  description: 'Unidades (estabelecimentos) cujo nome, nome fantasia ou CNPJ bate com a busca: base de SP (cinco setores) e fábricas de médio e grande porte de todo o Brasil, das maiores para as menores pelo capital social. Até 60.',
+  inputs: ['empresas', 'fabricas_br'],
+  fn: (empresas, fab) => {
     const p = dash.params();
     const q = String(p.pv || '').trim();
     if (q.length < 3) return [];
@@ -2459,9 +2459,9 @@ dash.calc('pv_grupos', {
     const porCnpj = /^[\d.\/\s-]+$/.test(q) && dig.length >= 8;
     const toks = rcNorm(q).split(/\s+/).filter(Boolean);
     const out = [];
-    for (const e of empresas) {
+    for (const e of rcEmpBR(empresas, fab)) {
       const c = (e.cnpj || '').replace(/\D/g, '');
-      const ok = porCnpj ? c.startsWith(dig) : toks.every((t) => rcNorm(e.razao_social + ' ' + e.nome_fantasia).includes(t));
+      const ok = porCnpj ? c.startsWith(dig) : rcNomeBate(e.razao_social + ' ' + e.nome_fantasia, q);
       if (ok) out.push({ cnpj: e.cnpj, basico: c.slice(0, 8), razao_social: e.razao_social, nome_fantasia: e.nome_fantasia, tipo: e.tipo, cidade: e.cidade, setor: e.setor, capital_social: +e.capital_social || 0, capital_origem: e.capital_origem || 'Brasileira', pais_socio: e.pais_socio || '' });
     }
     return out.sort((a, b) => b.capital_social - a.capital_social || (a.tipo === 'Matriz' ? -1 : 1)).slice(0, 60);
@@ -2471,14 +2471,14 @@ dash.calc('pv_grupos', {
 dash.calc('pv_unidade', {
   title: 'Empresa escolhida para a visita',
   description: 'Unidade escolhida: razão social, CNPJ, endereço, cidade, CNAE principal, setor, capital social e origem do capital (nacional ou multinacional, com o país do sócio estrangeiro).',
-  inputs: ['pv_grupos', 'empresas', 'cnaes'],
-  fn: (grupos, empresas, cnaes) => {
+  inputs: ['pv_grupos', 'empresas', 'cnaes', 'fabricas_br', 'fabricas_cnaes'],
+  fn: (grupos, empresas, cnaes, fab, fabCn) => {
     const p = dash.params();
     const alvo = String(p.pv_u || '') || (grupos.length === 1 ? grupos[0].cnpj.replace(/\D/g, '') : '');
     if (!alvo) return [];
-    const e = empresas.find((x) => (x.cnpj || '').replace(/\D/g, '') === alvo);
+    const e = rcEmpBR(empresas, fab).find((x) => (x.cnpj || '').replace(/\D/g, '') === alvo);
     if (!e) return [];
-    const nome = new Map(cnaes.map((c) => [c.cnae, c.descricao]));
+    const nome = new Map(fabCn.concat(cnaes).map((c) => [c.cnae, c.descricao]));
     return [{ cnpj: e.cnpj, basico: alvo.slice(0, 8), razao_social: e.razao_social, nome_fantasia: e.nome_fantasia, tipo: e.tipo, cidade: e.cidade, bairro: e.bairro, endereco: e.endereco, cep: e.cep, setor: e.setor, cnae: e.cnae, atividade: nome.get(e.cnae) || e.cnae, capital_social: +e.capital_social || 0, capital_origem: e.capital_origem || 'Brasileira', pais_socio: e.pais_socio || '', desde: e.desde, telefone: e.telefone }];
   }
 });
@@ -2486,10 +2486,12 @@ dash.calc('pv_unidade', {
 dash.calc('pv_homonimos', {
   title: 'Empresas com nome parecido',
   description: 'Outras empresas (outra raiz de CNPJ) com a mesma palavra principal no nome da empresa escolhida. Até 12, das maiores para as menores.',
-  inputs: ['pv_unidade', 'empresas'],
-  fn: (u, empresas) => {
+  inputs: ['pv_unidade', 'empresas', 'fabricas_br'],
+  fn: (u, emp0, fab) => {
     if (!u.length) return [];
-    const toks = [...new Set(rcNorm((u[0].nome_fantasia || '') + ' ' + u[0].razao_social).replace(/[^A-Z0-9 ]/g, ' ').split(/\s+/).filter((t) => t.length >= 3 && !RC_PV_STOP.has(t)))];
+    const empresas = rcEmpBR(emp0, fab);
+    const pal = (x) => [...new Set(rcNorm(x).replace(/[^A-Z0-9 ]/g, ' ').split(/\s+/).filter((t) => t.length >= 3 && !RC_PV_STOP.has(t)))];
+    let toks = pal(u[0].razao_social); if (!toks.length) toks = pal(u[0].nome_fantasia || '');
     if (!toks.length) return [];
     const rx = (t) => new RegExp('(^|[^A-Z0-9])' + t + '([^A-Z0-9]|$)');
     const freq = toks.map((t) => { const r = rx(t); let n = 0; for (const e of empresas) if (r.test(rcNorm(e.razao_social + ' ' + e.nome_fantasia))) n++; return [t, n]; }).sort((x, y) => x[1] - y[1]);
@@ -2616,7 +2618,7 @@ dash.draw('pv_lista', (el) => {
   if (!p.pv) { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Busca por razão social, nome fantasia ou CNPJ. Fora da base, informe o NCM para consultar o regulatório.'; el.append(t); return; }
   if (g.status === 'loading') { el.textContent = 'Buscando…'; return; }
   if (g.status !== 'ok') return;
-  if (!g.data.length) { const t = document.createElement('p'); t.className = 'rc-pv-aviso'; t.textContent = 'Empresa não encontrada na base. A base cobre só unidades em SP de empresas de médio e grande porte com atividade principal nos cinco setores. ' + (p.pv_ncm ? 'Abaixo, os alertas regulatórios do NCM informado.' : 'Informe o NCM no campo ao lado para ver os alertas regulatórios.'); el.append(t); return; }
+  if (!g.data.length) { const t = document.createElement('p'); t.className = 'rc-pv-aviso'; t.textContent = 'Empresa não encontrada. A base cobre empresas de médio e grande porte: em SP, dos cinco setores; nos outros estados, fábricas (indústria de transformação). Tente outra parte do nome ou o CNPJ. ' + (p.pv_ncm ? 'Abaixo, os alertas regulatórios do NCM informado.' : 'Informe o NCM no campo ao lado para ver os alertas regulatórios.'); el.append(t); return; }
   if (u.status === 'ok' && u.data.length) {
     if (g.data.length > 1) { const v = document.createElement('button'); v.type = 'button'; v.className = 'rc-btn'; v.textContent = '← Trocar unidade (' + g.data.length + ' encontradas)'; v.addEventListener('click', () => dash.setParams({ pv_u: null })); el.append(v); }
     return;
@@ -2705,7 +2707,7 @@ dash.draw('pv_painel', (el) => {
   const ul = document.createElement('ul');
   const li = (t) => { const x = document.createElement('li'); x.textContent = t; ul.append(x); };
   if (merc.length) li('Mercado de ' + e.cidade + ': ' + merc.slice(0, 3).map((r) => r.produto.toLowerCase() + ' ' + rcUSD(r.fob_2026) + (r.variacao == null ? '' : ' (' + rcPct(r.variacao) + ')')).join('; ') + '. Volume do município, não da empresa.');
-  else li('Nenhum produto ligado à atividade da empresa com importação registrada em ' + e.cidade + '.');
+  else li(/\/[A-Z]{2}$/.test(e.cidade) ? 'Importação por cidade e produto só está detalhada para SP. Para ' + e.cidade + ', veja a cidade no Cenário macro.' : 'Nenhum produto ligado à atividade da empresa com importação registrada em ' + e.cidade + '.');
   li(als.length ? als.length + ' alerta' + (als.length > 1 ? 's' : '') + ' de oportunidade na cidade e no setor.' : 'Nenhum alerta de oportunidade na cidade e no setor.');
   const tipos = {}; reais.forEach(([r]) => { tipos[r.tipo] = (tipos[r.tipo] || 0) + 1; });
   const nomes = { II: 'imposto de importação', ANTIDUMPING: 'antidumping', INVESTIGACAO: 'investigação antidumping', EX_TARIFARIO: 'Ex tarifário', ANUENCIA: 'anuência e LI' };
@@ -2788,7 +2790,7 @@ dash.draw('an_mercado', (el) => {
   const s = rcNcmSec(el, 'Mercado em volta da empresa: ' + e.cidade);
   const av = document.createElement('p'); av.className = 'rc-pv-aviso'; av.textContent = 'Volume do município, não da empresa. A base pública não abre por CNPJ.'; s.append(av);
   rcNcmExplica(s, 'Por que isso importa:', 'você não sabe quanto a empresa importa, mas sabe quanto a cidade dela importa nos produtos ligados à atividade dela. Se a cidade é grande e está crescendo nesses produtos, a empresa provavelmente faz parte desse fluxo. Os países de origem mostram as rotas mais prováveis da conversa.');
-  if (!merc.length) { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Nenhum produto ligado à atividade (' + e.atividade + ') com importação registrada em ' + e.cidade + '. Informe o NCM em Visita para buscar um produto específico.'; s.append(t); rcNcmFonte(s, RC_PV_FONTE); return; }
+  if (!merc.length) { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = /\/[A-Z]{2}$/.test(e.cidade) ? 'Importação por cidade e produto só está detalhada para SP. Para ' + e.cidade + ', veja o total da cidade no Cenário macro.' : 'Nenhum produto ligado à atividade (' + e.atividade + ') com importação registrada em ' + e.cidade + '. Informe o NCM em Visita para buscar um produto específico.'; s.append(t); rcNcmFonte(s, RC_PV_FONTE); return; }
   const w = document.createElement('div'); w.className = 'rc-tablewrap';
   const t = document.createElement('table'); t.className = 'rc-table'; t.dataset.source = 'pv_mercado'; t.dataset.rowKey = 'sh4';
   const th = t.createTHead().insertRow(); ['Produto (SH4)', 'FOB 2026', 'vs 2025', 'Peso 2026', 'vs 2025', 'Posição em SP', 'Principais origens'].forEach((x, j) => { const c = document.createElement('th'); c.textContent = x; if (j > 0 && j < 6) c.className = 'num'; th.append(c); });
