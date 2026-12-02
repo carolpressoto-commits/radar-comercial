@@ -111,3 +111,12 @@ html[data-tema="escuro"] .rc .rc-mc-bolha{stroke:#0b1220}
 html[data-tema="escuro"] .rc .rc-mc-leg-barra{background:linear-gradient(90deg,#d9622b,#1e293b,#2f6df0)}
 html[data-tema="escuro"] .rc .rc-nf-chip{color:var(--rc-ink);background:var(--rc-card)}
 html[data-tema="escuro"] .rc .rc-nf-chip[aria-pressed="true"]{background:#2f6df0;border-color:#2f6df0;color:#fff}
+html[data-tema="escuro"] .rc .rc-cm-uf{fill:#1e293b;stroke:#0f172a}
+html[data-tema="escuro"] .rc .rc-cm-uf-on{fill:#1e3a66}
+html[data-tema="escuro"] .rc .rc-cm-rot{fill:#e2e8f0;stroke:#0f172a}
+html[data-tema="escuro"] .rc .rc-cm-kpis div{background:#16213a}
+html[data-tema="escuro"] .rc .rc-cm-kpis b{color:#e2e8f0}
+html[data-tema="escuro"] .rc .rc-cm-pin-matriz{fill:#93c5fd}
+html[data-tema="escuro"] .rc .rc-cm-item-sel{background:#3a2516}
+html[data-tema="escuro"] .rc .rc-cm-tag{background:#1e293b}
+html[data-tema="escuro"] .rc .rc-cm-mapa{background:#0f1a2e}

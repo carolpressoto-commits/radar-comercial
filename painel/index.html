@@ -470,6 +470,7 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
         </div>
       </div>
       <div data-draw="pv_lista" data-source="pv_grupos"></div>
+      <div data-draw="pv_mapa" data-source="conta_mapa macro_br"></div>
       <div class="rc-em-grid rc-pv-grupo" data-draw="hj_emp" data-source="emp_unidades emp_analise"></div>
       <div data-draw="pv_pipe" data-source="hj_busca_cart"></div>
       <div data-draw="pv_painel" data-source="pv_unidade pv_homonimos pv_mercado pv_alertas pv_reg"></div>
@@ -2169,6 +2170,7 @@ dash.draw('aula_corpo', (el) => {
 <script src="radar_busca.js"></script>
 <script src="radar_filtros.js"></script>
 <script src="radar_macro.js"></script>
+<script src="radar_mapa.js"></script>
 <script>
 dash.calc('lista_paises', {
   title: 'Países de origem da importação',
