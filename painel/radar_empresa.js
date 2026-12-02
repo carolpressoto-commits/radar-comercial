@@ -14,10 +14,10 @@ dash.calc('emp_perfis', {
 dash.calc('emp_benchmark', {
   title: 'Benchmark da empresa escolhida',
   description: 'Para a empresa escolhida: posição por capital social no setor e na atividade (classe CNAE), aberturas e encerramentos de unidades nos últimos 24 meses e as 12 empresas mais parecidas, com nota de 0 a 100 e os motivos. Os pesos da nota mudam com o foco escolhido.',
-  inputs: ['emp_perfis', 'eventos', 'cnaes'],
-  fn: (perfis, eventos, cnaes) => {
+  inputs: ['emp_perfis', 'eventos', 'cnaes', 'pv_unidade'],
+  fn: (perfis, eventos, cnaes, pu) => {
     const p = dash.params();
-    const raiz = rcEmpRaiz();
+    const raiz = rcEmpRaiz() || (pu[0] && pu[0].basico) || null;
     if (!raiz) return [];
     const alvo = perfis.find((x) => x.basico === raiz);
     if (!alvo) return [];
@@ -45,7 +45,7 @@ dash.draw('emp_bench', (el) => {
   el.replaceChildren();
   const g = dash.data('emp_benchmark');
   const s = document.createElement('section'); s.className = 'rc-block rc-an-sec'; el.append(s);
-  if (g.status !== 'ok' || !g.data.length) { const h = document.createElement('h2'); h.textContent = 'Benchmark de pares'; const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Selecione uma empresa no Briefing de conta ou no Grupo econômico.'; s.append(h, t); return; }
+  if (g.status !== 'ok' || !g.data.length) { const h = document.createElement('h2'); h.textContent = 'Benchmark de pares'; const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Busque uma conta no topo.'; s.append(h, t); return; }
   const d = g.data[0];
   const h = document.createElement('h2'); h.textContent = 'Comparáveis de ' + rcTitulo(d.nome); s.append(h);
   const ex = document.createElement('div'); ex.className = 'rc-an-explica'; const eb = document.createElement('b'); eb.textContent = 'Por que isso importa: ';

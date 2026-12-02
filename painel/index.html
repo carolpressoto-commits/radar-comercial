@@ -324,6 +324,7 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
   <header class="rc-head" id="topo">
     <div class="rc-eyebrow"><span>Inteligência comercial · Comércio exterior</span><span class="rc-pill"><span class="rc-dot"></span>Comexstat até out/2026</span></div>
     <h1 class="rc-title">Radar Comercial</h1>
+    <form class="rc-busca-global" id="rc-busca-global" role="search"><input id="rc-bg" class="rc-input" type="search" placeholder="Buscar conta: nome ou CNPJ" autocomplete="off" aria-label="Buscar conta"><button type="submit" class="rc-btn">Buscar</button></form>
     <div class="rc-fluxo" role="group" aria-label="Importação ou exportação"><button type="button" data-fx="imp" aria-pressed="true">Importação</button><button type="button" data-fx="exp" aria-pressed="false">Exportação</button></div>
     <p class="rc-lead">De janeiro a outubro de 2026, <b data-draw="t_escopo">—</b> <span class="rc-fx" data-draw="fx_1" data-source="kpis" data-i="importou" data-e="exportou"></span> <b data-draw="t_fob" data-source="kpis" data-field="fob_2026" data-row="0">—</b> <span data-draw="t_setor">—</span>, <b data-draw="t_var" data-source="kpis" data-field="variacao" data-row="0">—</b> sobre o mesmo período de 2025.</p>
   </header>
@@ -367,19 +368,6 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
   </div>
 
   <section id="hoje" class="rc-panel">
-    <section class="rc-block rc-hj-busca rc-sem-filtro" id="hj-busca-bloco">
-      <div class="rc-vi-busca">
-        <div class="rc-field">
-          <label for="hj-busca">Briefing de empresa</label>
-          <input id="hj-busca" class="rc-input" type="search" placeholder="Nome ou CNPJ. Ex.: LSI Válvulas ou 34.727.718" autocomplete="off">
-        </div>
-        <button type="button" class="rc-btn" id="hj-ir">Buscar</button>
-        <button type="button" class="rc-btn rc-linkbtn" id="hj-limpar" hidden>Limpar</button>
-      </div>
-      <div data-draw="hj_emp_lista" data-source="emp_grupos"></div>
-      <div class="rc-em-grid" data-draw="hj_emp" data-source="emp_unidades emp_analise"></div>
-      <div data-draw="hj_emp_extra" data-source="hj_busca_cart hj_busca_noticias"></div>
-    </section>
     <div data-draw="hj_pulso" data-source="hj_pulso_dados"></div>
     <section class="rc-block rc-an-sec">
       <h2>Maiores variações do ano</h2>
@@ -482,6 +470,8 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
         </div>
       </div>
       <div data-draw="pv_lista" data-source="pv_grupos"></div>
+      <div class="rc-em-grid rc-pv-grupo" data-draw="hj_emp" data-source="emp_unidades emp_analise"></div>
+      <div data-draw="pv_pipe" data-source="hj_busca_cart"></div>
       <div data-draw="pv_painel" data-source="pv_unidade pv_homonimos pv_mercado pv_alertas pv_reg"></div>
       <div data-draw="pv_inter" data-source="pv_internacional"></div>
       <div data-draw="pv_noticias" data-source="pv_noticias noticias_impacto"></div>
@@ -1203,7 +1193,7 @@ window.RC_GRUPOS = {
   hoje: [['hoje', 'Hoje']],
   macro: [['macro', 'Brasil']],
   prospectar: [['prioridades', 'Ranking de prospects'], ['alertas', 'Sinais de mercado'], ['importacoes', 'Mercado'], ['geografia', 'Rotas e geografia'], ['comparar', 'Comparativo de cidades']],
-  conta: [['visita', 'Briefing de conta'], ['carteira', 'Pipeline'], ['ncm', 'NCM e tributação'], ['empresa', 'Grupo econômico'], ['comparaveis', 'Benchmark de pares']],
+  conta: [['visita', 'Briefing de conta'], ['carteira', 'Pipeline'], ['ncm', 'NCM e tributação'], ['comparaveis', 'Benchmark de pares']],
   aprender: [['setores', 'Setores'], ['noticias', 'Notícias'], ['fiscal', 'Regimes fiscais'], ['glossario', 'Glossário'], ['metodologia', 'Metodologia']]
 };
 window.RC_LEAD = {
@@ -2434,7 +2424,7 @@ dash.draw('t_emp_unidades', (el) => {
     if (dig.length >= 10 && dig.length <= 11) { const l = document.createElement('a'); l.href = 'tel:+55' + dig; l.textContent = r.telefone; c4.append(l); } else c4.textContent = r.telefone || '';
   });
 });
-if (location.hash === '#empresa') rcAbrir('empresa');
+if (location.hash === '#empresa') rcAbrir('visita');
 </script>
 
 <script>
@@ -2449,7 +2439,7 @@ window.rcPvChave = (nome) => (rcNorm(nome).replace(/[^A-Z0-9 ]/g, ' ').split(/\s
 
 dash.calc('pv_grupos', {
   title: 'Busca da empresa da visita',
-  description: 'Unidades (estabelecimentos) cujo nome, nome fantasia ou CNPJ bate com a busca: base de SP (cinco setores) e fábricas de médio e grande porte de todo o Brasil, das maiores para as menores pelo capital social. Até 60.',
+  description: 'Unidades (estabelecimentos) cujo nome, nome fantasia ou CNPJ bate com a busca: base de SP (cinco setores) e fábricas, atacadistas e distribuidores de médio e grande porte de todo o Brasil, das maiores para as menores pelo capital social. Até 60.',
   inputs: ['empresas', 'fabricas_br'],
   fn: (empresas, fab) => {
     const p = dash.params();
@@ -2474,7 +2464,9 @@ dash.calc('pv_unidade', {
   inputs: ['pv_grupos', 'empresas', 'cnaes', 'fabricas_br', 'fabricas_cnaes'],
   fn: (grupos, empresas, cnaes, fab, fabCn) => {
     const p = dash.params();
-    const alvo = String(p.pv_u || '') || (grupos.length === 1 ? grupos[0].cnpj.replace(/\D/g, '') : '');
+    const umaRaiz = grupos.length && grupos.every((x) => x.basico === grupos[0].basico) ? grupos[0].basico : null;
+    const doGrupo = (p.em_b || umaRaiz) ? grupos.filter((x) => x.basico === (p.em_b || umaRaiz)).sort((a, b) => (a.tipo === 'Matriz' ? -1 : 1)) : [];
+    const alvo = String(p.pv_u || '') || (grupos.length === 1 ? grupos[0].cnpj.replace(/\D/g, '') : doGrupo.length ? doGrupo[0].cnpj.replace(/\D/g, '') : '');
     if (!alvo) return [];
     const e = rcEmpBR(empresas, fab).find((x) => (x.cnpj || '').replace(/\D/g, '') === alvo);
     if (!e) return [];
@@ -2590,7 +2582,8 @@ dash.onData(() => {
 });
 const rcPvBuscar = () => {
   const i = document.getElementById('pv-busca'), n = document.getElementById('pv-ncm');
-  dash.setParams({ pv: (i && i.value.trim()) || null, pv_u: null, pv_ncm: (n && n.value.trim()) || null });
+  const v = (i && i.value.trim()) || null;
+  dash.setParams({ pv: v, pv_u: null, pv_ncm: (n && n.value.trim()) || null, em: v, em_b: null, vi: null });
 };
 document.querySelectorAll('#pv-ir').forEach((b) => b.addEventListener('click', rcPvBuscar));
 document.querySelectorAll('#pv-busca, #pv-ncm').forEach((i) => i.addEventListener('keydown', (e) => { if (e.key === 'Enter') rcPvBuscar(); }));
@@ -2618,18 +2611,20 @@ dash.draw('pv_lista', (el) => {
   if (!p.pv) { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Busca por razão social, nome fantasia ou CNPJ. Fora da base, informe o NCM para consultar o regulatório.'; el.append(t); return; }
   if (g.status === 'loading') { el.textContent = 'Buscando…'; return; }
   if (g.status !== 'ok') return;
-  if (!g.data.length) { const t = document.createElement('p'); t.className = 'rc-pv-aviso'; t.textContent = 'Empresa não encontrada. A base cobre empresas de médio e grande porte: em SP, dos cinco setores; nos outros estados, fábricas (indústria de transformação). Tente outra parte do nome ou o CNPJ. ' + (p.pv_ncm ? 'Abaixo, os alertas regulatórios do NCM informado.' : 'Informe o NCM no campo ao lado para ver os alertas regulatórios.'); el.append(t); return; }
+  if (!g.data.length) { const t = document.createElement('p'); t.className = 'rc-pv-aviso'; t.textContent = 'Empresa não encontrada. A base cobre empresas de médio e grande porte: em SP, dos cinco setores; nos outros estados, fábricas, atacadistas e distribuidores. Tente outra parte do nome ou o CNPJ. ' + (p.pv_ncm ? 'Abaixo, os alertas regulatórios do NCM informado.' : 'Informe o NCM no campo ao lado para ver os alertas regulatórios.'); el.append(t); return; }
   if (u.status === 'ok' && u.data.length) {
     if (g.data.length > 1) { const v = document.createElement('button'); v.type = 'button'; v.className = 'rc-btn'; v.textContent = '← Trocar unidade (' + g.data.length + ' encontradas)'; v.addEventListener('click', () => dash.setParams({ pv_u: null })); el.append(v); }
     return;
   }
   const box = document.createElement('div'); box.className = 'rc-em-lista';
-  const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = g.data.length + (g.data.length === 60 ? '+' : '') + ' unidades encontradas. Escolha a que você vai visitar.'; box.append(t);
-  g.data.forEach((r, i) => {
+  // uma linha por empresa (raiz de CNPJ): abre a matriz, ou a maior unidade
+  const porRaiz = new Map(); g.data.forEach((r, i) => { const o = porRaiz.get(r.basico); if (!o) porRaiz.set(r.basico, { r, i, n: 1, cid: new Set([r.cidade]) }); else { o.n++; o.cid.add(r.cidade); if (r.tipo === 'Matriz' && o.r.tipo !== 'Matriz') { o.r = r; o.i = i; } } });
+  const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = porRaiz.size + (porRaiz.size === 1 ? ' empresa' : ' empresas') + '. Escolha uma.'; box.append(t);
+  [...porRaiz.values()].forEach(({ r, i, n: nu, cid }) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-em-op'; b.dataset.source = 'pv_grupos'; b.dataset.row = String(i);
     const l = document.createElement('span'); const n = document.createElement('b'); n.textContent = r.nome_fantasia || rcTitulo(r.razao_social); l.append(n);
     if (r.capital_origem === 'Multinacional') { const bd = document.createElement('span'); bd.className = 'rc-badge'; bd.textContent = 'Multinacional' + (r.pais_socio ? ' · ' + r.pais_socio : ''); l.append(bd); }
-    const s = document.createElement('div'); s.className = 'rc-card-sub'; s.textContent = [r.tipo + ' em ' + r.cidade, r.cnpj, r.nome_fantasia ? rcTitulo(r.razao_social) : null, r.setor].filter(Boolean).join(' · '); l.append(s);
+    const s = document.createElement('div'); s.className = 'rc-card-sub'; s.textContent = [nu > 1 ? nu + ' unidades em ' + cid.size + (cid.size === 1 ? ' cidade' : ' cidades') : r.tipo + ' em ' + r.cidade, r.nome_fantasia ? rcTitulo(r.razao_social) : null, r.setor].filter(Boolean).join(' · '); l.append(s);
     const c = document.createElement('span'); c.className = 'rc-card-sub'; c.textContent = rcBRL(r.capital_social);
     b.append(l, c); b.addEventListener('click', () => { const d = r.cnpj.replace(/\D/g, ''); dash.setParams({ pv_u: d, vi: d, em: d.slice(0, 8), em_b: d.slice(0, 8) }); });
     box.append(b);

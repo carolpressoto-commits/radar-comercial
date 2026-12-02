@@ -5,7 +5,7 @@ window.rcSetorCnae = (c) => { c = String(c || '').padStart(7, '0'); const d = c.
   if (d === '29' || cl === '2211' || c === '4530701' || c === '4530702') return 'Automotivo';
   if (['10', '11', '13', '14', '15', '31', '32'].includes(d) || ['2062', '2063', '1742', '4637', '4639', '4641', '4642', '4643', '4646', '4649'].includes(cl)) return 'Consumo';
   if (['22', '24', '25', '26', '27', '28'].includes(d) || cl.slice(0, 3) === '466') return 'Industrial';
-  return 'Outras indústrias'; };
+  return d === '45' || d === '46' ? 'Comércio e distribuição' : 'Outras indústrias'; };
 // Nome bate com a busca: todas as palavras no nome, ou a busca colada bate com o nome colado ("araymond" acha "A. RAYMOND")
 window.rcNomeBate = (nome, q) => { const n = rcNorm(nome), t = rcNorm(q).split(/\s+/).filter(Boolean); if (t.every((w) => n.includes(w))) return true; const qc = rcNorm(q).replace(/[^A-Z0-9]/g, ''); return qc.length >= 4 && n.replace(/[^A-Z0-9]/g, '').includes(qc); };
 let rcEmpBRc = null;
@@ -18,7 +18,7 @@ window.rcEmpBR = (empresas, fab) => {
 
 dash.calc('emp_grupos', {
   title: 'Empresas encontradas na busca',
-  description: 'Empresas (raiz de CNPJ) cujo nome, nome fantasia ou CNPJ bate com a busca, com número de unidades no Brasil (SP: cinco setores; demais estados: fábricas de médio e grande porte), cidades e capital social. Até 30, das maiores para as menores.',
+  description: 'Empresas (raiz de CNPJ) cujo nome, nome fantasia ou CNPJ bate com a busca, com número de unidades no Brasil (SP: cinco setores; demais estados: fábricas, atacadistas e distribuidores de médio e grande porte), cidades e capital social. Até 30, das maiores para as menores.',
   inputs: ['empresas', 'fabricas_br'],
   fn: (empresas, fab) => {
     const p = dash.params();
@@ -127,7 +127,7 @@ dash.onData(() => {
   const g = dash.data('emp_unidades');
   document.querySelectorAll('#em-unidades-bloco').forEach((s) => { s.hidden = !(g.status === 'ok' && g.data.length); });
 });
-const rcEmBuscar = () => { const i = document.getElementById('em-busca'); const v = i ? i.value.trim() : ''; dash.setParams({ em: v || null, em_b: null }); };
+const rcEmBuscar = () => { const i = document.getElementById('em-busca'); const v = i ? i.value.trim() : ''; dash.setParams({ em: v || null, em_b: null, pv: v || null, pv_u: null, vi: null }); };
 document.querySelectorAll('#em-ir').forEach((b) => b.addEventListener('click', rcEmBuscar));
 document.querySelectorAll('#em-busca').forEach((i) => i.addEventListener('keydown', (e) => { if (e.key === 'Enter') rcEmBuscar(); }));
 

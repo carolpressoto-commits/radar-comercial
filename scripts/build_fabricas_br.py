@@ -1,7 +1,8 @@
 # Fábricas do Brasil para a busca de empresa da Visão geral.
 # Fonte: cadastro aberto de CNPJ da Receita Federal (mês mais recente).
-# Filtro: estabelecimento ativo, atividade principal na indústria de transformação (CNAE 10 a 33),
-# empresa de porte "demais" (médio e grande), todas as UFs.
+# Filtro: estabelecimento ativo de empresa de porte "demais" (médio e grande), todas as UFs, com atividade principal
+# na indústria de transformação (CNAE 10 a 33), no comércio atacadista e distribuição (CNAE 46, menos representantes
+# comerciais 461) ou no comércio de autopeças (4530). No comércio, só empresas com capital social de R$ 1 mi ou mais (filtro aplicado depois, para o arquivo caber no celular).
 # Uso: python3 build_fabricas_br.py <pasta_saida> <pasta_trabalho>
 import csv, io, os, re, subprocess, sys, time, zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -51,22 +52,28 @@ csv.field_size_limit(10 ** 7)
 mun = {r[0]: r[1].strip().title() for r in linhas(baixa('Municipios.zip', 1))}
 cn = {r[0]: r[1].strip() for r in linhas(baixa('Cnaes.zip', 1))}
 
+def alvo(c):
+    if len(c) != 7: return False
+    return '10' <= c[:2] <= '33' or (c[:2] == '46' and c[:3] != '461') or c[:4] == '4530'
+
+# Empresas de porte "demais" primeiro, para filtrar os estabelecimentos sem guardar o país inteiro na memória
+emp = {}
+for i in range(10):
+    zp = baixa(f'Empresas{i}.zip')
+    for r in linhas(zp):
+        if len(r) >= 6 and r[5] == '05': emp[r[0]] = (r[1].strip(), r[4])
+    os.remove(zp); print('emp', i, len(emp), flush=True)
+
 est = []
 for i in range(10):
     zp = baixa(f'Estabelecimentos{i}.zip')
     for r in linhas(zp):
-        if len(r) < 23 or r[5] != '02': continue
+        if len(r) < 23 or r[5] != '02' or r[0] not in emp: continue
         c = r[11]
-        if not (len(c) == 7 and '10' <= c[:2] <= '33'): continue
+        if not alvo(c): continue
         est.append((r[0], r[1], r[2], r[3], r[4].strip(), r[10][:4], c, r[19], r[20], r[17].strip().title()))
     os.remove(zp); print('estab', i, len(est), flush=True)
-
-bas = {e[0] for e in est}; emp = {}
-for i in range(10):
-    zp = baixa(f'Empresas{i}.zip')
-    for r in linhas(zp):
-        if len(r) >= 6 and r[5] == '05' and r[0] in bas: emp[r[0]] = (r[1].strip(), r[4])
-    os.remove(zp); print('emp', i, len(emp), flush=True)
+bas = {e[0] for e in est}; emp = {k: v for k, v in emp.items() if k in bas}
 
 FIXP = {'Italia': 'Itália', 'Franca': 'França', 'Suica': 'Suíça', 'Japao': 'Japão', 'China, República Popular': 'China', 'Suecia': 'Suécia', 'Canada': 'Canadá', 'Austria': 'Áustria', 'Belgica': 'Bélgica', 'Mexico': 'México', 'Coreia Republica Da': 'Coreia do Sul', 'Virgens, Ilhas (Britanicas)': 'Ilhas Virgens Britânicas', 'Panama': 'Panamá', 'India': 'Índia', 'Australia': 'Austrália', 'Finlandia': 'Finlândia', 'Cayman,Ilhas': 'Ilhas Cayman', 'Emirados Arabes Unidos': 'Emirados Árabes Unidos', 'Países Baixos (Holanda)': 'Países Baixos', 'Hong-Kong': 'Hong Kong'}
 paisrfb = {r[0]: FIXP.get(r[1].strip().title(), r[1].strip().title()) for r in linhas(baixa('Paises.zip', 1))}

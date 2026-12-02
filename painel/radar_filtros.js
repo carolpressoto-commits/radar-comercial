@@ -55,3 +55,13 @@
   document.querySelectorAll('.rc-panel').forEach((s) => obs.observe(s, { attributes: true, attributeFilter: ['hidden'] }));
   aplicar();
 })();
+
+/* Esconde notas longas de explicação (o usuário é especialista). Ficam fonte, avisos curtos e contagens. */
+(function () {
+  const marca = (raiz) => raiz.querySelectorAll('p.rc-hint:not([data-ok])').forEach((p) => {
+    p.dataset.ok = '1'; const t = p.textContent || '';
+    if (t.length > 170 && !/^(Fonte|Atualizado)/.test(t.trim())) p.classList.add('rc-explica-longa');
+  });
+  const r = document.querySelector('.rc'); if (!r) return;
+  marca(r); new MutationObserver(() => marca(r)).observe(r, { childList: true, subtree: true });
+})();

@@ -22,13 +22,13 @@
     }
   });
 
-  const buscar = () => { const i = document.getElementById('hj-busca'); const v = i ? i.value.trim() : ''; dash.setParams({ em: v || null, em_b: null }); };
+  const buscar = () => { const i = document.getElementById('hj-busca'); const v = i ? i.value.trim() : ''; dash.setParams({ em: v || null, em_b: null, pv: v || null, pv_u: null, vi: null }); };
   document.querySelectorAll('#hj-ir').forEach((b) => b.addEventListener('click', buscar));
   document.querySelectorAll('#hj-busca').forEach((i) => i.addEventListener('keydown', (e) => { if (e.key === 'Enter') buscar(); }));
-  document.querySelectorAll('#hj-limpar').forEach((b) => b.addEventListener('click', () => { dash.setParams({ em: null, em_b: null }); const i = document.getElementById('hj-busca'); if (i) { i.value = ''; i.focus(); } }));
+  document.querySelectorAll('#hj-limpar').forEach((b) => b.addEventListener('click', () => { dash.setParams({ em: null, em_b: null, pv: null, pv_u: null, vi: null }); const i = document.getElementById('hj-busca'); if (i) { i.value = ''; i.focus(); } }));
   dash.onData(() => {
     const p = dash.params();
-    document.querySelectorAll('#hj-busca').forEach((i) => { if (document.activeElement !== i) i.value = p.em || ''; });
+    document.querySelectorAll('#hj-busca, #rc-bg').forEach((i) => { if (document.activeElement !== i) i.value = p.em || ''; });
     document.querySelectorAll('#hj-limpar').forEach((b) => { b.hidden = !p.em; });
   });
 
@@ -77,3 +77,33 @@
     el.append(grid);
   });
 })();
+
+/* Busca global no topo: abre a página da conta (Contas › Briefing de conta) com tudo da empresa */
+(function () {
+  const f = document.getElementById('rc-busca-global'), i = document.getElementById('rc-bg');
+  if (!f || !i) return;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault(); const v = i.value.trim(); if (!v) return;
+    dash.setParams({ em: v, em_b: null, pv: v, pv_u: null, vi: null }); i.blur();
+    rcAbrir('visita'); const d = document.getElementById('pv'); setTimeout(() => (d || document.body).scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  });
+})();
+
+dash.draw('pv_pipe', (el) => {
+  el.replaceChildren();
+  const u = dash.data('pv_unidade'); if (u.status !== 'ok' || !u.data.length) return;
+  const c = dash.data('hj_busca_cart');
+  const s = document.createElement('section'); s.className = 'rc-block rc-em-sec';
+  const h = document.createElement('h2'); h.textContent = 'Pipeline'; s.append(h);
+  if (c.status === 'ok' && c.data.length) {
+    const r = c.data[0]; const ul = document.createElement('ul');
+    const li = (t) => { const x = document.createElement('li'); x.textContent = t; ul.append(x); };
+    li('Etapa: ' + (RC_ETAPA_NOME[r.etapa] || r.etapa));
+    if (r.proximo) li('Próximo passo: ' + r.proximo + (r.data_proximo ? ' (' + rcDataBR(r.data_proximo) + ')' : ''));
+    if (r.nota) li('Nota: ' + r.nota);
+    s.append(ul);
+  } else { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Fora do pipeline.'; s.append(t); }
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-btn rc-linkbtn'; b.textContent = 'Abrir pipeline';
+  b.addEventListener('click', () => { rcAbrir('carteira'); window.scrollTo({ top: 0, behavior: 'smooth' }); }); s.append(b);
+  el.append(s);
+});

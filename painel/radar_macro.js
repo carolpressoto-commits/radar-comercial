@@ -250,7 +250,7 @@
       if (top.length) {
         sec.append(el('span', 'rc-sec-t', 'Maiores empresas da base na cidade'));
         const ul = el('ul', 'rc-mc-emp');
-        top.forEach((e) => { const li = el('li'); const bt = el('button', 'rc-mc-emp-bt', e.nome); bt.type = 'button'; bt.title = 'Abrir o briefing da empresa'; bt.addEventListener('click', () => { dash.setParams({ em: e.b, em_b: e.b }); rcAbrir('hoje'); window.scrollTo({ top: 0, behavior: 'smooth' }); }); li.append(bt, el('span', 'rc-hint', ' capital ' + rcUSD(e.cap).replace('US$', 'R$') + (e.pais ? ' · sócio ' + e.pais : ''))); ul.append(li); });
+        top.forEach((e) => { const li = el('li'); const bt = el('button', 'rc-mc-emp-bt', e.nome); bt.type = 'button'; bt.title = 'Abrir o briefing da empresa'; bt.addEventListener('click', () => { dash.setParams({ em: e.b, em_b: e.b, pv: e.b, pv_u: null }); rcAbrir('visita'); window.scrollTo({ top: 0, behavior: 'smooth' }); }); li.append(bt, el('span', 'rc-hint', ' capital ' + rcUSD(e.cap).replace('US$', 'R$') + (e.pais ? ' · sócio ' + e.pais : ''))); ul.append(li); });
         sec.append(ul);
       }
     }
@@ -341,7 +341,7 @@
     const ul = el('ul', 'rc-mc-emp');
     d.empresas.forEach((e) => {
       const li = el('li'); const bt = el('button', 'rc-mc-emp-bt', e.nome); bt.type = 'button'; bt.title = 'Abrir o briefing da empresa';
-      bt.addEventListener('click', () => { dash.setParams({ em: e.basico, em_b: e.basico }); rcAbrir('hoje'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      bt.addEventListener('click', () => { dash.setParams({ em: e.basico, em_b: e.basico, pv: e.basico, pv_u: null }); rcAbrir('visita'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
       li.append(bt, el('span', 'rc-hint', ' ' + e.cidade + '/' + e.uf + ' · ' + nomeCurto(e.atividade) + (e.multinacional ? ' · sócio ' + (e.pais || 'estrangeiro') : '')));
       ul.append(li);
     });
