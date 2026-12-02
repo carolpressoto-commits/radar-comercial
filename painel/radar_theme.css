@@ -557,6 +557,7 @@
 .rc .rc-mc-serie{width:100%;height:auto;display:block;margin-top:10px}
 .rc .rc-mc-eixo line{stroke:var(--rc-line)}.rc .rc-mc-eixo path{display:none}.rc .rc-mc-eixo text,.rc .rc-mc-eixo-x text{font-size:10.5px;fill:var(--rc-mute)}
 .rc .rc-mc-ab{fill:#2f6df0}.rc .rc-mc-bx{fill:#d9622b}
+.rc .rc-mc-ab.rc-mc-ant,.rc .rc-mc-bx.rc-mc-ant{opacity:.38}
 .rc .rc-mc-leg2{display:flex;gap:16px;font-size:12px;color:var(--rc-mute);margin:4px 0}
 .rc .rc-mc-leg2 span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .rc .rc-mc-leg-ab::before{background:#2f6df0}.rc .rc-mc-leg-bx::before{background:#d9622b}

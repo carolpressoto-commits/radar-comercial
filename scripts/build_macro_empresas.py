@@ -57,9 +57,20 @@ def linhas(zp):
             yield from csv.reader(io.TextIOWrapper(f, encoding='latin-1', newline=''), delimiter=';', quotechar='"')
 
 csv.field_size_limit(10 ** 7)
-# por (uf, siafi): ativos, ativos_ind, abertos12, abertos12_ind, baixados12, baixados12_ind, abertos_ant, baixados_ant
-mun = defaultdict(lambda: [0] * 8)
+# Por (uf, siafi): ativos hoje e, por ano civil, aberturas e baixas (total e indústria).
+# Anos: 2021 até o ano do último mês fechado; o ano corrente vai até esse mês. O ano anterior também ganha a versão "ytd" (mesmos meses).
+ANOS = list(range(2021, fy + 1))
+mun = defaultdict(lambda: defaultdict(int))
 serie = defaultdict(lambda: [0, 0, 0, 0])   # yyyymm -> aberturas, baixas, aberturas_ind, baixas_ind
+ytd_mes = f'{fm:02d}'
+def conta(o, pre, data, ind):
+    y = int(data[:4])
+    if y < 2021 or data[:6] > fim[:6]: return
+    o[f'{pre}_{y}'] += 1
+    if ind: o[f'{pre}i_{y}'] += 1
+    if y == fy - 1 and data[4:6] <= ytd_mes:
+        o[f'{pre}_{y}ytd'] += 1
+        if ind: o[f'{pre}i_{y}ytd'] += 1
 for i in range(10):
     zp = baixa(f'Estabelecimentos{i}.zip')
     for r in linhas(zp):
@@ -70,32 +81,21 @@ for i in range(10):
         o = mun[(uf, cod)]
         sit, dsit, dini = r[5], r[6], r[10]
         if sit == '02':
-            o[0] += 1
-            if ind: o[1] += 1
-        if ini <= dini <= fim:
-            o[2] += 1
-            if ind: o[3] += 1
-        elif ini_ant <= dini < ini:
-            o[6] += 1
-        if sit == '08' and dsit:
-            if ini <= dsit <= fim:
-                o[4] += 1
-                if ind: o[5] += 1
-            elif ini_ant <= dsit < ini:
-                o[7] += 1
-        if ini_ant <= dini <= fim:
-            s = serie[dini[:6]]; s[0] += 1
-            if ind: s[2] += 1
-        if sit == '08' and ini_ant <= dsit <= fim:
-            s = serie[dsit[:6]]; s[1] += 1
-            if ind: s[3] += 1
+            o['ativos'] += 1
+            if ind: o['ativos_ind'] += 1
+        if len(dini) == 8:
+            conta(o, 'ab', dini, ind)
+            if '20210101' <= dini <= fim: s = serie[dini[:6]]; s[0] += 1; s[2] += ind
+        if sit == '08' and len(dsit) == 8:
+            conta(o, 'bx', dsit, ind)
+            if '20210101' <= dsit <= fim: s = serie[dsit[:6]]; s[1] += 1; s[3] += ind
     os.remove(zp); print('estab', i, len(mun), flush=True)
 
+cols = ['ativos', 'ativos_ind'] + [f'{p}_{y}' for y in ANOS for p in ('ab', 'abi', 'bx', 'bxi')] + [f'{p}_{fy - 1}ytd' for p in ('ab', 'abi', 'bx', 'bxi')]
 with open(OUT + '/macro_empresas.csv', 'w', newline='') as f:
-    w = csv.writer(f, lineterminator='\n')
-    w.writerow(['uf', 'siafi', 'ativos', 'ativos_ind', 'abertos_12m', 'abertos_12m_ind', 'baixados_12m', 'baixados_12m_ind', 'abertos_12m_ant', 'baixados_12m_ant'])
-    for (uf, cod), o in sorted(mun.items()): w.writerow([uf, cod, *o])
+    w = csv.writer(f, lineterminator='\n'); w.writerow(['uf', 'siafi'] + cols)
+    for (uf, cod), o in sorted(mun.items()): w.writerow([uf, cod] + [o.get(c, 0) for c in cols])
 with open(OUT + '/macro_empresas_serie.csv', 'w', newline='') as f:
     w = csv.writer(f, lineterminator='\n'); w.writerow(['mes', 'aberturas', 'baixas', 'aberturas_ind', 'baixas_ind'])
     for k in sorted(serie): w.writerow([k, *serie[k]])
-print('FIM', mes, ini[:6], fim[:6], len(mun), flush=True)
+print('FIM', mes, 'ate', fim[:6], len(mun), flush=True)
