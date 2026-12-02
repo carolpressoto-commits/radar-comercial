@@ -7,12 +7,17 @@ window.rcSetorCnae = (c) => { c = String(c || '').padStart(7, '0'); const d = c.
   if (['22', '24', '25', '26', '27', '28'].includes(d) || cl.slice(0, 3) === '466') return 'Industrial';
   return d === '45' || d === '46' ? 'Comércio e distribuição' : 'Outras indústrias'; };
 // Nome bate com a busca: todas as palavras no nome, ou a busca colada bate com o nome colado ("araymond" acha "A. RAYMOND")
-window.rcNomeBate = (nome, q) => { const n = rcNorm(nome), t = rcNorm(q).split(/\s+/).filter(Boolean); if (t.every((w) => n.includes(w))) return true; const qc = rcNorm(q).replace(/[^A-Z0-9]/g, ''); return qc.length >= 4 && n.replace(/[^A-Z0-9]/g, '').includes(qc); };
+window.rcNomeBate = (nome, q) => { const n = rcNorm(nome).replace(/[^A-Z0-9]+/g, ' ').trim(), pal = n.split(' '), t = rcNorm(q).replace(/[^A-Z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+  if (t.length && t.every((w) => pal.some((x) => x.startsWith(w)))) return true; // cada palavra buscada começa uma palavra do nome
+  const qc = t.join(''); if (qc.length < 4) return false; // colado: "araymond" acha "A. RAYMOND", sem achar "Wheaton" em "eaton"
+  const c = pal.join(''); let off = 0; for (const x of pal) { if (c.startsWith(qc, off)) return true; off += x.length; } return false; };
+// Busca frouxa (quando nenhuma empresa tem todas as palavras): basta uma palavra de 4+ letras. "Kraft Heinz" acha "Heinz Brasil".
+window.rcNomeBateAlgum = (nome, q) => { const pal = rcNorm(nome).replace(/[^A-Z0-9]+/g, ' ').trim().split(' '); return rcNorm(q).replace(/[^A-Z0-9]+/g, ' ').trim().split(' ').filter((w) => w.length >= 4).some((w) => pal.some((x) => x.startsWith(w))); };
 let rcEmpBRc = null;
 window.rcEmpBR = (empresas, fab) => {
   if (rcEmpBRc && rcEmpBRc.a === empresas && rcEmpBRc.b === fab) return rcEmpBRc.v;
   const vistos = new Set(empresas.map((e) => e.cnpj));
-  const v = empresas.map((e) => ({ ...e, uf: 'SP' })).concat((fab || []).filter((f) => !vistos.has(f.cnpj)).map((f) => ({ ...f, cidade: f.uf === 'SP' ? f.cidade : f.cidade + '/' + f.uf, setor: rcSetorCnae(f.cnae), telefone: '', cep: '', endereco: '', br: true })));
+  const v = empresas.map((e) => ({ ...e, uf: 'SP' })).concat((fab || []).filter((f) => !vistos.has(f.cnpj) && f.uf !== 'EX').map((f) => ({ ...f, cidade: f.uf === 'SP' ? f.cidade : f.cidade + '/' + f.uf, setor: rcSetorCnae(f.cnae), telefone: '', cep: '', endereco: '', br: true })));
   rcEmpBRc = { a: empresas, b: fab, v }; return v;
 };
 
@@ -46,10 +51,11 @@ dash.calc('emp_grupos', {
 dash.calc('emp_unidades', {
   title: 'Unidades da empresa escolhida',
   description: 'Estabelecimentos ativos no Brasil da empresa escolhida (mesma raiz de CNPJ), matriz primeiro, com endereço, atividade e telefone.',
-  inputs: ['emp_grupos', 'empresas', 'cnaes', 'fabricas_br', 'fabricas_cnaes'],
-  fn: (grupos, empresas, cnaes, fab, fabCn) => {
+  inputs: ['emp_grupos', 'empresas', 'cnaes', 'fabricas_br', 'fabricas_cnaes', 'pv_unidade'],
+  fn: (grupos, empresas, cnaes, fab, fabCn, pu) => {
     const p = dash.params();
-    const b = p.em_b && grupos.some((x) => x.basico === p.em_b) ? p.em_b : grupos.length === 1 ? grupos[0].basico : null;
+    // a empresa aberta na página da conta manda; depois a escolhida na lista; depois o resultado único
+    const b = (pu[0] && pu[0].basico) || (p.em_b && grupos.some((x) => x.basico === p.em_b) ? p.em_b : grupos.length === 1 ? grupos[0].basico : null);
     if (!b) return [];
     const nome = new Map(fabCn.concat(cnaes).map((c) => [c.cnae, c.descricao]));
     return rcEmpBR(empresas, fab).filter((e) => (e.cnpj || '').replace(/\D/g, '').slice(0, 8) === b)
