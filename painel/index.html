@@ -330,9 +330,9 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
 
   <div class="rc-tabs" role="tablist" aria-label="Seções do radar">
     <button type="button" class="rc-tab" role="tab" data-tab="hoje" aria-selected="true">Visão geral</button>
+    <button type="button" class="rc-tab" role="tab" data-tab="conta" aria-selected="false">Contas</button>
     <button type="button" class="rc-tab" role="tab" data-tab="macro" aria-selected="false">Cenário macro</button>
     <button type="button" class="rc-tab" role="tab" data-tab="prospectar" aria-selected="false">Prospecção</button>
-    <button type="button" class="rc-tab" role="tab" data-tab="conta" aria-selected="false">Contas</button>
     <button type="button" class="rc-tab" role="tab" data-tab="aprender" aria-selected="false">Inteligência</button>
   </div>
   <nav class="rc-grupo-nav" id="rc-grupo-nav" aria-label="Partes da seção"></nav>
@@ -875,6 +875,8 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
   </section>
 
   <section id="noticias" class="rc-panel" hidden>
+    <section data-draw="n_filtro" data-source="n_setor_lista"></section>
+    <h2 class="rc-nf-h2">Mercado e frete · vale para todos os setores</h2>
     <p class="rc-hint">Atualizado em <span data-draw="n_data" data-source="noticias">—</span>.</p>
     <div class="rc-kpis" id="painel-mercado" data-draw="n_painel" data-source="mercado"></div>
     <div class="rc-news" id="lista-noticias" data-draw="n_lista" data-source="noticias"></div>
@@ -1201,7 +1203,7 @@ window.RC_GRUPOS = {
   hoje: [['hoje', 'Hoje']],
   macro: [['macro', 'Brasil']],
   prospectar: [['prioridades', 'Ranking de prospects'], ['alertas', 'Sinais de mercado'], ['importacoes', 'Mercado'], ['geografia', 'Rotas e geografia'], ['comparar', 'Comparativo de cidades']],
-  conta: [['carteira', 'Pipeline'], ['visita', 'Briefing de conta'], ['ncm', 'NCM e tributação'], ['empresa', 'Grupo econômico'], ['comparaveis', 'Benchmark de pares']],
+  conta: [['visita', 'Briefing de conta'], ['carteira', 'Pipeline'], ['ncm', 'NCM e tributação'], ['empresa', 'Grupo econômico'], ['comparaveis', 'Benchmark de pares']],
   aprender: [['setores', 'Setores'], ['noticias', 'Notícias'], ['fiscal', 'Regimes fiscais'], ['glossario', 'Glossário'], ['metodologia', 'Metodologia']]
 };
 window.RC_LEAD = {

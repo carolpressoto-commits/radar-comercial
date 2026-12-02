@@ -109,3 +109,5 @@ html[data-tema="escuro"] .rc .rc-mc-var.rc-up,html[data-tema="escuro"] .rc .rc-m
 html[data-tema="escuro"] .rc .rc-mc-var.rc-down,html[data-tema="escuro"] .rc .rc-mc-kv-sub.rc-down{color:#fb923c}
 html[data-tema="escuro"] .rc .rc-mc-bolha{stroke:#0b1220}
 html[data-tema="escuro"] .rc .rc-mc-leg-barra{background:linear-gradient(90deg,#d9622b,#1e293b,#2f6df0)}
+html[data-tema="escuro"] .rc .rc-nf-chip{color:var(--rc-ink);background:var(--rc-card)}
+html[data-tema="escuro"] .rc .rc-nf-chip[aria-pressed="true"]{background:#2f6df0;border-color:#2f6df0;color:#fff}

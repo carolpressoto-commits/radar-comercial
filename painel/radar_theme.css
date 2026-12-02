@@ -570,3 +570,11 @@
   .rc .rc-mc-item .rc-mc-ganho{display:none}
 }
 .rc .rc-mc-ficha > .rc-btn,.rc [data-draw="mc_mapa"] > .rc-btn{width:auto;align-self:flex-start;display:inline-flex}
+/* Notícias por setor */
+.rc .rc-nf h2 { margin: 0 0 10px; font-size: 18px; }
+.rc .rc-nf-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.rc .rc-nf-chip { border: 1px solid var(--rc-line-2); background: var(--rc-card, #fff); color: var(--rc-navy); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.rc .rc-nf-chip[aria-pressed="true"] { background: var(--rc-navy); border-color: var(--rc-navy); color: #fff; }
+.rc .rc-nf-busca { width: 100%; max-width: 460px; margin-bottom: 6px; }
+.rc .rc-nf-tags { font-size: 12px; color: var(--rc-mute); margin: 4px 0; }
+.rc .rc-nf-h2 { margin: 22px 0 2px; font-size: 18px; }

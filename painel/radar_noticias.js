@@ -106,3 +106,56 @@ dash.draw('cart_not_sel', (el) => {
   el.append(h);
   rows.forEach(([n, i]) => el.append(rcNotCard(n, 'cart_noticias', i, true)));
 });
+
+/* Aba Notícias: filtro por setor e busca por texto.
+   O setor é o filtro global do Radar (param setor), então escolher aqui também filtra as outras telas, e vice-versa.
+   n_q = texto buscado em título, tema, resumo, ação e atividades citadas. */
+const RC_NF_SETORES = ['Automotivo', 'Consumo', 'Farmacêutico', 'Hi tech', 'Industrial'];
+const rcNfNorm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const rcNfBate = (q, partes) => { if (!q) return true; const t = rcNfNorm(partes.join(' ')); return rcNfNorm(q).split(/\s+/).filter(Boolean).every((w) => t.includes(w)); };
+
+dash.calc('n_setor_lista', {
+  title: 'Notícias por setor',
+  description: 'Notícias da base semanal de impacto filtradas pelo setor do filtro global e pelo texto buscado. Uma notícia entra no setor quando ele está entre os setores-alvo dela; as que citam só uma empresa aparecem em Todos os setores.',
+  inputs: ['noticias_impacto'],
+  fn: (ind) => {
+    const p = dash.params(), s = p.setor || '', q = p.n_q || '';
+    return rcNotLista(ind).filter((n) => {
+      const a = n.alvo || {}; const set = a.setores || [];
+      if (s && !set.includes(s)) return false;
+      return rcNfBate(q, [n.titulo, n.tema, n.resumo, n.acao, set.join(' '), (a.cnae || []).map((c) => c[1]).join(' '), (a.paises || []).join(' ')]);
+    }).sort((x, y) => String(y.data).localeCompare(String(x.data)))
+      .map((n) => ({ id: n.id, data: n.data, tema: n.tema, impacto: n.impacto, titulo: n.titulo, resumo: n.resumo, acao: n.acao, fonte: n.fonte, link: n.link, setores: ((n.alvo || {}).setores || []).join(', '), atividades: ((n.alvo || {}).cnae || []).filter((c) => String(c[1]).includes(':')).slice(0, 3).map((c) => c[1].split(':')[0]).join('; ') }));
+  }
+});
+
+dash.draw('n_filtro', (el) => {
+  const p = dash.params(), s = p.setor || '';
+  if (!el.dataset.ok) {
+    el.dataset.ok = '1'; el.className = 'rc-block rc-nf';
+    const h = document.createElement('h2'); h.textContent = 'Notícias por setor';
+    const chips = document.createElement('div'); chips.className = 'rc-nf-chips'; chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Setor');
+    [['', 'Todos os setores']].concat(RC_NF_SETORES.map((x) => [x, x])).forEach(([v, t]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-nf-chip'; b.dataset.v = v; b.textContent = t;
+      b.addEventListener('click', () => dash.setParams({ setor: v || null })); chips.append(b);
+    });
+    const busca = document.createElement('input'); busca.type = 'search'; busca.className = 'dash-input rc-nf-busca'; busca.placeholder = 'Buscar: frete, China, cosméticos, tarifa…'; busca.setAttribute('aria-label', 'Buscar nas notícias');
+    busca.value = p.n_q || '';
+    let t; busca.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => dash.setParams({ n_q: busca.value.trim() || null }), 250); });
+    const lista = document.createElement('div'); lista.className = 'rc-not-lista rc-nf-lista';
+    el.append(h, chips, busca, lista);
+  }
+  el.querySelectorAll('.rc-nf-chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === s)));
+  const lista = el.querySelector('.rc-nf-lista'); lista.replaceChildren();
+  const g = dash.data('n_setor_lista');
+  if (g.status !== 'ok') { const x = document.createElement('p'); x.className = 'rc-hint'; x.textContent = 'Carregando…'; lista.append(x); return; }
+  el.querySelector('.rc-nf-cont')?.remove();
+  const cont = document.createElement('p'); cont.className = 'rc-hint rc-nf-cont';
+  cont.textContent = g.data.length ? g.data.length + (g.data.length === 1 ? ' notícia' : ' notícias') + (s ? ' que afetam ' + s : '') + (p.n_q ? ' com "' + p.n_q + '"' : '') + '.' : 'Nenhuma notícia' + (s ? ' de ' + s : '') + (p.n_q ? ' com "' + p.n_q + '"' : '') + ' nesta semana. Tente outro setor ou outra palavra.';
+  lista.before(cont);
+  g.data.forEach((n, i) => {
+    const c = rcNotCard(n, 'n_setor_lista', i);
+    if (n.setores || n.atividades) { const tg = document.createElement('p'); tg.className = 'rc-nf-tags'; tg.textContent = [n.setores && 'Setores: ' + n.setores, n.atividades && 'Quem sente: ' + n.atividades].filter(Boolean).join(' · '); c.insertBefore(tg, c.querySelector('.rc-not-acao') || null); }
+    lista.append(c);
+  });
+});
