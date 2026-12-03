@@ -23,7 +23,16 @@
       const raizes = new Set([raiz]);
       const meus = new Set(palavras(u.razao_social));
       // mesmo grupo: mesmo país de sócio estrangeiro e o primeiro nome de um aparece no nome do outro (Robert Bosch e Bosch Rexroth)
-      if (marca && pais) todas.forEach((e) => { if (e.pais_socio !== pais) return; const w = palavras(e.razao_social); if (w.length && (meus.has(w[0]) || w.includes(marca))) raizes.add(String(e.cnpj).replace(/\D/g, '').slice(0, 8)); });
+      // ou: os dois têm sócio estrangeiro (a holding muda de país: Alemanha, Países Baixos, Luxemburgo) e o primeiro nome é a mesma marca;
+      // ou: marca longa e inconfundível (8+ letras, ex. THYSSENKRUPP) como primeiro nome, mesmo com holding brasileira
+      const mult = u.capital_origem === 'Multinacional';
+      if (marca) todas.forEach((e) => {
+        const w = palavras(e.razao_social); if (!w.length) return;
+        const ok = (pais && e.pais_socio === pais && (meus.has(w[0]) || w.includes(marca)))
+          || (mult && e.capital_origem === 'Multinacional' && w[0] === marca && marca.length >= 5)
+          || (marca.length >= 8 && w[0] === marca);
+        if (ok) raizes.add(String(e.cnpj).replace(/\D/g, '').slice(0, 8));
+      });
       const nomeCn = new Map(fabCn.concat(cnaes).map((c) => [String(c.cnae), c.descricao]));
       const col = cid.length ? Object.keys(cid[0]).filter((k) => /^imp_\d{4}$/.test(k)).sort().pop() : null;
       const geo = new Map(cid.map((c) => [c.uf + '|' + rcNorm(c.cidade), c]));
@@ -134,7 +143,7 @@
       const r0 = lista[0], bloco = el('div', 'rc-cm-cnpj');
       const h = el('div', 'rc-cm-cnpj-h');
       h.append(el('b', null, r0.razao), el('span', null, b.replace(/^(\d{2})(\d{3})(\d{3})$/, '$1.$2.$3')), el('span', null, lista.length + (lista.length === 1 ? ' unidade' : ' unidades')));
-      if (!r0.principal) h.append(el('span', 'rc-cm-tag', 'mesmo nome e mesmo sócio estrangeiro'));
+      if (!r0.principal) h.append(el('span', 'rc-cm-tag', 'mesma marca, outro CNPJ'));
       bloco.append(h);
       if (!lista.some((x) => x.tipo === 'Matriz')) bloco.append(el('p', 'rc-hint', 'Matriz fora da base (atividade principal fora de indústria e atacado).'));
       const ul = el('ul', 'rc-cm-lista');
