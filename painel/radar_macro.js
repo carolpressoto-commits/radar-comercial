@@ -316,7 +316,7 @@
       ol.append(li);
     });
     box.append(ol);
-    if (window.innerWidth < 700 && rows.length > 8) {
+    if (rows.length > 8) {
       const itens = [...ol.children]; let aberto = false;
       const ajusta = () => itens.forEach((li, i) => { li.hidden = !aberto && i >= 8; });
       const mais = el('button', 'rc-btn rc-linkbtn', 'Ver todos os ' + rows.length); mais.type = 'button';

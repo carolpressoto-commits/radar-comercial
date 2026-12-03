@@ -751,3 +751,19 @@ html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }
 .rc .rc-em-loc { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; color: var(--rc-navy); }
 .rc .rc-ct-onde { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; margin: 4px 0; cursor: pointer; }
 .rc .rc-fonte-oculta { display: none !important; }
+/* Mercado: ritmo vertical único, cartões alinhados */
+.rc #macro:not([hidden]) { display: flex; flex-direction: column; gap: 20px; }
+.rc #macro > *, .rc #macro .rc-mc-grid { margin: 0; }
+.rc #macro > div:empty { display: none; }
+.rc #macro .rc-mc-ctrl { margin: 4px 0 0; padding: 14px 18px; background: var(--rc-card, #fff); border: 1px solid var(--rc-line); border-radius: 12px; }
+.rc #macro .rc-mc-per { color: var(--rc-mute); font-size: 12.5px; }
+.rc #macro .rc-pulso { gap: 16px; align-items: stretch; }
+.rc #macro .rc-pulso-card { padding: 18px 20px; min-height: 132px; overflow: hidden; }
+.rc #macro .rc-mc-grid { gap: 20px; align-items: stretch; }
+.rc #macro .rc-block { padding: 22px 24px; margin: 0; }
+.rc #macro .rc-block > h2 { margin: 0 0 14px; font-size: 16px; }
+.rc #macro .rc-mc-item { padding: 9px 6px; }
+.rc #macro .rc-mc-prods { margin: 14px 0 10px; gap: 4px; }
+.rc #macro .rc-mc-prod { padding: 10px 10px; }
+@media (min-width: 900px) { .rc #macro #mc-prod-det > div { position: sticky; top: 80px; } }
+@media (max-width: 700px) { .rc #macro .rc-block { padding: 16px; } .rc #macro:not([hidden]) { gap: 14px; } }
