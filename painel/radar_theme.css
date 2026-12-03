@@ -705,3 +705,34 @@ html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }
 .rc details.rc-colap[open] > summary::after { content: '−'; }
 .rc details.rc-colap[open] > summary { margin-bottom: 8px; }
 .rc details.rc-colap-pv > summary { font-size: 16px; padding: 4px 0; }
+/* Mapa da conta, versão profissional: terra branca, mar claro, marcadores com forma e anel */
+.rc .rc-cm-mapa { position: relative; background: #eaf0f6; border: 1px solid var(--rc-line); border-radius: 10px; }
+.rc .rc-cm-uf { fill: #ffffff; stroke: #c9d3df; stroke-width: .8; }
+.rc .rc-cm-uf-on { fill: #f7f9fc; stroke: #9fb0c4; stroke-width: 1; }
+.rc .rc-cm-sig { font-size: 10px; font-weight: 600; letter-spacing: .08em; fill: #9aa8b8; text-anchor: middle; pointer-events: none; }
+.rc .rc-cm-pt { cursor: pointer; outline: none; }
+.rc .rc-cm-hit { fill: transparent; }
+.rc .rc-cm-mk { fill: #1f4e9c; stroke: #fff; stroke-width: 2; }
+.rc .rc-cm-pt-outro .rc-cm-mk { fill: #0a9a87; }
+.rc .rc-cm-halo { fill: none; stroke: #d9622b; stroke-width: 2.5; }
+.rc .rc-cm-pt:hover .rc-cm-mk, .rc .rc-cm-pt:focus-visible .rc-cm-mk { stroke: #0b1b34; }
+.rc .rc-cm-n { font-size: 8px; font-weight: 700; fill: #fff; text-anchor: middle; pointer-events: none; }
+.rc .rc-cm-rot { font-size: 12px; font-weight: 600; fill: #1e293b; paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+.rc .rc-cm-rot-sel { fill: #b4501f; }
+.rc .rc-cm-tip { position: absolute; z-index: 3; width: 200px; background: #0b1b34; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.4; display: flex; flex-direction: column; gap: 2px; pointer-events: none; box-shadow: 0 4px 14px rgba(11, 27, 52, .25); }
+.rc .rc-cm-tip b { font-size: 13px; } .rc .rc-cm-tip .rc-cm-tip-s { color: #b9c6d8; }
+.rc .rc-cm-leg { gap: 14px; margin: 8px 0 12px; }
+.rc .rc-cm-leg span::before { display: none; }
+.rc .rc-cm-li { display: inline-flex; align-items: center; gap: 6px; }
+.rc .rc-cm-li i { display: inline-block; width: 10px; height: 10px; }
+.rc .rc-cm-li-mat { background: #1f4e9c; border-radius: 2px; }
+.rc .rc-cm-li-fil { background: #1f4e9c; border-radius: 50%; }
+.rc .rc-cm-li-sel { border: 2.5px solid #d9622b; border-radius: 50%; width: 12px !important; height: 12px !important; }
+.rc .rc-cm-li-out { background: #0a9a87; border-radius: 50%; }
+.rc .rc-cm-li-n { background: #1f4e9c; border-radius: 50%; width: 14px !important; height: 14px !important; }
+/* Voltar */
+.rc .rc-voltar { position: fixed; left: 16px; bottom: 20px; z-index: 30; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid var(--rc-line); border-radius: 999px; background: #fff; color: #12305a; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 16px rgba(11, 27, 52, .18); }
+.rc .rc-voltar:hover { background: #f3f6fb; }
+.rc .rc-voltar[hidden] { display: none; }
+/* mapa: caixa do tamanho do desenho */
+.rc .rc-cm-mapa { max-width: 640px; margin-left: auto; margin-right: auto; }

@@ -79,37 +79,52 @@
     sec.append(acoes);
     // mapa
     if (geo.status === 'ok') {
-      const W = 420, H = 380, feats = geo.data.features;
+      const W = 440, H = 360, feats = geo.data.features;
       const comUnid = feats.filter((f) => ufs.has(f.properties.uf));
       const ll = rows.filter((r) => r.lat != null);
       let alvo = { type: 'FeatureCollection', features: comUnid.length ? comUnid : feats };
-      if (ll.length) { const xs = ll.map((r) => r.lon), ys = ll.map((r) => r.lat); let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); const mx = Math.max(0, 4 - (x1 - x0)) / 2, my = Math.max(0, 3 - (y1 - y0)) / 2; x0 -= mx + 0.6; x1 += mx + 0.6; y0 -= my + 0.6; y1 += my + 0.6; alvo = { type: 'MultiPoint', coordinates: [[x0, y0], [x1, y1]] }; }
-      const proj = d3.geoIdentity().reflectY(true).fitExtent([[16, 16], [W - 16, H - 16]], alvo);
+      if (ll.length) { const xs = ll.map((r) => r.lon), ys = ll.map((r) => r.lat); let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); const mx = Math.max(0, 4 - (x1 - x0)) / 2, my = Math.max(0, 3 - (y1 - y0)) / 2; x0 -= mx + 0.8; x1 += mx + 0.8; y0 -= my + 0.8; y1 += my + 0.8; alvo = { type: 'MultiPoint', coordinates: [[x0, y0], [x1, y1]] }; }
+      const proj = d3.geoIdentity().reflectY(true).fitExtent([[24, 20], [W - 24, H - 20]], alvo);
       const path = d3.geoPath(proj);
       const wrap = el('div', 'rc-cm-mapa'); sec.append(wrap);
       const svg = d3.select(wrap).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'rc-cm-svg').attr('role', 'img').attr('aria-label', 'Unidades da conta no mapa');
       svg.append('g').selectAll('path').data(feats).join('path').attr('d', path).attr('class', (d) => 'rc-cm-uf' + (ufs.has(d.properties.uf) ? ' rc-cm-uf-on' : ''));
-      svg.append('g').selectAll('text').data(feats).join('text').attr('class', 'rc-cm-sig').attr('transform', (d) => 'translate(' + path.centroid(d) + ')').text((d) => d.properties.uf);
+      svg.append('g').selectAll('text').data(feats.filter((d) => { const [x, y] = path.centroid(d); return x > 10 && x < W - 10 && y > 10 && y < H - 10; }))
+        .join('text').attr('class', 'rc-cm-sig').attr('transform', (d) => 'translate(' + path.centroid(d) + ')').text((d) => d.properties.uf);
       const pts = []; const vistos = new Map();
-      rows.filter((r) => r.lat != null).forEach((r) => { const key = r.uf + r.cidade; const o = vistos.get(key); if (o) { o.n++; o.sel = o.sel || r.sel; o.matriz = o.matriz || r.tipo === 'Matriz'; o.outro = o.outro && !r.principal; } else { const [x, y] = proj([r.lon, r.lat]); const p = { x, y, r, n: 1, sel: r.sel, matriz: r.tipo === 'Matriz', outro: !r.principal }; vistos.set(key, p); pts.push(p); } });
+      ll.forEach((r) => { const key = r.uf + r.cidade; const o = vistos.get(key); if (o) { o.n++; o.sel = o.sel || r.sel; o.matriz = o.matriz || r.tipo === 'Matriz'; o.outro = o.outro && !r.principal; o.lista.push(r); } else { const [x, y] = proj([r.lon, r.lat]); const p = { x, y, r, n: 1, sel: r.sel, matriz: r.tipo === 'Matriz', outro: !r.principal, lista: [r] }; vistos.set(key, p); pts.push(p); } });
+      const tip = el('div', 'rc-cm-tip'); tip.hidden = true; wrap.append(tip);
+      const mostra = (p) => {
+        tip.replaceChildren(el('b', null, p.r.cidade + '/' + p.r.uf));
+        p.lista.forEach((u) => tip.append(el('span', null, (u.tipo || 'Unidade') + ' · ' + u.razao.replace(/\s+(Ltda\.?|Limitada|S\/A|S\.A\.?)$/i, ''))));
+        if (p.r.imp_cidade) tip.append(el('span', 'rc-cm-tip-s', 'Cidade importa ' + rcUSD(p.r.imp_cidade)));
+        const bw = wrap.clientWidth / W; tip.style.left = Math.min(wrap.clientWidth - 200, Math.max(4, p.x * bw - 100)) + 'px'; tip.style.top = Math.max(4, p.y * bw - 14) + 'px'; tip.style.transform = 'translateY(-100%)'; tip.hidden = false;
+      };
       const gp = svg.append('g');
-      pts.forEach((p) => {
-        const c = gp.append('circle').attr('cx', p.x).attr('cy', p.y).attr('r', p.matriz ? 8 : 6.5)
-          .attr('class', 'rc-cm-pin' + (p.sel ? ' rc-cm-pin-sel' : '') + (p.outro ? ' rc-cm-pin-outro' : '') + (p.matriz ? ' rc-cm-pin-matriz' : ''))
-          .on('click', () => dash.setParams({ pv_u: p.r.cnpj14, vi: p.r.cnpj14 }));
-        c.append('title').text(p.r.cidade + '/' + p.r.uf + (p.n > 1 ? ' · ' + p.n + ' unidades' : '') + (p.matriz ? ' · matriz' : ''));
+      pts.sort((a, b) => a.sel - b.sel).forEach((p) => {
+        const g = gp.append('g').attr('class', 'rc-cm-pt' + (p.outro ? ' rc-cm-pt-outro' : '')).attr('transform', `translate(${p.x},${p.y})`).attr('tabindex', 0).attr('role', 'button')
+          .attr('aria-label', p.r.cidade + '/' + p.r.uf + (p.matriz ? ', matriz' : '') + (p.n > 1 ? ', ' + p.n + ' unidades' : ''));
+        g.append('circle').attr('class', 'rc-cm-hit').attr('r', 16);
+        if (p.sel) g.append('circle').attr('class', 'rc-cm-halo').attr('r', p.matriz ? 11 : 10);
+        if (p.matriz) g.append('rect').attr('class', 'rc-cm-mk').attr('x', -6).attr('y', -6).attr('width', 12).attr('height', 12).attr('rx', 2);
+        else g.append('circle').attr('class', 'rc-cm-mk').attr('r', 5.5);
+        if (p.n > 1) g.append('text').attr('class', 'rc-cm-n').attr('y', 3.2).text(p.n);
+        g.on('mouseenter', () => mostra(p)).on('mouseleave', () => { tip.hidden = true; }).on('focus', () => mostra(p)).on('blur', () => { tip.hidden = true; })
+          .on('click', () => dash.setParams({ pv_u: p.r.cnpj14, vi: p.r.cnpj14 }))
+          .on('keydown', (ev) => { if (ev.key === 'Enter') dash.setParams({ pv_u: p.r.cnpj14, vi: p.r.cnpj14 }); });
       });
-      // rótulos: tenta à direita, depois à esquerda; prioridade para a unidade aberta e as matrizes
-      const rot = []; const larg = (t) => t.length * 7.6 + 14;
+      const rot = []; const larg = (t) => t.length * 6.6 + 12;
       pts.slice().sort((a, b) => (b.sel - a.sel) || (b.matriz - a.matriz)).forEach((p) => {
-        if (rot.length >= 14) return; const t = p.r.cidade + (p.n > 1 ? ' (' + p.n + ')' : ''); const w = larg(t);
-        for (const lado of (p.x > W - w ? [-1, 1] : [1, -1])) { const x0 = lado > 0 ? p.x + 10 : p.x - 10 - w, x1 = x0 + w; if (x0 < 0 || x1 > W) continue; if (rot.some((o) => Math.abs(o.y - p.y) < 14 && x0 < o.x1 && x1 > o.x0)) continue; rot.push({ p, t, lado, x0, x1, y: p.y }); return; }
+        if (rot.length >= 14) return; const t = p.r.cidade; const w = larg(t);
+        for (const lado of (p.x > W - w - 12 ? [-1, 1] : [1, -1])) { const x0 = lado > 0 ? p.x + 11 : p.x - 11 - w, x1 = x0 + w; if (x0 < 2 || x1 > W - 2) continue; if (rot.some((o) => Math.abs(o.y - p.y) < 15 && x0 < o.x1 && x1 > o.x0)) continue; if (pts.some((q) => q !== p && Math.abs(q.y - p.y) < 8 && q.x > x0 && q.x < x1)) continue; rot.push({ p, t, lado, x0, x1, y: p.y }); return; }
       });
-      svg.append('g').selectAll('text').data(rot).join('text').attr('class', 'rc-cm-rot').attr('text-anchor', (o) => (o.lado > 0 ? 'start' : 'end'))
-        .attr('x', (o) => o.p.x + o.lado * 10).attr('y', (o) => o.p.y + 4).text((o) => o.t);
+      svg.append('g').selectAll('text').data(rot).join('text').attr('class', (o) => 'rc-cm-rot' + (o.p.sel ? ' rc-cm-rot-sel' : '')).attr('text-anchor', (o) => (o.lado > 0 ? 'start' : 'end'))
+        .attr('x', (o) => o.p.x + o.lado * 11).attr('y', (o) => o.p.y + 4).text((o) => o.t);
       const leg = el('div', 'rc-cm-leg');
-      leg.append(el('span', 'rc-cm-l-mat', 'Matriz'), el('span', 'rc-cm-l-fil', 'Filial'), el('span', 'rc-cm-l-sel', 'Aberta agora'));
-      if (porRaiz.size > 1) leg.append(el('span', 'rc-cm-l-out', 'Outro CNPJ do grupo'));
+      const item = (cls, t) => { const s = el('span', 'rc-cm-li'); s.append(el('i', cls), document.createTextNode(t)); leg.append(s); };
+      item('rc-cm-li-mat', 'Matriz'); item('rc-cm-li-fil', 'Filial'); item('rc-cm-li-sel', 'Aberta agora');
+      if (porRaiz.size > 1) item('rc-cm-li-out', 'Outro CNPJ do grupo');
+      if (pts.some((p) => p.n > 1)) item('rc-cm-li-n', 'Número = unidades na cidade');
       sec.append(leg);
     }
     // lista por CNPJ

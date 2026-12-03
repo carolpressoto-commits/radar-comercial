@@ -144,3 +144,17 @@ html[data-tema="escuro"] .rc .rc-l2-bt,html[data-tema="escuro"] .rc .rc-l2-atalh
 html[data-tema="escuro"] .rc .rc-l2-aviso{background:#2a2410;border-color:#5a4a1a;color:#f3d28b}
 html[data-tema="escuro"] .rc .rc-l2-conta{background:#111d33;border-color:var(--rc-line)} html[data-tema="escuro"] .rc .rc-l2-conta b{color:#e6edf8}
 html[data-tema="escuro"] .rc details.rc-colap > summary{color:#e6edf8}
+html[data-tema="escuro"] .rc .rc-cm-mapa{background:#0a1426;border-color:var(--rc-line)}
+html[data-tema="escuro"] .rc .rc-cm-uf{fill:#16223a;stroke:#2a3a57}
+html[data-tema="escuro"] .rc .rc-cm-uf-on{fill:#1b2a47;stroke:#3d5175}
+html[data-tema="escuro"] .rc .rc-cm-sig{fill:#6b7d97}
+html[data-tema="escuro"] .rc .rc-cm-mk{fill:#5b8def;stroke:#0a1426}
+html[data-tema="escuro"] .rc .rc-cm-pt-outro .rc-cm-mk{fill:#1fae99}
+html[data-tema="escuro"] .rc .rc-cm-halo{stroke:#e57a3c}
+html[data-tema="escuro"] .rc .rc-cm-rot{fill:#e2e8f0;stroke:#0a1426}
+html[data-tema="escuro"] .rc .rc-cm-rot-sel{fill:#f0a070}
+html[data-tema="escuro"] .rc .rc-cm-li-mat,html[data-tema="escuro"] .rc .rc-cm-li-fil,html[data-tema="escuro"] .rc .rc-cm-li-n{background:#5b8def}
+html[data-tema="escuro"] .rc .rc-cm-li-out{background:#1fae99}
+html[data-tema="escuro"] .rc .rc-cm-li-sel{border-color:#e57a3c}
+html[data-tema="escuro"] .rc .rc-voltar{background:#16223a;color:#e2e8f0;border-color:#2a3a57;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+html[data-tema="escuro"] .rc .rc-voltar:hover{background:#1b2a47}
