@@ -101,7 +101,7 @@ window.rtDesenhaUf = (el, p, caps, fmt) => {
     r.origens.forEach((o, i) => { const li = document.createElement('li'); li.className = 'rc-rt-li'; const n = document.createElement('span'); n.className = 'rc-rt-n'; n.textContent = i + 1; const nm = document.createElement('span'); nm.className = 'rc-rt-nm'; nm.textContent = o.pais; const bar = document.createElement('span'); bar.className = 'rc-rt-bar'; const f = document.createElement('i'); f.style.width = Math.max(0.5, 100 * o.share) + '%'; f.style.background = '#e8590c'; bar.append(f); const v = document.createElement('span'); v.className = 'rc-rt-v'; v.textContent = fmt(o.valor) + ' · ' + rtShare(o.share); li.append(n, nm, bar, v); ol.append(li); });
     c.append(ol); esq.append(c);
     const frase = rec + ' (Comexstat):\n• ' + r.nome + ': ' + fmt(r.valor) + ', ' + rtShare(r.share) + ' do Brasil, nº ' + r.rank + ' de ' + r.total_ufs + ' estados' + (r.variacao == null ? '' : ' (' + rcPct(r.variacao).replace('▲ ', '+').replace('▼ ', '-') + ' sobre 2025)') + '.\n• ' + (imp ? 'Principais origens: ' : 'Principais destinos: ') + r.origens.slice(0, 3).map((o) => o.pais + ' ' + rtShare(o.share)).join(', ') + '.\n• Referência: ' + lider.nome + ', nº 1, ' + fmt(lider.valor) + ' (' + rtShare(lider.share) + ').';
-    esq.append(rcPvCopiar('Resumo', frase));
+    void frase; // resumo copiável removido
   }
   const dir = document.createElement('div'); dir.className = 'rc-rt-rank';
   const h2 = document.createElement('h3'); h2.textContent = 'Ranking dos estados'; dir.append(h2);
@@ -266,7 +266,7 @@ dash.draw('rt_comparar', (el) => {
     });
     const rec = rtRecorte(p, caps);
     const frase = rec + ' (Comexstat):\n' + sel.map((s) => { const r = por.get(s); return '• ' + s + ': ' + fmt(r.valor) + ', ' + rtShare(r.share) + ' do total, nº ' + r.rank + ' de ' + r.total_paises + ' países' + (r.variacao == null ? '' : ' (' + rcPct(r.variacao).replace('▲ ', '+').replace('▼ ', '-') + ' sobre 2025)') + '.'; }).join('\n') + '\n• Referência: ' + lider.pais + ', nº 1, ' + fmt(lider.valor) + ' (' + rtShare(lider.share) + ').';
-    cmp.append(rcPvCopiar('Resumo', frase));
+    void frase; // resumo copiável removido
   } else { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Selecione até 4 países no mapa ou na lista.'; cmp.append(t); }
   const rk = document.createElement('div'); rk.className = 'rc-rt-rank';
   const h2 = document.createElement('h3'); h2.textContent = 'Ranking das rotas'; rk.append(h2);
