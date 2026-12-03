@@ -825,3 +825,6 @@ html.rc-no-inicio .rc .rc-head { display: none; }
 @media (max-width: 900px) { .rc .rc-ab { grid-template-columns: 1fr; } .rc .rc-ab-topo { flex-wrap: wrap; } .rc .rc-ab-bt { flex: 0 0 auto; } .rc .rc-ab-esq { padding: 24px 20px 22px; } .rc .rc-ab-t { font-size: 26px; margin-top: 10px; } .rc .rc-ab-dir { padding: 20px; } .rc .rc-ab-busca { height: 54px; padding-left: 14px; } .rc .rc-ab-bt { height: 42px; padding: 0 16px; } }
 html.rc-no-inicio .rc .rc-head .rc-lead { display: none; }
 .rc .rc-cm-tag-conf { background: #fff4e5 !important; color: #9a5b00 !important; }
+/* Partes da conta como abas */
+.rc .rc-l2-off { display: none !important; }
+.rc .rc-l2-atalhos button[aria-selected="true"] { background: var(--rc-navy, #12305a); border-color: var(--rc-navy, #12305a); color: #fff; }

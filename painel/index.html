@@ -2027,7 +2027,7 @@ window.rcFicha = (r) => {
     try { navigator.clipboard.writeText(txt).then(() => { cp.textContent = 'Copiado'; }, () => { cp.textContent = 'Não foi possível copiar'; }); } catch (e) { cp.textContent = 'Não foi possível copiar'; }
   });
   const perto = document.createElement('button'); perto.type = 'button'; perto.className = 'rc-btn rc-linkbtn'; perto.textContent = 'Empresas próximas';
-  perto.addEventListener('click', (ev) => { ev.stopPropagation(); dash.setParams({ vi: (r.cnpj || '').replace(/\D/g, '') }); rcAbrir('visita'); const dp = document.getElementById('pv-perto'); if (dp) { dp.open = true; setTimeout(() => dp.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); } });
+  perto.addEventListener('click', (ev) => { ev.stopPropagation(); dash.setParams({ vi: (r.cnpj || '').replace(/\D/g, '') }); rcAbrir('visita'); if (window.rcL2Aba) rcL2Aba('comex'); const dp = document.getElementById('pv-perto'); if (dp) { dp.open = true; setTimeout(() => dp.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); } });
   links.append(cp, perto); box.append(links);
   if (window.rcContatos) box.append(rcContatos(nomeBusca, (r.cnpj || '').replace(/\D/g, '').slice(0, 8)));
   box.addEventListener('click', (ev) => ev.stopPropagation());

@@ -58,12 +58,27 @@
       mover('ncm', 'l2-ncm', 'NCM, regulatório e fiscal');
       mover('comparaveis', 'l2-pares', 'Pares no setor');
       const nav = el('nav', 'rc-l2-atalhos'); nav.id = 'l2-atalhos'; nav.setAttribute('aria-label', 'Partes da conta');
-      [['l2-resumo', 'Resumo'], ['l2-contatos', 'Contatos'], ['l2-ficha', 'Comex e roteiro'], ['l2-ncm', 'NCM e regulatório'], ['l2-pares', 'Pares']].forEach(([id, t]) => {
-        const b = el('button', null, t); b.type = 'button';
-        b.addEventListener('click', () => { const d = document.getElementById(id); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      nav.setAttribute('role', 'tablist');
+      // cada parte da conta vira uma aba: só a escolhida aparece
+      const ABAS = { resumo: ['[data-draw="pv_mapa"]', '[data-draw="pv_lista"]', '[data-draw="pv_pipe"]'],
+        contatos: ['[data-draw="hj_emp"]', '[data-draw="pv_linkedin"]'],
+        comex: ['.rc-pv-filtros', '[data-draw="pv_painel"]', '[data-draw="pv_inter"]', '[data-draw="pv_noticias"]', '#pv-lc-box', '#pv-perto'],
+        ncm: ['#l2-ncm'], pares: ['#l2-pares'] };
+      Object.entries(ABAS).forEach(([k, sels]) => sels.forEach((q) => vis.querySelectorAll(q).forEach((n) => { n.dataset.aba = k; })));
+      window.rcL2Aba = (k) => {
+        if (!ABAS[k]) k = 'resumo'; window.rcL2AbaAtual = k;
+        vis.querySelectorAll('[data-aba]').forEach((n) => n.classList.toggle('rc-l2-off', n.dataset.aba !== k));
+        nav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.parte === k)));
+      };
+      [['resumo', 'Resumo'], ['contatos', 'Contatos'], ['comex', 'Comex e roteiro'], ['ncm', 'NCM e regulatório'], ['pares', 'Pares']].forEach(([k, t]) => {
+        const b = el('button', null, t); b.type = 'button'; b.dataset.parte = k; b.setAttribute('role', 'tab');
+        b.addEventListener('click', () => { rcL2Aba(k); const top = nav.getBoundingClientRect().top + window.scrollY - 70; if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' }); });
         nav.append(b);
       });
       vis.insertBefore(nav, vis.firstChild);
+      rcL2Aba('resumo');
+      // nova busca volta para o Resumo
+      const fb = document.getElementById('rc-busca-global'); if (fb) fb.addEventListener('submit', () => rcL2Aba('resumo'));
     }
     // 4. Início: contas salvas no topo
     const hoje = document.getElementById('hoje');
@@ -75,8 +90,8 @@
     // telas que viraram parte da conta ou saíram: redireciona
     const orig = window.rcAbrir;
     window.rcAbrir = (id) => {
-      const alvo = { ncm: 'l2-ncm', comparaveis: 'l2-pares', empresa: 'l2-contatos' }[id];
-      if (alvo) { orig('visita'); setTimeout(() => { const d = document.getElementById(alvo); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return; }
+      const alvo = { ncm: 'ncm', comparaveis: 'pares', empresa: 'contatos' }[id];
+      if (alvo) { orig('visita'); if (window.rcL2Aba) rcL2Aba(alvo); return; }
       if (id === 'glossario') id = 'hoje';
       orig(id);
     };

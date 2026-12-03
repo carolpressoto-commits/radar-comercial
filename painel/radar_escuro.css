@@ -167,3 +167,4 @@ html[data-tema="escuro"] .rc .rc-ab-conta{border-bottom-color:#2a3a57}
 html[data-tema="escuro"] .rc .rc-ab-conta:hover{background:#1b2a47}
 html[data-tema="escuro"] .rc .rc-ab-dir-h b{background:#24365a;color:#dbe5f3}
 html[data-tema="escuro"] .rc .rc-ab-mais{color:#8fb3f5}
+html[data-tema="escuro"] .rc .rc-l2-atalhos button[aria-selected="true"]{background:#5b8def;border-color:#5b8def;color:#0a1426}
