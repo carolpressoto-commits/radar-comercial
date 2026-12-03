@@ -19,7 +19,7 @@ dash.calc('ind_base', {
   fn: (empresas, fab, cb) => {
     if (!rcIndUn || rcIndUn.a !== empresas || rcIndUn.b !== fab) rcIndUn = { a: empresas, b: fab, v: rcEmpBR(empresas, fab) };
     const p = dash.params(); const rg = RC_REGIOES[p.ind_rg] || null;
-    const ok = (u) => (!p.ind_uf || u.uf === p.ind_uf) && (!rg || rg.includes(u.uf)) && (!p.ind_pais || u.pais_socio === p.ind_pais);
+    const ok = (u) => (!p.ind_uf || u.uf === p.ind_uf) && (!rg || rg.includes(u.uf)) && (!p.ind_pais || u.pais_socio === p.ind_pais) && rcOrigOk(u.capital_origem);
     const nota = new Map((cb || []).map((x) => [x.basico, x]));
     const g = new Map();
     rcIndUn.v.forEach((u) => {
@@ -43,7 +43,8 @@ dash.draw('ind_filtros', (el) => {
   const fab = dash.data('fabricas_br'); const paises = fab.status === 'ok' ? [...new Set(fab.data.map((x) => x.pais_socio).filter(Boolean))].sort((a, b) => a.localeCompare(b)) : [];
   if (p.ind_pais && !paises.includes(p.ind_pais)) paises.unshift(p.ind_pais);
   campo('País de origem', 'ind-pais', [['', 'Todos os países']].concat(paises.map((x) => [x, x])), p.ind_pais, (v) => dash.setParams({ ind_pais: v, ind_elo: null, ind_emp: null }));
-  if (p.ind_rg || p.ind_uf || p.ind_pais) { const lp = document.createElement('button'); lp.type = 'button'; lp.className = 'rc-btn rc-linkbtn'; lp.textContent = 'Limpar filtros'; lp.addEventListener('click', () => dash.setParams({ ind_rg: null, ind_uf: null, ind_pais: null, ind_elo: null, ind_emp: null })); box.append(lp); }
+  const fo = document.createElement('div'); fo.className = 'rc-field'; const fl = document.createElement('span'); fl.textContent = 'Empresas'; fo.append(fl, rcOrigSeg()); box.append(fo);
+  if (p.ind_rg || p.ind_uf || p.ind_pais || p.orig) { const lp = document.createElement('button'); lp.type = 'button'; lp.className = 'rc-btn rc-linkbtn'; lp.textContent = 'Limpar filtros'; lp.addEventListener('click', () => dash.setParams({ ind_rg: null, ind_uf: null, ind_pais: null, orig: null, ind_elo: null, ind_emp: null })); box.append(lp); }
   el.append(box);
 });
 

@@ -840,3 +840,4 @@ html.rc-no-inicio .rc .rc-head .rc-lead { display: none; }
 html.rc-l2 .rc .rc-pv-ficha-sec, html.rc-l2 .rc .rc-pv-resumo-sec { display: none !important; }
 .rc .rc-head .rc-lead { display: none; }
 .rc #alertas > .rc-filters { display: none; }
+.rc .rc-com-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }

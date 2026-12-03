@@ -58,7 +58,7 @@ dash.calc('com_scores', {
   inputs: ['com_base'],
   fn: (base) => {
     const p = dash.params(); const o = ['total', 'fit', 'momento', 'acesso'].includes(p.com_ord) ? p.com_ord : 'total';
-    return base.filter((x) => (!p.setor || x.setor === p.setor) && (p.cidade ? x.cidade === p.cidade : (!p.regiao || x.regiao === p.regiao)))
+    return base.filter((x) => (!p.setor || x.setor === p.setor) && (p.cidade ? x.cidade === p.cidade : (!p.regiao || x.regiao === p.regiao)) && rcOrigOk(x.capital_origem))
       .sort((a, b) => b[o] - a[o] || b.total - a.total || b.capital - a.capital).slice(0, 50);
   }
 });
@@ -77,6 +77,14 @@ dash.calc('cart_lista', {
 
 const rcNota = (v, rot) => { const s = document.createElement('span'); s.className = 'rc-score' + (v >= 70 ? ' rc-score-alta' : v >= 45 ? ' rc-score-media' : ''); s.title = rot; const l = document.createElement('i'); l.textContent = rot.slice(0, 1); s.append(l, document.createTextNode(v == null ? '—' : String(v))); return s; };
 window.rcNota = rcNota;
+// Filtro de origem do capital: todas, internacionais (filiais de estrangeiras) ou nacionais
+window.rcOrigOk = (origem) => { const o = dash.params().orig; return !o || (o === 'int' ? origem === 'Multinacional' : origem !== 'Multinacional'); };
+window.rcOrigSeg = () => {
+  const o = dash.params().orig || '';
+  const bar = document.createElement('div'); bar.className = 'rc-seg rc-orig-seg'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Origem do capital');
+  [['', 'Todas'], ['int', 'Internacionais'], ['nac', 'Nacionais']].forEach(([k, n]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.title = k === 'int' ? 'Filiais de empresas estrangeiras (sócio no exterior)' : k === 'nac' ? 'Empresas de capital brasileiro' : ''; b.setAttribute('aria-pressed', String(k === o)); b.addEventListener('click', () => dash.setParams({ orig: k || null, ind_elo: null, ind_emp: null })); bar.append(b); });
+  return bar;
+};
 
 dash.draw('com_controles', (el) => {
   el.replaceChildren();
@@ -92,7 +100,7 @@ dash.draw('com_controles', (el) => {
   cid.forEach((c) => sel.append(new Option(c, c)));
   sel.value = p.base || 'Campinas';
   sel.addEventListener('change', () => dash.setParams({ base: sel.value === 'Campinas' ? null : sel.value }));
-  lab.append(sel); lin.append(bar, lab); el.append(lin);
+  lab.append(sel); lin.append(bar, rcOrigSeg(), lab); el.append(lin);
 });
 
 dash.draw('com_ranking', (el) => {
