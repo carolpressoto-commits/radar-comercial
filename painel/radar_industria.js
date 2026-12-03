@@ -8,10 +8,49 @@ window.rcIndLim = 12;
 window.rcIndSetor = (ind) => { const p = dash.params(); const l = ind && Array.isArray(ind.setores) ? ind.setores : []; return l.find((s) => s.setor === p.ind) || l.find((s) => s.setor === p.setor) || l[0] || null; };
 window.rcIndDoElo = (cnaes, cnae) => cnaes.includes(String(cnae || '').slice(0, 4));
 
+
+// Base Brasil: uma linha por raiz de CNPJ (SP: cinco setores; demais: fábricas, atacado e distribuição de médio e grande porte)
+window.RC_REGIOES = { Norte: ['AC', 'AM', 'AP', 'PA', 'RO', 'RR', 'TO'], Nordeste: ['AL', 'BA', 'CE', 'MA', 'PB', 'PE', 'PI', 'RN', 'SE'], 'Centro-Oeste': ['DF', 'GO', 'MS', 'MT'], Sudeste: ['ES', 'MG', 'RJ', 'SP'], Sul: ['PR', 'RS', 'SC'] };
+let rcIndUn = null;
+dash.calc('ind_base', {
+  title: 'Empresas do Brasil por raiz de CNPJ',
+  description: 'Unidades de médio e grande porte no Brasil (SP: cinco setores; demais estados: fábricas, atacado e distribuição), filtradas por região, estado e país do sócio estrangeiro, agrupadas por raiz de CNPJ. Notas comerciais quando a empresa está na base de SP.',
+  inputs: ['empresas', 'fabricas_br', 'com_base'],
+  fn: (empresas, fab, cb) => {
+    if (!rcIndUn || rcIndUn.a !== empresas || rcIndUn.b !== fab) rcIndUn = { a: empresas, b: fab, v: rcEmpBR(empresas, fab) };
+    const p = dash.params(); const rg = RC_REGIOES[p.ind_rg] || null;
+    const ok = (u) => (!p.ind_uf || u.uf === p.ind_uf) && (!rg || rg.includes(u.uf)) && (!p.ind_pais || u.pais_socio === p.ind_pais);
+    const nota = new Map((cb || []).map((x) => [x.basico, x]));
+    const g = new Map();
+    rcIndUn.v.forEach((u) => {
+      if (!ok(u)) return; const b = (u.cnpj || '').replace(/\D/g, '').slice(0, 8); if (!b) return;
+      const o = g.get(b); if (o) { o.unidades++; if (u.tipo === 'Matriz' && o.tipo !== 'Matriz') Object.assign(o, { cnpj: u.cnpj, cidade: u.cidade, uf: u.uf, cnae: u.cnae, tipo: u.tipo }); return; }
+      g.set(b, { basico: b, cnpj: u.cnpj, nome: u.nome_fantasia || u.razao_social, cidade: u.cidade, uf: u.uf, cnae: u.cnae, tipo: u.tipo, setor: u.setor, capital: +u.capital_social || 0, capital_origem: u.capital_origem || 'Brasileira', pais: u.pais_socio || '', unidades: 1 });
+    });
+    return [...g.values()].map((x) => { const n = nota.get(x.basico) || {}; return { ...x, total: n.total ?? null, fit: n.fit ?? null, momento: n.momento ?? null, acesso: n.acesso ?? null, motivos_fit: n.motivos_fit || '', motivos_momento: n.motivos_momento || '', motivos_acesso: n.motivos_acesso || '' }; });
+  }
+});
+window.rcIndOnde = () => { const p = dash.params(); return p.ind_uf ? 'em ' + p.ind_uf : p.ind_rg ? 'no ' + p.ind_rg : 'no Brasil'; };
+
+// Filtros da análise setorial: Brasil, região, estado e país de origem do sócio
+dash.draw('ind_filtros', (el) => {
+  el.replaceChildren();
+  const p = dash.params(); const box = document.createElement('div'); box.className = 'rc-ind-filtros';
+  const campo = (rot, id, ops, val, muda) => { const f = document.createElement('label'); f.className = 'rc-field'; const l = document.createElement('span'); l.textContent = rot; const s = document.createElement('select'); s.className = 'dash-select'; s.id = id; ops.forEach(([v, t]) => s.append(new Option(t, v))); s.value = val || ''; s.addEventListener('change', () => muda(s.value || null)); f.append(l, s); box.append(f); };
+  campo('Região', 'ind-rg', [['', 'Brasil']].concat(Object.keys(RC_REGIOES).map((r) => [r, r])), p.ind_rg, (v) => dash.setParams({ ind_rg: v, ind_uf: null, ind_elo: null, ind_emp: null }));
+  const ufs = (RC_REGIOES[p.ind_rg] || Object.values(RC_REGIOES).flat()).slice().sort();
+  campo('Estado', 'ind-uf', [['', p.ind_rg ? 'Toda a região' : 'Todos os estados']].concat(ufs.map((u) => [u, u])), p.ind_uf, (v) => dash.setParams({ ind_uf: v, ind_elo: null, ind_emp: null }));
+  const fab = dash.data('fabricas_br'); const paises = fab.status === 'ok' ? [...new Set(fab.data.map((x) => x.pais_socio).filter(Boolean))].sort((a, b) => a.localeCompare(b)) : [];
+  if (p.ind_pais && !paises.includes(p.ind_pais)) paises.unshift(p.ind_pais);
+  campo('País de origem', 'ind-pais', [['', 'Todos os países']].concat(paises.map((x) => [x, x])), p.ind_pais, (v) => dash.setParams({ ind_pais: v, ind_elo: null, ind_emp: null }));
+  if (p.ind_rg || p.ind_uf || p.ind_pais) { const lp = document.createElement('button'); lp.type = 'button'; lp.className = 'rc-btn rc-linkbtn'; lp.textContent = 'Limpar filtros'; lp.addEventListener('click', () => dash.setParams({ ind_rg: null, ind_uf: null, ind_pais: null, ind_elo: null, ind_emp: null })); box.append(lp); }
+  el.append(box);
+});
+
 dash.calc('ind_elos', {
-  title: 'Empresas de SP por elo da cadeia',
+  title: 'Empresas por elo da cadeia',
   description: 'Para o segmento escolhido, quantas empresas de médio e grande porte de SP estão em cada elo (pela atividade principal no CNPJ), quantas têm capital estrangeiro e o capital somado.',
-  inputs: ['industria', 'com_base'],
+  inputs: ['industria', 'ind_base'],
   fn: (industria, base) => {
     const s = rcIndSetor(industria); if (!s) return [];
     return s.elos.map((e) => { const l = base.filter((x) => rcIndDoElo(e.cnae, x.cnae)); return { elo: e.id, nome: e.nome, empresas: l.length, multinacionais: l.filter((x) => x.capital_origem === 'Multinacional').length, capital: l.reduce((a, x) => a + (x.capital || 0), 0) }; });
@@ -21,18 +60,18 @@ dash.calc('ind_elos', {
 dash.calc('ind_empresas', {
   title: 'Empresas do elo escolhido',
   description: 'Empresas de SP do elo escolhido (atividade principal no CNPJ), ordenadas pela nota comercial geral e depois pelo capital social.',
-  inputs: ['industria', 'com_base'],
+  inputs: ['industria', 'ind_base'],
   fn: (industria, base) => {
     const s = rcIndSetor(industria); if (!s) return [];
     const p = dash.params(); const e = s.elos.find((x) => x.id === p.ind_elo); if (!e) return [];
-    return base.filter((x) => rcIndDoElo(e.cnae, x.cnae)).sort((a, b) => b.total - a.total || b.capital - a.capital).slice(0, 60);
+    return base.filter((x) => rcIndDoElo(e.cnae, x.cnae)).sort((a, b) => b.capital - a.capital).slice(0, 60);
   }
 });
 
 dash.calc('ind_perfil', {
   title: 'Perfil da empresa na cadeia',
   description: 'A empresa escolhida no mapa: dados do CNPJ, notas comerciais, de qual elo compra e para qual vende, e as maiores empresas de SP no elo seguinte (clientes potenciais, não clientes confirmados).',
-  inputs: ['industria', 'com_base', 'cnaes'],
+  inputs: ['industria', 'ind_base', 'cnaes'],
   fn: (industria, base, cnaes) => {
     const s = rcIndSetor(industria); const p = dash.params(); if (!s || !p.ind_emp) return [];
     const x = base.find((b) => b.basico === p.ind_emp); if (!x) return [];
@@ -152,18 +191,18 @@ dash.draw('ind_mapa', (el) => {
       sv('path', { d: gearPath(x, y, r, Math.max(10, Math.round(r / 7))), class: 'rc-ind-gear' }, rot);
       sv('circle', { cx: x, cy: y, r: r * 0.62, class: 'rc-ind-gear-miolo' }, g);
       const t1 = sv('text', { x, y: y - 4, 'text-anchor': 'middle', class: 'rc-ind-no-nome' }, g); t1.textContent = e.nome;
-      const t2 = sv('text', { x, y: y + 14, 'text-anchor': 'middle', class: 'rc-ind-no-n' }, g); t2.textContent = k ? k.empresas + ' em SP' : '';
+      const t2 = sv('text', { x, y: y + 14, 'text-anchor': 'middle', class: 'rc-ind-no-n' }, g); t2.textContent = k ? k.empresas + ' ' + rcIndOnde() : '';
     } else {
       const w = L.forma === 'chip' ? 150 : 158, h = L.forma === 'chip' ? 92 : 62;
       if (L.forma === 'chip') for (let j = 0; j < 6; j++) { sv('rect', { x: x - w / 2 + 14 + j * 22, y: y - h / 2 - 8, width: 8, height: 8, class: 'rc-ind-pino' }, g); sv('rect', { x: x - w / 2 + 14 + j * 22, y: y + h / 2, width: 8, height: 8, class: 'rc-ind-pino' }, g); }
       sv('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: L.forma === 'chip' ? 8 : 14, class: 'rc-ind-card', style: '--rc-ind-c:' + RC_IND_COR[i % RC_IND_COR.length] }, g);
       const t1 = sv('text', { x, y: y - (L.forma === 'chip' ? 14 : 8), 'text-anchor': 'middle', class: 'rc-ind-no-nome' }, g); t1.textContent = e.nome;
       const t3 = sv('text', { x, y: y + (L.forma === 'chip' ? 4 : 9), 'text-anchor': 'middle', class: 'rc-ind-no-sub' }, g); t3.textContent = e.sub.length > 24 ? e.sub.slice(0, 23) + '…' : e.sub;
-      const t2 = sv('text', { x, y: y + (L.forma === 'chip' ? 24 : 25), 'text-anchor': 'middle', class: 'rc-ind-no-n' }, g); t2.textContent = k ? k.empresas + ' empresas em SP' : '';
+      const t2 = sv('text', { x, y: y + (L.forma === 'chip' ? 24 : 25), 'text-anchor': 'middle', class: 'rc-ind-no-n' }, g); t2.textContent = k ? k.empresas + ' empresas ' + rcIndOnde() : '';
     }
     g.addEventListener('click', () => escolhe(e.id));
     g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); escolhe(e.id); } });
-    g.addEventListener('mousemove', (ev) => mostra(ev, e.nome + ' · ' + e.sub, [e.desc, k ? k.empresas + ' empresas em SP, ' + k.multinacionais + ' com capital estrangeiro' : '']));
+    g.addEventListener('mousemove', (ev) => mostra(ev, e.nome + ' · ' + e.sub, [e.desc, k ? k.empresas + ' empresas ' + rcIndOnde() + ', ' + k.multinacionais + ' com capital estrangeiro' : '']));
     g.addEventListener('mouseleave', some);
   });
   el.append(svg, tip);
@@ -189,14 +228,13 @@ dash.draw('ind_elo_det', (el) => {
   el.append(h, ds, dl);
   const g = dash.data('ind_empresas');
   if (g.status !== 'ok') { const x = document.createElement('p'); x.textContent = '—'; el.append(x); return; }
-  const t = document.createElement('h4'); t.textContent = g.data.length ? 'Empresas de SP neste elo' : 'Nenhuma empresa de médio ou grande porte deste elo na base de SP.'; el.append(t);
+  const t = document.createElement('h4'); t.textContent = g.data.length ? 'Maiores empresas deste elo ' + rcIndOnde() : 'Nenhuma empresa de médio ou grande porte deste elo ' + rcIndOnde() + '.'; el.append(t);
   const ul = document.createElement('ul'); ul.className = 'rc-ind-emps';
   g.data.slice(0, rcIndLim).forEach((r, i) => {
     const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-ind-emp' + (p.ind_emp === r.basico ? ' rc-sel' : '');
     const n = document.createElement('b'); n.textContent = rcTitulo(r.nome); const m = document.createElement('span'); m.className = 'muted'; m.textContent = r.cidade + (r.capital_origem === 'Multinacional' && r.pais ? ' · sócio ' + r.pais : '') + ' · ' + rcBRL(r.capital);
-    const sc = rcNota(r.total, 'Geral'); sc.dataset.source = 'ind_empresas'; sc.dataset.field = 'total'; sc.dataset.row = String(i);
     const tx = document.createElement('span'); tx.className = 'rc-ind-emp-tx'; tx.append(n, m);
-    b.append(tx, sc); b.addEventListener('click', () => dash.setParams({ ind_emp: p.ind_emp === r.basico ? null : r.basico })); li.append(b); ul.append(li);
+    b.append(tx); if (r.total != null) { const sc = rcNota(r.total, 'Geral'); sc.dataset.source = 'ind_empresas'; sc.dataset.field = 'total'; sc.dataset.row = String(i); b.append(sc); } b.addEventListener('click', () => dash.setParams({ ind_emp: p.ind_emp === r.basico ? null : r.basico })); li.append(b); ul.append(li);
   });
   el.append(ul);
   if (g.data.length > rcIndLim) { const mais = document.createElement('button'); mais.type = 'button'; mais.className = 'rc-btn rc-com-mais'; mais.textContent = 'Ver mais ' + Math.min(12, g.data.length - rcIndLim); mais.addEventListener('click', () => { rcIndLim += 12; dash.draw('ind_elo_det'); }); el.append(mais); }
@@ -212,11 +250,11 @@ dash.draw('ind_perfil', (el) => {
   const fecha = document.createElement('button'); fecha.type = 'button'; fecha.className = 'rc-btn rc-btn-ghost'; fecha.textContent = 'Fechar'; fecha.addEventListener('click', () => dash.setParams({ ind_emp: null }));
   top.append(tt, fecha); box.append(top);
   const dl = document.createElement('dl'); dl.className = 'rc-ind-dl rc-ind-dl-2';
-  [['Atividade', r.atividade], ['Capital social', rcBRL(r.capital)], ['Origem do capital', r.capital_origem + (r.pais ? ' · sócio ' + r.pais : '')], ['Unidades em SP', String(r.unidades)], ['Compra de', r.compra_de || 'início da cadeia'], ['Vende para', r.vende_para || 'consumidor final e outros setores'], ['Costuma importar', r.importa]].forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v || '—'; dl.append(dt, dd); });
+  [['Atividade', r.atividade], ['Capital social', rcBRL(r.capital)], ['Origem do capital', r.capital_origem + (r.pais ? ' · sócio ' + r.pais : '')], ['Unidades', String(r.unidades)], ['Compra de', r.compra_de || 'início da cadeia'], ['Vende para', r.vende_para || 'consumidor final e outros setores'], ['Costuma importar', r.importa]].forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v || '—'; dl.append(dt, dd); });
   box.append(dl);
   const notas = document.createElement('div'); notas.className = 'rc-com-notas';
   [['fit', 'Fit', 'motivos_fit'], ['momento', 'Momento', 'motivos_momento'], ['acesso', 'Acesso', 'motivos_acesso']].forEach(([k, n, mk]) => { const d = document.createElement('div'); d.className = 'rc-com-nota'; const s = rcNota(r[k], n); s.dataset.source = 'ind_perfil'; s.dataset.field = k; s.dataset.row = '0'; const m = document.createElement('span'); m.className = 'muted'; m.textContent = r[mk] || 'sem sinal'; d.append(s, m); notas.append(d); });
-  box.append(notas);
+  if (r.total != null) box.append(notas);
   if (r.clientes_potenciais && r.clientes_potenciais.length) {
     const h4 = document.createElement('h4'); h4.textContent = 'Maiores empresas do elo seguinte (clientes potenciais)';
     const ul = document.createElement('ul'); ul.className = 'rc-ind-cli';

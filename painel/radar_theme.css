@@ -769,3 +769,6 @@ html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }
 @media (max-width: 700px) { .rc #macro .rc-block { padding: 16px; } .rc #macro:not([hidden]) { gap: 14px; } }
 .rc details.rc-ind-tend-sec { margin-top: 14px; border-top: 1px solid var(--rc-line); padding-top: 6px; } .rc details.rc-ind-tend-sec > summary { margin: 0; padding: 8px 0; }
 .rc .rc-pv-fonte { display: none !important; }
+.rc .rc-ind-filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 14px 0 4px; padding: 14px 16px; border: 1px solid var(--rc-line); border-radius: 10px; background: var(--rc-bg, #f4f6fa); }
+.rc .rc-ind-filtros .rc-field { display: flex; flex-direction: column; gap: 4px; min-width: 180px; flex: 1 1 180px; }
+.rc .rc-ind-filtros .rc-field > span { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--rc-mute); }
