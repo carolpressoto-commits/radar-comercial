@@ -2643,11 +2643,12 @@ dash.draw('pv_lista', (el) => {
     // conta aberta: as outras empresas com o mesmo nome (outra raiz de CNPJ, ex.: Eaton Ltda e Eaton Indústria e Comércio)
     const outras = [...porRaiz.values()].filter((o) => o.r.basico !== u.data[0].basico);
     if (!outras.length) return;
-    const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Não é essa? Outras empresas com esse nome (' + outras.length + '):'; box.append(t);
+    const dd = document.createElement('details'); dd.className = 'rc-pv-sec rc-colap rc-colap-pv rc-pv-homon';
+    const sm0 = document.createElement('summary'); sm0.textContent = 'Não é essa? Outras empresas com esse nome (' + outras.length + ')'; dd.append(sm0, box);
     outras.slice(0, 8).forEach((o) => box.append(card(o)));
     const d = document.createElement('details'); d.className = 'rc-pv-outras';
     if (outras.length > 8) { const sm = document.createElement('summary'); sm.textContent = 'Ver mais ' + (outras.length - 8); d.append(sm); outras.slice(8).forEach((o) => d.append(card(o))); box.append(d); }
-    el.append(box); return;
+    el.append(dd); return;
   }
   const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = porRaiz.size + (porRaiz.size === 1 ? ' empresa' : ' empresas') + '. Escolha uma.'; box.append(t);
   [...porRaiz.values()].forEach((o) => box.append(card(o)));
