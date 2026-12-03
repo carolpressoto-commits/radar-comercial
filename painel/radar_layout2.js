@@ -61,7 +61,7 @@
       nav.setAttribute('role', 'tablist');
       // cada parte da conta vira uma aba: só a escolhida aparece
       const ABAS = { resumo: ['[data-draw="pv_mapa"]', '[data-draw="pv_lista"]', '[data-draw="pv_pipe"]'],
-        contatos: ['[data-draw="hj_emp"]', '[data-draw="pv_linkedin"]'],
+        contatos: ['[data-draw="pv_linkedin"]'],
         comex: ['.rc-pv-filtros', '[data-draw="pv_painel"]', '[data-draw="pv_inter"]', '[data-draw="pv_noticias"]', '#pv-lc-box', '#pv-perto'],
         ncm: ['#l2-ncm'], pares: ['#l2-pares'] };
       Object.entries(ABAS).forEach(([k, sels]) => sels.forEach((q) => vis.querySelectorAll(q).forEach((n) => { n.dataset.aba = k; })));
@@ -76,6 +76,14 @@
         nav.append(b);
       });
       vis.insertBefore(nav, vis.firstChild);
+      // bloco da empresa: o cabeçalho com contatos vai para Contatos; pontos, ângulo, mercado e alertas ficam no Resumo
+      const origR = window.rcEmRender;
+      if (origR) window.rcEmRender = (box) => {
+        origR(box);
+        if (!vis.contains(box)) return;
+        [...box.children].forEach((c) => { c.dataset.aba = c.classList.contains('rc-em-head') ? 'contatos' : 'resumo'; });
+        rcL2Aba(window.rcL2AbaAtual || 'resumo');
+      };
       rcL2Aba('resumo');
       // nova busca volta para o Resumo
       const fb = document.getElementById('rc-busca-global'); if (fb) fb.addEventListener('submit', () => rcL2Aba('resumo'));
