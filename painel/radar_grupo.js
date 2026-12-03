@@ -167,19 +167,23 @@ window.rcEmRender = (el) => {
   const u = dash.data('emp_unidades'), a = dash.data('emp_analise');
   el.replaceChildren();
   if (u.status !== 'ok' || !u.data.length) return;
-  const un = u.data, e0 = un[0], m = un.find((x) => x.tipo === 'Matriz') || e0;
+  const un = u.data, e0 = un[0], mz = un.find((x) => x.tipo === 'Matriz') || e0;
+  const uSel = String(dash.params().pv_u || '').replace(/\D/g, '');
+  const m = un.find((x) => (x.cnpj || '').replace(/\D/g, '') === uSel) || mz;
+  const mCid = String(m.cidade || '').replace(/\/[A-Z]{2}$/, '');
   const sec = (titulo, cls) => { const s = document.createElement('section'); s.className = 'rc-block rc-em-sec' + (cls ? ' ' + cls : ''); const h = document.createElement('h2'); h.textContent = titulo; s.append(h); el.append(s); return s; };
   const head = sec(m.nome_fantasia || rcTitulo(m.razao_social), 'rc-em-head'); head.style.gridColumn = '1 / -1';
   const sub = document.createElement('p'); sub.className = 'rc-card-sub'; sub.textContent = [rcTitulo(m.razao_social), 'CNPJ raiz ' + e0.basico.slice(0, 2) + '.' + e0.basico.slice(2, 5) + '.' + e0.basico.slice(5, 8), [...new Set(un.map((x) => x.setor))].join(', ')].join(' · ');
   head.append(sub);
+  const loc = document.createElement('p'); loc.className = 'rc-em-loc'; loc.textContent = 'Unidade: ' + mCid + '/' + m.uf + ' · ' + (m.tipo || 'Unidade') + (m.cnpj ? ' · CNPJ ' + m.cnpj : ''); head.append(loc);
   if (e0.capital_origem === 'Multinacional') { const bd = document.createElement('span'); bd.className = 'rc-badge'; bd.style.marginLeft = '0'; bd.textContent = 'Multinacional' + (e0.pais_socio ? ' · ' + e0.pais_socio : ''); head.querySelector('h2').append(bd); }
   const links = document.createElement('div'); links.className = 'rc-ficha-links';
-  const nb = m.nome_fantasia || rcTitulo(m.razao_social).replace(/\s+(Ltda|S\.?A\.?|S\/A|Eireli)\.?$/i, '');
+  const nb = rcTitulo(m.razao_social).replace(/\s+(Ltda|S\.?A\.?|S\/A|Eireli)\.?$/i, '');
   [['Notícias', 'https://news.google.com/search?q=' + encodeURIComponent('"' + nb + '"') + '&hl=pt-BR'], ['Site', 'https://www.google.com/search?q=' + encodeURIComponent(nb + ' site oficial')], ['LinkedIn', 'https://www.linkedin.com/search/results/companies/?keywords=' + encodeURIComponent(nb)]].forEach(([t, l]) => { const x = rcLink(l, t); x.className = 'rc-btn rc-linkbtn'; links.append(x); });
-  const perto = document.createElement('button'); perto.type = 'button'; perto.className = 'rc-btn rc-linkbtn'; perto.textContent = 'Empresas perto da ' + (m.tipo === 'Matriz' ? 'matriz' : 'unidade principal');
+  const perto = document.createElement('button'); perto.type = 'button'; perto.className = 'rc-btn rc-linkbtn'; perto.textContent = 'Empresas perto desta unidade';
   perto.addEventListener('click', () => { dash.setParams({ vi: (m.cnpj || '').replace(/\D/g, '') }); rcAbrir('visita'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   links.append(perto); head.append(links);
-  if (window.rcContatos) head.append(rcContatos(nb, e0.basico));
+  if (window.rcContatos) head.append(rcContatos(nb, e0.basico, { cidade: mCid, uf: m.uf }));
   if (a.status !== 'ok') return;
   const rows = a.data;
   const lista = (titulo, sc, cls) => {

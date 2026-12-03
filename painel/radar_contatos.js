@@ -32,7 +32,9 @@
   };
   const link = (u, t) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.className = 'rc-btn rc-linkbtn'; a.textContent = t; a.addEventListener('click', (e) => e.stopPropagation()); return a; };
 
-  window.rcContatos = (nome, chave) => {
+  window.rcContatos = (nome, chave, onde) => {
+    const cid = onde && onde.cidade ? onde.cidade : '';
+    let soCidade = !!cid;
     const box = document.createElement('div'); box.className = 'rc-ct';
     box.addEventListener('click', (e) => e.stopPropagation());
     const t = document.createElement('span'); t.className = 'rc-sec-t'; t.textContent = 'Contatos de comex'; box.append(t);
@@ -44,20 +46,27 @@
     liInp.value = lerLi(chave);
     const liAchar = link('https://www.linkedin.com/search/results/companies/?keywords=' + encodeURIComponent(nome), 'Achar página');
     liLinha.append(liLab, liInp, liAchar); box.append(liLinha);
+    if (cid) {
+      const f = document.createElement('label'); f.className = 'rc-ct-onde';
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true;
+      cb.addEventListener('change', () => { soCidade = cb.checked; pintarBuscas(); });
+      f.append(cb, ' Só quem está em ' + cid + (onde.uf ? '/' + onde.uf : '')); box.append(f);
+    }
     const buscas = document.createElement('div'); buscas.className = 'rc-ficha-links'; box.append(buscas);
     const aviso = document.createElement('p'); aviso.className = 'rc-hint'; box.append(aviso);
     const pintarBuscas = () => {
       buscas.replaceChildren();
       const slug = slugLi(liInp.value);
+      const kc = soCidade ? ' ' + cid : '', gc = soCidade ? ' "' + cid + '"' : '';
       if (slug) {
-        CARGOS_PAG.forEach(([rot, termo]) => buscas.append(link('https://www.linkedin.com/company/' + encodeURIComponent(slug) + '/people/?keywords=' + encodeURIComponent(termo), rot)));
-        buscas.append(link('https://www.linkedin.com/company/' + encodeURIComponent(slug) + '/people/', 'Todos'));
-        buscas.append(link('https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in "' + nome + '" (comex OR "comércio exterior" OR importação OR "supply chain" OR compras)'), 'Pelo Google (sem login)'));
+        CARGOS_PAG.forEach(([rot, termo]) => buscas.append(link('https://www.linkedin.com/company/' + encodeURIComponent(slug) + '/people/?keywords=' + encodeURIComponent(termo + kc), rot)));
+        buscas.append(link('https://www.linkedin.com/company/' + encodeURIComponent(slug) + '/people/' + (kc ? '?keywords=' + encodeURIComponent(cid) : ''), 'Todos'));
+        buscas.append(link('https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in "' + nome + '"' + gc + ' (comex OR "comércio exterior" OR importação OR "supply chain" OR compras)'), 'Pelo Google (sem login)'));
         aviso.textContent = 'Os botões abrem a aba Pessoas da empresa no LinkedIn, só com quem trabalha lá hoje. Exigem estar logada no LinkedIn no navegador que abrir; se não carregar, use "Pelo Google".';
       } else {
         const q = '"' + nome + '"';
-        CARGOS.forEach(([rot, termos]) => buscas.append(link('https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(q + ' ' + termos), rot)));
-        buscas.append(link('https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in ' + q + ' (comex OR "comércio exterior" OR importação OR "supply chain")'), 'Google + LinkedIn'));
+        CARGOS.forEach(([rot, termos]) => buscas.append(link('https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(q + kc + ' ' + termos), rot)));
+        buscas.append(link('https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in ' + q + gc + ' (comex OR "comércio exterior" OR importação OR "supply chain")'), 'Google + LinkedIn'));
         aviso.textContent = 'Sem a página da empresa, a busca é por nome e pode trazer gente de outras empresas. Clique em "Achar página", copie o link da empresa e cole acima.';
       }
     };

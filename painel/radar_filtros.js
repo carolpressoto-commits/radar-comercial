@@ -62,6 +62,11 @@
     p.dataset.ok = '1'; const t = p.textContent || '';
     if (t.length > 170 && !/^(Fonte|Atualizado)/.test(t.trim())) p.classList.add('rc-explica-longa');
   });
+  // linhas de fonte ("Fonte: ...") ficam ocultas
+  const fonte = (raiz) => raiz.querySelectorAll('p, li, small, .rc-hint, .rc-pv-sub, .rc-card-sub').forEach((e) => {
+    if (e.dataset.fo === (e.textContent || '').length + '') return; const t = (e.textContent || '').trim(); e.dataset.fo = (e.textContent || '').length + '';
+    e.classList.toggle('rc-fonte-oculta', /^Fontes?:/i.test(t) && t.length < 600);
+  });
   const r = document.querySelector('.rc'); if (!r) return;
-  marca(r); new MutationObserver(() => marca(r)).observe(r, { childList: true, subtree: true });
+  marca(r); fonte(r); new MutationObserver(() => { marca(r); fonte(r); }).observe(r, { childList: true, subtree: true });
 })();

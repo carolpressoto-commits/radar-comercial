@@ -748,3 +748,6 @@ html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }
   .rc .rc-cm-col-lista { max-height: calc(100vh - 110px); overflow-y: auto; padding-right: 4px; }
 }
 .rc .rc-an-tipo .rc-an-explica { display: block !important; }
+.rc .rc-em-loc { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; color: var(--rc-navy); }
+.rc .rc-ct-onde { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; margin: 4px 0; cursor: pointer; }
+.rc .rc-fonte-oculta { display: none !important; }
