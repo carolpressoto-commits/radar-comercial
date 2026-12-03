@@ -772,3 +772,19 @@ html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }
 .rc .rc-ind-filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 14px 0 4px; padding: 14px 16px; border: 1px solid var(--rc-line); border-radius: 10px; background: var(--rc-bg, #f4f6fa); }
 .rc .rc-ind-filtros .rc-field { display: flex; flex-direction: column; gap: 4px; min-width: 180px; flex: 1 1 180px; }
 .rc .rc-ind-filtros .rc-field > span { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--rc-mute); }
+/* Botões padronizados: 1) abas principais sublinhadas; 2) seletores e sub-abas em chips; 3) ações em botão contornado ou sólido */
+.rc .rc-seg, .rc .rc-fluxo, .rc .rc-grupo-bar, .rc .rc-l2-atalhos { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.rc .rc-seg, .rc .rc-fluxo { display: inline-flex; }
+.rc .rc-grupo-bar { border-bottom: 0; margin: 4px 0 2px; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+.rc .rc-seg button, .rc .rc-fluxo button, .rc .rc-grupo-bar button, .rc .rc-l2-atalhos button {
+  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 34px; height: auto; margin: 0; padding: 0 14px;
+  border: 1px solid var(--rc-line-2, #d5dce6); border-radius: 8px; background: #fff; color: var(--rc-navy-2, #1e3a66);
+  font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; box-shadow: none; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.rc .rc-grupo-bar button::after { display: none; }
+.rc .rc-seg button:hover, .rc .rc-fluxo button:hover, .rc .rc-grupo-bar button:hover, .rc .rc-l2-atalhos button:hover { border-color: var(--rc-navy-2, #1e3a66); }
+.rc .rc-seg button[aria-pressed="true"], .rc .rc-fluxo button[aria-pressed="true"], .rc .rc-grupo-bar button[aria-selected="true"] { background: var(--rc-navy, #12305a); border-color: var(--rc-navy, #12305a); color: #fff; }
+.rc .rc-btn, .rc a.rc-btn, .rc .rc-linkbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--rc-line-2, #d5dce6); border-radius: 8px; background: #fff; color: var(--rc-navy-2, #1e3a66); font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.2; text-decoration: none; box-shadow: none; cursor: pointer; }
+.rc .rc-btn:hover, .rc .rc-linkbtn:hover { border-color: var(--rc-navy-2, #1e3a66); background: #f6f8fc; }
+.rc .rc-btn-pri, .rc #rc-busca-global button, .rc #vi-ir, .rc .rc-btn.rc-hj-ver { background: var(--rc-navy, #12305a); border-color: var(--rc-navy, #12305a); color: #fff; }
+.rc .rc-btn-pri:hover, .rc #rc-busca-global button:hover, .rc #vi-ir:hover { background: #0b1b34; border-color: #0b1b34; color: #fff; }
+.rc .rc-btn:disabled { opacity: .55; cursor: default; }
