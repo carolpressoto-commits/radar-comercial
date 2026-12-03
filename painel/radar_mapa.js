@@ -10,6 +10,7 @@
   const nomeCurto = (s) => String(s || '').replace(/\s+(LTDA\.?|LIMITADA|S\/A|S\.A\.?|SA|EIRELI|ME|EPP)\s*$/i, '').trim();
   const semUF = (c) => String(c || '').replace(/\/[A-Z]{2}$/, '');
   const titulo = (s) => (window.rcTitulo ? rcTitulo(s) : s);
+  let rcMarcaFreq = null;
 
   dash.calc('conta_mapa', {
     title: 'Mapa da conta',
@@ -23,15 +24,30 @@
       const raizes = new Set([raiz]);
       const meus = new Set(palavras(u.razao_social));
       // mesmo grupo: mesmo país de sócio estrangeiro e o primeiro nome de um aparece no nome do outro (Robert Bosch e Bosch Rexroth)
-      // ou: os dois têm sócio estrangeiro (a holding muda de país: Alemanha, Países Baixos, Luxemburgo) e o primeiro nome é a mesma marca;
-      // ou: marca longa e inconfundível (8+ letras, ex. THYSSENKRUPP) como primeiro nome, mesmo com holding brasileira
-      const mult = u.capital_origem === 'Multinacional';
-      if (marca) todas.forEach((e) => {
-        const w = palavras(e.razao_social); if (!w.length) return;
-        const ok = (pais && e.pais_socio === pais && (meus.has(w[0]) || w.includes(marca)))
-          || (mult && e.capital_origem === 'Multinacional' && w[0] === marca && marca.length >= 5)
-          || (marca.length >= 8 && w[0] === marca);
-        if (ok) raizes.add(String(e.cnpj).replace(/\D/g, '').slice(0, 8));
+      // Grupo por marca (forte): mesmo país de sócio; ou os dois com sócio estrangeiro e a mesma marca (a holding muda de país);
+      // ou as duas primeiras palavras iguais (JOHN DEERE, GE VERNOVA, PROCTER GAMBLE). Fraco: só a primeira palavra igual,
+      // marca rara e capital de R$ 10 mi ou mais: entra com aviso para confirmar. Revendas com a marca no meio do nome (DISTRIBUIDORA CUMMINS) não entram.
+      const cru = (t) => rcNorm(t).replace(/[^A-Z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+      if (!rcMarcaFreq || rcMarcaFreq.a !== todas) {
+        const f = new Map(), q = new Map(), cap = new Map(), vis = new Set();
+        todas.forEach((e) => { const b = String(e.cnpj).replace(/\D/g, '').slice(0, 8); cap.set(b, Math.max(cap.get(b) || 0, +e.capital_social || 0)); if (vis.has(b)) return; vis.add(b); const c = cru(e.razao_social); if (c[0]) f.set(c[0], (f.get(c[0]) || 0) + 1); new Set(c).forEach((t) => q.set(t, (q.get(t) || 0) + 1)); });
+        rcMarcaFreq = { a: todas, f, q, cap };
+      }
+      const F = (t) => rcMarcaFreq.f.get(t) || 0, Q = (t) => rcMarcaFreq.q.get(t) || 0;
+      // marca = palavra rara na base inteira (BOSCH, CARGILL); palavras comuns (SISTEMAS, ENERGY, EQUIPAMENTOS) não ligam empresas
+      const ehMarca = (t) => !!t && t.length >= 3 && !RC_PV_STOP.has(t) && Q(t) <= 30;
+      const ru = cru(u.razao_social), mult = u.capital_origem === 'Multinacional';
+      const liga = new Map([[raiz, 2]]);
+      if (marca && ru.length) todas.forEach((e) => {
+        const b = String(e.cnpj).replace(/\D/g, '').slice(0, 8); if (liga.get(b) === 2) return;
+        const w = palavras(e.razao_social), re = cru(e.razao_social); if (!w.length || !re.length) return;
+        let n = 0;
+        const bate = (w[0] === marca && ehMarca(marca)) || (meus.has(w[0]) && ehMarca(w[0])) || (w.includes(marca) && ehMarca(marca));
+        if (pais && e.pais_socio === pais && bate) n = 2;
+        else if (mult && e.capital_origem === 'Multinacional' && ehMarca(re[0]) && w[0] === re[0] && (re[0] === ru[0] || ru.includes(re[0]))) n = 2;
+        else if (ru.length > 1 && re.length > 1 && ru[0] === re[0] && ru[1] === re[1] && !RC_PV_STOP.has(ru[0]) && (ru[0] + ru[1]).length >= 6 && F(ru[0]) <= 25) n = 2;
+        else if (re[0] === ru[0] && ru[0] === marca && marca.length >= 4 && Q(marca) <= 12 && (rcMarcaFreq.cap.get(b) || 0) >= 1e7) n = 1;
+        if (n) { raizes.add(b); liga.set(b, Math.max(liga.get(b) || 0, n)); }
       });
       const nomeCn = new Map(fabCn.concat(cnaes).map((c) => [String(c.cnae), c.descricao]));
       const col = cid.length ? Object.keys(cid[0]).filter((k) => /^imp_\d{4}$/.test(k)).sort().pop() : null;
@@ -43,7 +59,7 @@
         return { basico: b, cnpj: e.cnpj, cnpj14: c14, razao: titulo(e.razao_social), fantasia: e.nome_fantasia || '', tipo: e.tipo || '', cidade, uf,
           atividade: (nomeCn.get(String(e.cnae)) || '').split(/[;(]/)[0].trim(), cnae: e.cnae, desde: String(e.desde || '').slice(0, 4), capital: +e.capital_social || 0,
           origem: e.capital_origem || '', pais: e.pais_socio || '', lat: g ? +g.lat : null, lon: g ? +g.lon : null, imp_cidade: g && col ? +g[col] || 0 : null, ano_imp: col ? col.slice(4) : '',
-          principal: b === raiz, sel: c14 === alvo };
+          principal: b === raiz, sel: c14 === alvo, confirmar: (liga.get(b) || 2) < 2 };
       }).sort((a, b) => (b.principal - a.principal) || a.basico.localeCompare(b.basico) || ((b.tipo === 'Matriz') - (a.tipo === 'Matriz')) || a.uf.localeCompare(b.uf) || a.cidade.localeCompare(b.cidade));
     }
   });
@@ -143,7 +159,7 @@
       const r0 = lista[0], bloco = el('div', 'rc-cm-cnpj');
       const h = el('div', 'rc-cm-cnpj-h');
       h.append(el('b', null, r0.razao), el('span', null, b.replace(/^(\d{2})(\d{3})(\d{3})$/, '$1.$2.$3')), el('span', null, lista.length + (lista.length === 1 ? ' unidade' : ' unidades')));
-      if (!r0.principal) h.append(el('span', 'rc-cm-tag', 'mesma marca, outro CNPJ'));
+      if (!r0.principal) h.append(el('span', 'rc-cm-tag' + (r0.confirmar ? ' rc-cm-tag-conf' : ''), r0.confirmar ? 'mesma marca: confirmar se é do grupo' : 'mesmo grupo, outro CNPJ'));
       bloco.append(h);
       if (!lista.some((x) => x.tipo === 'Matriz')) bloco.append(el('p', 'rc-hint', 'Matriz fora da base (atividade principal fora de indústria e atacado).'));
       const ul = el('ul', 'rc-cm-lista');

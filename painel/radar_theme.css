@@ -807,3 +807,4 @@ html.rc-no-inicio .rc #rc-busca-global { display: none; }
 .rc .rc-ab-mais { margin-top: 14px; }
 @media (max-width: 700px) { .rc .rc-ab { padding: 24px 4px 24px; } .rc .rc-ab-t { font-size: 22px; } .rc .rc-ab-busca { height: 54px; padding-left: 14px; } .rc .rc-ab-bt { height: 40px; padding: 0 16px; } }
 html.rc-no-inicio .rc .rc-head .rc-lead { display: none; }
+.rc .rc-cm-tag-conf { background: #fff4e5 !important; color: #9a5b00 !important; }
