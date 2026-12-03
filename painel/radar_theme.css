@@ -744,7 +744,7 @@ html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }
 @media (min-width: 900px) {
   .rc .rc-cm-corpo { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); align-items: start; }
   .rc .rc-cm-corpo-so { grid-template-columns: 1fr; }
-  .rc .rc-cm-col-mapa { position: sticky; top: 72px; }
+  .rc .rc-cm-col-mapa { position: static; }
   .rc .rc-cm-col-lista { max-height: calc(100vh - 110px); overflow-y: auto; padding-right: 4px; }
 }
 .rc .rc-an-tipo .rc-an-explica { display: block !important; }
