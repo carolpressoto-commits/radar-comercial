@@ -32,11 +32,11 @@
         const b = el('button', 'rc-tab', t); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.tab = k; b.setAttribute('aria-selected', 'false');
         b.addEventListener('click', () => rcAbrir(k)); bar.insertBefore(b, antes || null);
       });
-      const ref = el('button', 'rc-tab rc-l2-ref', 'Referência'); ref.type = 'button'; ref.dataset.tab = 'referencia'; ref.addEventListener('click', () => rcAbrir('referencia')); bar.insertBefore(ref, antes || null);
+      const ref = el('button', 'rc-tab', 'Referência'); ref.type = 'button'; ref.setAttribute('role', 'tab'); ref.setAttribute('aria-selected', 'false'); ref.dataset.tab = 'referencia'; ref.addEventListener('click', () => rcAbrir('referencia')); bar.insertBefore(ref, antes || null);
     }
     // 2. aviso de teste
     const head = document.querySelector('.rc-head');
-    if (head && !document.querySelector('.rc-l2-aviso')) {
+    if (false) {
       const a = el('div', 'rc-l2-aviso'); a.append(el('span', null, 'Layout novo em teste. Os dados são os mesmos.'));
       const v = el('button', 'rc-btn rc-linkbtn', 'Voltar ao layout atual'); v.type = 'button';
       v.addEventListener('click', () => { gravar(null); location.reload(); }); a.append(v);
@@ -120,6 +120,6 @@
     b.addEventListener('click', () => { gravar('novo'); b.remove(); aplicar(); window.scrollTo({ top: 0 }); });
     bar.insertBefore(b, bar.querySelector('.rc-tema-btn'));
   };
-  const ligado = ler() === 'novo' || /teste|novo/.test(location.hash);
-  if (ligado) aplicar(); else botao();
+  // layout novo é o único: aplica sempre
+  gravar(null); aplicar();
 })();
