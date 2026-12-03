@@ -127,3 +127,16 @@ html[data-tema="escuro"] .rc .rc-cm-tile-s{color:#a8b5c8}
 html[data-tema="escuro"] .rc .rc-cm-tile-multi{background:#1a2c52}
 html[data-tema="escuro"] .rc .rc-cm-tile-pipe{background:#123524}
 html[data-tema="escuro"] .rc .rc-cm-tile-off{background:#3a2516}
+/* visual corporativo no tema escuro */
+html[data-tema="escuro"] .rc .rc-head{background:var(--rc-card);border-color:var(--rc-line);border-top-color:#2f6df0}
+html[data-tema="escuro"] .rc .rc-head .rc-title{color:#e6edf8}
+html[data-tema="escuro"] .rc .rc-head .rc-lead{color:#a8b5c8} html[data-tema="escuro"] .rc .rc-head .rc-lead b{color:#e6edf8}
+html[data-tema="escuro"] .rc .rc-head .rc-pill,html[data-tema="escuro"] .rc .rc-fluxo{background:#111d33;border-color:var(--rc-line);color:#c5d0e0}
+html[data-tema="escuro"] .rc .rc-fluxo button{color:#c5d0e0}
+html[data-tema="escuro"] .rc .rc-busca-global .rc-input{background:#0a1222;color:#e6edf8;border-color:var(--rc-line-2)}
+html[data-tema="escuro"] .rc .rc-tabs{background:var(--rc-card)}
+html[data-tema="escuro"] .rc .rc-tab[aria-selected="true"]{background:none;color:#e6edf8;border-bottom-color:#2f6df0;box-shadow:none}
+html[data-tema="escuro"] .rc .rc-cm-tile{background:#111d33;border-color:var(--rc-line)}
+html[data-tema="escuro"] .rc .rc-cm-bt{background:transparent;color:#c5d0e0}
+html[data-tema="escuro"] .rc .rc-busca-global .rc-btn{background:#1f56d8;border-color:#1f56d8;color:#fff}
+html[data-tema="escuro"] .rc .rc-block h2{color:#e6edf8}
