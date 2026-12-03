@@ -194,7 +194,7 @@ window.rcEmRender = (el) => {
   };
   lista('Pontos relevantes', 'pontos');
   lista('Ângulo comercial', 'angulo', 'rc-em-angulo');
-  const merc = rows.map((r, i) => [r, i]).filter(([r]) => r.secao === 'mercado');
+  const merc = []; // mercado das cidades fica na aba NCM e regulatório (Mercado em volta da empresa)
   if (merc.length) {
     const s = sec('Mercado onde as unidades estão'); s.style.gridColumn = '1 / -1';
     const n = document.createElement('p'); n.className = 'rc-hint'; n.textContent = 'Números da cidade no setor, jan a out 2026. Não são da empresa.'; s.append(n);
@@ -211,6 +211,5 @@ window.rcEmRender = (el) => {
     });
     s.append(ul);
   }
-  lista('Alertas nas cidades dela', 'alerta');
 };
 dash.draw('em_painel', (el) => rcEmRender(el));

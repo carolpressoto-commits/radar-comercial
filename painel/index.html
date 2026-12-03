@@ -375,18 +375,6 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
       <p class="rc-hint">Notícias com possível impacto nas contas salvas</p>
       <div data-draw="hj_cart_news" data-source="cart_noticias"></div>
     </section>
-    <div class="rc-hj-duas">
-      <section class="rc-block rc-an-sec">
-        <h2>Regulatório</h2>
-        <p class="rc-hint">Imposto de importação, antidumping, ex-tarifário e anuências · revisão semanal</p>
-        <div class="rc-hj-lista" data-draw="hj_reg" data-source="regulatorio_semanal"></div>
-      </section>
-      <section class="rc-block rc-an-sec">
-        <h2>Frete e mercado</h2>
-        <p class="rc-hint">Notícias da semana e implicação comercial</p>
-        <div class="rc-hj-lista" data-draw="hj_news" data-source="noticias"></div>
-      </section>
-    </div>
   </section>
 
   <section id="alertas" class="rc-panel" hidden>
@@ -780,15 +768,6 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
       <p class="rc-pv-fonte">Elos, tendências e perspectivas: pesquisa do Radar com fontes públicas, atualizada em nov/2026. Empresas de cada elo: Receita Federal (CNPJ ativos de médio e grande porte em SP), pela atividade principal. As ligações mostram como a cadeia funciona, não contratos entre empresas.</p>
     </section>
     <p class="rc-hint">Pesquisa de mercado de <span data-draw="s_data" data-source="setores">—</span>, com fontes em cada card.</p>
-    <section class="rc-block" id="segmentos-setores">
-      <h2>Mercado por segmento</h2>
-      <div class="rc-tablewrap">
-        <table class="rc-table" data-source="segmentos" data-row-key="setor">
-          <thead><tr><th data-field="setor">Segmento</th><th class="num" data-field="fob_2026">2026</th><th class="num" data-field="participacao">Part.</th><th class="num" data-field="variacao">vs 2025</th></tr></thead>
-          <tbody data-draw="t_segmentos2"></tbody>
-        </table>
-      </div>
-    </section>
     <div class="rc-nav-set" data-draw="s_nav" data-source="setores_dados"></div>
     <div class="rc-setores" data-draw="setores_lista" data-source="setores_dados setores"></div>
   </section>
@@ -872,6 +851,11 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
     <p class="rc-hint">Atualizado em <span data-draw="n_data" data-source="noticias">—</span>.</p>
     <div class="rc-kpis" id="painel-mercado" data-draw="n_painel" data-source="mercado"></div>
     <div class="rc-news" id="lista-noticias" data-draw="n_lista" data-source="noticias"></div>
+    <section class="rc-block rc-an-sec" id="n-regulatorio">
+      <h2>Regulatório da semana</h2>
+      <p class="rc-hint">Imposto de importação, antidumping, ex-tarifário e anuências · revisão semanal</p>
+      <div class="rc-hj-lista" data-draw="hj_reg" data-source="regulatorio_semanal"></div>
+    </section>
   </section>
   <section id="fiscal" class="rc-panel" hidden>
     <div data-draw="ap_fiscal" data-source="beneficios"></div>
