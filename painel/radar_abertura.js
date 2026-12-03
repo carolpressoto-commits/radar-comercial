@@ -11,20 +11,35 @@
 
   dash.draw('ab_hero', (box) => {
     box.replaceChildren(); box.className = 'rc-ab';
-    box.append(el('h2', 'rc-ab-t', 'Qual conta você quer conhecer?'), el('p', 'rc-ab-s', 'Unidades, contatos de comex, mercado e notícias de qualquer empresa do Brasil.'));
+    // coluna da busca
+    const esq = el('div', 'rc-ab-esq');
+    const topo = el('div', 'rc-ab-topo'); topo.append(el('span', 'rc-ab-marca', 'Radar Comercial'));
+    const fx = dash.params().fluxo === 'exp' ? 'exp' : 'imp';
+    const seg = el('div', 'rc-ab-fx'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Importação ou exportação');
+    [['imp', 'Importação'], ['exp', 'Exportação']].forEach(([k, t]) => { const b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', String(fx === k)); b.addEventListener('click', () => { dash.setParams({ fluxo: k === 'exp' ? 'exp' : null }); seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }); seg.append(b); });
+    topo.append(seg); esq.append(topo);
+    esq.append(el('h1', 'rc-ab-t', 'Qual conta você quer conhecer?'), el('p', 'rc-ab-s', 'Unidades no Brasil, contatos de comex, mercado da cidade e notícias, a partir do nome ou do CNPJ.'));
     const fm = el('form', 'rc-ab-busca'); fm.setAttribute('role', 'search');
-    const inp = el('input', 'rc-ab-inp'); inp.type = 'search'; inp.placeholder = 'Buscar conta por nome ou CNPJ'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Buscar conta por nome ou CNPJ');
-    const bt = el('button', 'rc-btn rc-btn-pri rc-ab-bt', 'Buscar'); bt.type = 'submit';
+    const inp = el('input', 'rc-ab-inp'); inp.type = 'search'; inp.placeholder = 'Nome da empresa ou CNPJ'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Buscar conta por nome ou CNPJ');
+    const bt = el('button', 'rc-ab-bt', 'Buscar conta'); bt.type = 'submit';
     fm.append(inp, bt); fm.addEventListener('submit', (e) => { e.preventDefault(); buscar(inp.value.trim()); });
-    box.append(fm);
-    if (mem.length) { const r = el('div', 'rc-ab-rec'); r.append(el('span', 'rc-ab-rot', 'Recentes:')); mem.forEach((q) => { const c = el('button', 'rc-btn', q); c.type = 'button'; c.addEventListener('click', () => buscar(q)); r.append(c); }); box.append(r); }
-    const g = dash.data('cart_lista');
-    if (g.status === 'ok' && g.data.length) {
-      const grid = el('div', 'rc-ab-salvas');
-      g.data.slice(0, 8).forEach((r) => { const c = el('button', 'rc-ab-conta'); c.type = 'button'; c.append(el('span', 'rc-ab-rot', '★ Conta salva'), el('b', null, r.nome), el('span', null, [r.cidade, r.setor].filter(Boolean).join(' · '))); c.addEventListener('click', () => rcVisita(r.cnpj || r.basico)); grid.append(c); });
-      box.append(grid);
-      if (g.data.length > 8) { const m = el('button', 'rc-btn rc-ab-mais', 'Ver todas as ' + g.data.length + ' contas salvas'); m.type = 'button'; m.addEventListener('click', () => rcAbrir('carteira')); box.append(m); }
+    esq.append(fm);
+    const rec = el('div', 'rc-ab-rec');
+    if (mem.length) { rec.append(el('span', 'rc-ab-rot', 'Recentes')); mem.forEach((q) => { const c = el('button', 'rc-ab-chip', q); c.type = 'button'; c.addEventListener('click', () => buscar(q)); rec.append(c); }); }
+    else rec.append(el('span', 'rc-ab-rot', 'Ex.: Eaton, Valeo ou 54.625.819'));
+    esq.append(rec);
+    // coluna das contas salvas
+    const dir = el('aside', 'rc-ab-dir'); dir.setAttribute('aria-label', 'Contas salvas');
+    const g = dash.data('cart_lista'); const lista = g.status === 'ok' ? g.data : [];
+    const h = el('div', 'rc-ab-dir-h'); h.append(el('span', null, 'Contas salvas'), el('b', null, String(lista.length))); dir.append(h);
+    if (!lista.length) dir.append(el('p', 'rc-ab-vazio', 'Busque uma conta e toque em "Salvar conta" para acompanhar aqui.'));
+    else {
+      const ul = el('ul', 'rc-ab-salvas');
+      lista.slice(0, 6).forEach((r) => { const li = el('li'); const c = el('button', 'rc-ab-conta'); c.type = 'button'; const t = el('span', 'rc-ab-conta-t'); t.append(el('b', null, (window.rcTitulo ? rcTitulo(r.nome) : r.nome)), el('span', null, [r.cidade, r.setor].filter(Boolean).join(' · '))); c.append(t, el('span', 'rc-ab-seta', '→')); c.addEventListener('click', () => rcVisita(r.cnpj || r.basico)); li.append(c); ul.append(li); });
+      dir.append(ul);
+      const m = el('button', 'rc-ab-mais', lista.length > 6 ? 'Ver todas as ' + lista.length + ' →' : 'Abrir contas salvas →'); m.type = 'button'; m.addEventListener('click', () => rcAbrir('carteira')); dir.append(m);
     }
+    box.append(esq, dir);
   });
 
   // No Início a busca grande substitui a do topo; nas outras telas a do topo continua
