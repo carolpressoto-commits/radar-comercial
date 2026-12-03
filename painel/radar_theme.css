@@ -680,3 +680,21 @@
 .rc .rc-card-label, .rc .rc-pv-fonte, .rc .rc-head .rc-eyebrow { font-variant-numeric: tabular-nums; }
 .rc .rc-pv-ir-ncm, .rc .rc-hj-corpo .rc-btn, .rc .rc-hj-busca #hj-ir { background: var(--rc-navy-2); border-color: var(--rc-navy-2); color: #fff; box-shadow: none; }
 .rc .rc-pv-ir-ncm:hover, .rc .rc-hj-corpo .rc-btn:hover { background: var(--rc-navy); }
+/* Layout novo (teste) */
+.rc .rc-l2-bt { margin-left: auto; border: 1px dashed var(--rc-navy-2); background: #fff; color: var(--rc-navy-2); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.rc .rc-l2-bt + .rc-tema-btn { margin-left: 8px; }
+.rc .rc-l2-aviso { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #fff7e6; border: 1px solid #f3d28b; color: #6b4d0a; border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+.rc .rc-l2-ref { margin-left: auto; font-weight: 500; font-size: 13px; }
+.rc .rc-l2-atalhos { position: sticky; top: 48px; z-index: 4; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; background: var(--rc-bg, #f4f6fa); padding: 8px 2px; margin: 0 0 8px; }
+.rc .rc-l2-atalhos::-webkit-scrollbar { display: none; }
+.rc .rc-l2-atalhos button { flex: 0 0 auto; border: 1px solid var(--rc-line-2); background: #fff; color: var(--rc-navy-2); border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.rc .rc-l2-sec { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; scroll-margin-top: 110px; }
+.rc .rc-l2-h { font-size: 18px; font-weight: 650; color: var(--rc-navy); margin: 0; padding-top: 8px; border-top: 1px solid var(--rc-line); }
+.rc #l2-resumo, .rc #l2-contatos, .rc #l2-ficha { scroll-margin-top: 110px; }
+.rc .rc-l2-salvar { display: flex; flex-direction: column; gap: 4px; margin: 2px 0 10px; }
+.rc .rc-l2-salvar .rc-btn { align-self: flex-start; }
+.rc .rc-l2-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.rc .rc-l2-conta { width: 100%; text-align: left; border: 1px solid var(--rc-line); background: #fafbfd; border-radius: 8px; padding: 10px 12px; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.rc .rc-l2-conta:hover { border-color: var(--rc-navy-2); }
+.rc .rc-l2-conta b { color: var(--rc-navy); font-size: 14.5px; } .rc .rc-l2-conta span { font-size: 12.5px; color: var(--rc-mute); }
+html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }

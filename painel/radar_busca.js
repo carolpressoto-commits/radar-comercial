@@ -93,6 +93,16 @@ dash.draw('pv_pipe', (el) => {
   el.replaceChildren();
   const u = dash.data('pv_unidade'); if (u.status !== 'ok' || !u.data.length) return;
   const c = dash.data('hj_busca_cart');
+  if (window.RC_LAYOUT2) { // layout novo: salvar a conta em um toque
+    const salva = c.status === 'ok' && c.data[0];
+    const s2 = document.createElement('div'); s2.className = 'rc-l2-salvar';
+    const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'rc-btn' + (salva ? ' rc-linkbtn' : '');
+    bt.textContent = salva ? '★ Conta salva · remover' : '☆ Salvar conta';
+    bt.addEventListener('click', () => { bt.disabled = true; bt.textContent = 'Salvando…'; rcL2Salvar(u.data[0], salva); });
+    s2.append(bt);
+    if (window.rcCartAviso) { const a = document.createElement('p'); a.className = 'rc-hint'; a.textContent = rcCartAviso; s2.append(a); }
+    el.append(s2); return;
+  }
   const s = document.createElement('section'); s.className = 'rc-block rc-em-sec';
   const h = document.createElement('h2'); h.textContent = 'Pipeline'; s.append(h);
   if (c.status === 'ok' && c.data.length) {

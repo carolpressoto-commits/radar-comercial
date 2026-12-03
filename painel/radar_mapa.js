@@ -59,8 +59,11 @@
     tile('Presença', rows.length + (rows.length === 1 ? ' unidade' : ' unidades'), cids.size + (cids.size === 1 ? ' cidade' : ' cidades') + ' em ' + ufs.size + (ufs.size === 1 ? ' estado' : ' estados') + (porRaiz.size > 1 ? ' · ' + porRaiz.size + ' CNPJs' : ''));
     tile('Porte', rcBRL(cap), 'capital social' + (aberta.desde ? ' · unidade desde ' + aberta.desde : ''));
     const c0 = cart.status === 'ok' && cart.data[0];
-    const tp = tile('Pipeline', c0 ? (RC_ETAPA_NOME[c0.etapa] || c0.etapa) : 'Fora do pipeline', c0 && c0.proximo ? 'próximo: ' + c0.proximo : 'toque para abrir o pipeline', c0 ? 'rc-cm-tile-pipe' : 'rc-cm-tile-off');
-    tp.tabIndex = 0; tp.setAttribute('role', 'button'); tp.addEventListener('click', () => { rcAbrir('carteira'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    const l2 = !!window.RC_LAYOUT2;
+    const tp = l2 ? tile('Acompanhamento', c0 ? '★ Salva' : 'Não salva', c0 ? (c0.proximo ? 'próximo: ' + c0.proximo : 'em Contas salvas') : 'toque para salvar', c0 ? 'rc-cm-tile-pipe' : 'rc-cm-tile-off')
+      : tile('Pipeline', c0 ? (RC_ETAPA_NOME[c0.etapa] || c0.etapa) : 'Fora do pipeline', c0 && c0.proximo ? 'próximo: ' + c0.proximo : 'toque para abrir o pipeline', c0 ? 'rc-cm-tile-pipe' : 'rc-cm-tile-off');
+    tp.tabIndex = 0; tp.setAttribute('role', 'button');
+    tp.addEventListener('click', () => { if (l2) { const pu = dash.data('pv_unidade'); if (pu.status === 'ok' && pu.data[0]) { if (c0) { rcAbrir('carteira'); window.scrollTo({ top: 0, behavior: 'smooth' }); } else rcL2Salvar(pu.data[0], null); } return; } rcAbrir('carteira'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     tile('O que faz', aberta.atividade || '—', aberta.cidade + '/' + aberta.uf + ' · ' + (aberta.tipo || 'unidade'), 'rc-cm-tile-wide');
     if (merc.status === 'ok' && merc.data.length) {
       const m0 = merc.data[0];
