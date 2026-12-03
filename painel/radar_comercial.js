@@ -21,17 +21,23 @@ window.rcLiNome = (s, fantasia) => {
   const a = limpa(fantasia), b = limpa(s);
   return a && a.length >= 3 ? a : b || String(s || '').trim();
 };
-window.rcLiGoogleUrl = (nome, fantasia, extra) => {
+// quem decide frete: comex e logística (PT e EN, multinacional escreve perfil em inglês) e procurement de serviços; "compras" genérico fica fora (traz compradores de matéria-prima)
+window.RC_LI_TERMOS = '(comex OR "comércio exterior" OR importação OR "supply chain" OR logística OR logistics OR "foreign trade" OR procurement OR "compras indiretas")';
+// decisores: exige um cargo de liderança E uma área que contrata frete (lista mais curta para caber no limite de 32 palavras do Google)
+window.RC_LI_CHEFE = '(gerente OR head OR diretor OR coordenador OR manager OR director)';
+window.RC_LI_AREA_DEC = '(comex OR importação OR logística OR logistics OR "supply chain" OR procurement)';
+window.rcLiGoogleUrl = (nome, fantasia, extra, decisor) => {
   const m = rcLiNome(nome, fantasia), cheio = String(nome || '').replace(/\([^)]*\)/g, ' ').replace(/\s+(LTDA\.?|LIMITADA|S\/?A|S\.A\.?|EIRELI)\s*$/i, '').replace(/\s+/g, ' ').trim();
   const v = []; const add = (x) => { x = String(x || '').trim(); if (x && !v.some((y) => y.toLowerCase() === x.toLowerCase())) v.push(x); };
   const w = m.split(/\s+/);
   if (w.length > 1 && w[0].replace(/\W/g, '').length >= 4) add(w[0]);
-  if (m.replace(/\W/g, '').length <= 3) { add(m + ' Brasil'); add(m + ' Brazil'); } else add(m);
-  if (cheio.split(' ').length <= 4) add(cheio);
+  const curta = cheio.split(' ').length <= 4;
+  if (m.replace(/\W/g, '').length <= 3) { if (curta) add(cheio); else { add(m + ' Brasil'); add(m + ' Brazil'); } } else add(m);
+  if (curta && v.length < 2) add(cheio);
   const alvo = v.length > 1 ? '(' + v.map((x) => '"' + x + '"').join(' OR ') + ')' : '"' + v[0] + '"';
-  return 'https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in ' + alvo + (extra || '') + ' (comex OR "comércio exterior" OR importação OR "supply chain" OR compras OR procurement)');
+  return 'https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in ' + alvo + (extra || '') + ' ' + (decisor ? RC_LI_CHEFE + ' ' + RC_LI_AREA_DEC : RC_LI_TERMOS));
 };
-window.rcLiGoogleBtn = (nome, fantasia) => { const a = document.createElement('a'); a.className = 'rc-btn'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'LinkedIn + Google ↗'; a.title = 'Perfis de comex, supply chain, compras e procurement de ' + rcLiNome(nome, fantasia) + ' no LinkedIn, pelo Google'; a.href = rcLiGoogleUrl(nome, fantasia); return a; };
+window.rcLiGoogleBtn = (nome, fantasia) => { const a = document.createElement('a'); a.className = 'rc-btn'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'LinkedIn + Google ↗'; a.title = 'Gerentes, heads, diretores e coordenadores de comex, logística, supply chain e procurement de ' + rcLiNome(nome, fantasia) + ', pelo Google'; a.href = rcLiGoogleUrl(nome, fantasia, '', true); return a; };
 window.rcVisita = (cnpj) => { const dg = String(cnpj || '').replace(/\D/g, ''); if (!dg) return; dash.setParams({ pv: dg, pv_u: dg, vi: dg, em: dg.slice(0, 8), em_b: dg.slice(0, 8) }); rcAbrir('visita'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 window.rcUid = null;
 window.rcCartSalvar = async (basico, dados) => {
