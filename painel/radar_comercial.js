@@ -26,6 +26,7 @@ window.RC_LI_TERMOS = '(comex OR "comércio exterior" OR importação OR "supply
 // decisores: exige um cargo de liderança E uma área que contrata frete (lista mais curta para caber no limite de 32 palavras do Google)
 window.RC_LI_CHEFE = '(gerente OR head OR diretor OR coordenador OR manager OR director)';
 window.RC_LI_ANALISTA = '(analista OR analyst OR especialista OR specialist OR assistente)';
+window.RC_LI_AREA_ANA = '(comex OR importação OR logística OR logistics OR procurement OR "foreign trade")';
 window.RC_LI_AREA_DEC = '(comex OR importação OR logística OR logistics OR "supply chain" OR procurement)';
 window.rcLiGoogleUrl = (nome, fantasia, extra, decisor) => {
   const m = rcLiNome(nome, fantasia), cheio = String(nome || '').replace(/\([^)]*\)/g, ' ').replace(/\s+(LTDA\.?|LIMITADA|S\/?A|S\.A\.?|EIRELI)\s*$/i, '').replace(/\s+/g, ' ').trim();
@@ -36,10 +37,10 @@ window.rcLiGoogleUrl = (nome, fantasia, extra, decisor) => {
   if (m.replace(/\W/g, '').length <= 3) { if (curta) add(cheio); else { add(m + ' Brasil'); add(m + ' Brazil'); } } else add(m);
   if (curta && v.length < 2) add(cheio);
   const alvo = v.length > 1 ? '(' + v.map((x) => '"' + x + '"').join(' OR ') + ')' : '"' + v[0] + '"';
-  return 'https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in ' + alvo + (extra || '') + ' ' + (decisor === 'ana' ? RC_LI_ANALISTA + ' ' + RC_LI_AREA_DEC : decisor ? RC_LI_CHEFE + ' ' + RC_LI_AREA_DEC : RC_LI_TERMOS));
+  return 'https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in ' + alvo + (extra || '') + ' ' + (decisor === 'ana' ? RC_LI_ANALISTA + ' ' + RC_LI_AREA_ANA : decisor ? RC_LI_CHEFE + ' ' + RC_LI_AREA_DEC : RC_LI_TERMOS));
 };
 window.rcLiGoogleBtn = (nome, fantasia) => { const a = document.createElement('a'); a.className = 'rc-btn'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'LinkedIn + Google ↗'; a.title = 'Gerentes, heads, diretores e coordenadores de comex, logística, supply chain e procurement de ' + rcLiNome(nome, fantasia) + ', pelo Google'; a.href = rcLiGoogleUrl(nome, fantasia, '', true); return a; };
-window.rcLiAnalistaBtn = (nome, fantasia) => { const a = document.createElement('a'); a.className = 'rc-btn rc-btn-ghost'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Analistas ↗'; a.title = 'Analistas e especialistas de comex, logística, supply chain e procurement de ' + rcLiNome(nome, fantasia) + ', pelo Google'; a.href = rcLiGoogleUrl(nome, fantasia, '', 'ana'); return a; };
+window.rcLiAnalistaBtn = (nome, fantasia) => { const a = document.createElement('a'); a.className = 'rc-btn rc-btn-ghost'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Analistas ↗'; a.title = 'Analistas e especialistas de comex, logística e procurement de ' + rcLiNome(nome, fantasia) + ', pelo Google'; a.href = rcLiGoogleUrl(nome, fantasia, '', 'ana'); return a; };
 window.rcVisita = (cnpj) => { const dg = String(cnpj || '').replace(/\D/g, ''); if (!dg) return; dash.setParams({ pv: dg, pv_u: dg, vi: dg, em: dg.slice(0, 8), em_b: dg.slice(0, 8) }); rcAbrir('visita'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 window.rcUid = null;
 window.rcCartSalvar = async (basico, dados) => {
