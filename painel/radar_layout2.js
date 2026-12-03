@@ -18,9 +18,9 @@
     Object.keys(G).forEach((k) => delete G[k]);
     Object.assign(G, {
       hoje: [['hoje', 'Hoje'], ['noticias', 'Notícias']],
-      conta: [['visita', 'Página da conta'], ['carteira', 'Contas salvas']],
+      conta: [['visita', 'Página da conta']],
       mercado: [['macro', 'Brasil'], ['importacoes', 'São Paulo'], ['geografia', 'Rotas'], ['comparar', 'Cidades']],
-      prospectar: [['prioridades', 'Ranking'], ['alertas', 'Sinais']],
+      prospectar: [['prioridades', 'Ranking'], ['alertas', 'Sinais'], ['carteira', 'Contas salvas']],
       referencia: [['setores', 'Setores'], ['fiscal', 'Regimes fiscais'], ['metodologia', 'Metodologia']]
     });
     Object.assign(window.RC_LEAD, { visita: '', carteira: 'Empresas que você salvou para acompanhar.', importacoes: 'Importação de SP por cidade, produto e país.', noticias: '' });
@@ -67,7 +67,7 @@
     }
     // 4. Início: contas salvas no topo
     const hoje = document.getElementById('hoje');
-    if (hoje && !document.getElementById('l2-salvas')) {
+    if (false) {
       const s = el('section', 'rc-block'); s.id = 'l2-salvas'; s.dataset.draw = 'l2_salvas'; s.dataset.source = 'cart_lista';
       hoje.insertBefore(s, hoje.firstChild);
       const h2 = hoje.querySelector('#hj-carteira h2'); if (h2) h2.textContent = 'Notícias das contas salvas';

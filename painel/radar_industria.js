@@ -225,8 +225,8 @@ dash.draw('ind_perfil', (el) => {
   }
   const ac = document.createElement('div'); ac.className = 'rc-com-acoes';
   const sv1 = document.createElement('button'); sv1.type = 'button'; sv1.className = 'rc-btn';
-  if (salva) { sv1.textContent = 'Na carteira ✓'; sv1.addEventListener('click', () => { dash.setParams({ cart_sel: r.basico }); rcAbrir('carteira'); }); }
-  else { sv1.textContent = '+ Pipeline'; sv1.addEventListener('click', () => { sv1.disabled = true; sv1.textContent = 'Salvando…'; rcCartSalvar(r.basico, { cnpj: r.cnpj, nome: r.nome, cidade: r.cidade, setor: r.setor, etapa: 'novo', proximo: '', data_proximo: '', nota: '', salvo_em: new Date().toISOString().slice(0, 10), nota_ao_salvar: r.total }).then(() => dash.draw('ind_perfil')); }); }
+  if (salva) { sv1.textContent = '★ Conta salva'; sv1.addEventListener('click', () => { dash.setParams({ cart_sel: r.basico }); rcAbrir('carteira'); }); }
+  else { sv1.textContent = '☆ Salvar conta'; sv1.addEventListener('click', () => { sv1.disabled = true; sv1.textContent = 'Salvando…'; rcCartSalvar(r.basico, { cnpj: r.cnpj, nome: r.nome, cidade: r.cidade, setor: r.setor, etapa: 'novo', proximo: '', data_proximo: '', nota: '', salvo_em: new Date().toISOString().slice(0, 10), nota_ao_salvar: r.total }).then(() => dash.draw('ind_perfil')); }); }
   const pv = document.createElement('button'); pv.type = 'button'; pv.className = 'rc-btn rc-btn-pri'; pv.textContent = 'Briefing →'; pv.addEventListener('click', () => rcVisita(r.cnpj));
   ac.append(pv, sv1); box.append(ac);
   el.append(box);

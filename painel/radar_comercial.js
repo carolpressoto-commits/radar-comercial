@@ -113,8 +113,8 @@ dash.draw('com_ranking', (el) => {
     [['fit', 'Fit', 'motivos_fit'], ['momento', 'Momento', 'motivos_momento'], ['acesso', 'Acesso', 'motivos_acesso']].forEach(([k, n, mk]) => { const d = document.createElement('div'); d.className = 'rc-com-nota'; const s = rcNota(r[k], n); s.dataset.source = 'com_scores'; s.dataset.field = k; s.dataset.row = String(i); const m = document.createElement('span'); m.className = 'muted'; m.textContent = r[mk] || 'sem sinal'; d.append(s, m); notas.append(d); });
     const acoes = document.createElement('div'); acoes.className = 'rc-com-acoes';
     const sv = document.createElement('button'); sv.type = 'button'; sv.className = 'rc-btn';
-    if (salvas.has(r.basico)) { sv.textContent = 'Na carteira ✓'; sv.addEventListener('click', () => { dash.setParams({ cart_sel: r.basico }); rcAbrir('carteira'); window.scrollTo({ top: 0, behavior: 'smooth' }); }); }
-    else { sv.textContent = '+ Pipeline'; sv.addEventListener('click', () => { sv.disabled = true; sv.textContent = 'Salvando…'; rcCartSalvar(r.basico, { cnpj: r.cnpj, nome: r.nome, cidade: r.cidade, setor: r.setor, etapa: 'novo', proximo: '', data_proximo: '', nota: '', salvo_em: new Date().toISOString().slice(0, 10), nota_ao_salvar: r.total }); }); }
+    if (salvas.has(r.basico)) { sv.textContent = '★ Conta salva'; sv.addEventListener('click', () => { dash.setParams({ cart_sel: r.basico }); rcAbrir('carteira'); window.scrollTo({ top: 0, behavior: 'smooth' }); }); }
+    else { sv.textContent = '☆ Salvar conta'; sv.addEventListener('click', () => { sv.disabled = true; sv.textContent = 'Salvando…'; rcCartSalvar(r.basico, { cnpj: r.cnpj, nome: r.nome, cidade: r.cidade, setor: r.setor, etapa: 'novo', proximo: '', data_proximo: '', nota: '', salvo_em: new Date().toISOString().slice(0, 10), nota_ao_salvar: r.total }); }); }
     const pv = document.createElement('button'); pv.type = 'button'; pv.className = 'rc-btn'; pv.textContent = 'Briefing →'; pv.addEventListener('click', () => rcVisita(r.cnpj));
     acoes.append(sv, pv);
     li.append(top, notas, acoes); ul.append(li);
@@ -143,7 +143,7 @@ dash.draw('cart_tabela', (el) => {
   el.replaceChildren();
   const g = dash.data('cart_lista');
   if (g.status !== 'ok') { el.textContent = '—'; return; }
-  if (!g.data.length) { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Nenhuma conta no pipeline. Adicione pelo Ranking de prospects.'; const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-btn'; b.textContent = 'Ir para Prioridades →'; b.addEventListener('click', () => rcAbrir('prioridades')); el.append(t, b); return; }
+  if (!g.data.length) { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Nenhuma conta salva. Salve pela busca no topo ou pelo Ranking.'; const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-btn'; b.textContent = 'Ver Ranking →'; b.addEventListener('click', () => rcAbrir('prioridades')); el.append(t, b); return; }
   const p = dash.params(); const hoje = new Date().toISOString().slice(0, 10);
   const rows = g.data.filter((r) => !p.cart_etapa || (p.cart_etapa === 'vencidos' ? (r.data_proximo && r.data_proximo <= hoje && !['cliente', 'descartado'].includes(r.etapa)) : r.etapa === p.cart_etapa));
   const w = document.createElement('div'); w.className = 'rc-tablewrap';
