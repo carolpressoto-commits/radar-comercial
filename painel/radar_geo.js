@@ -22,10 +22,17 @@ dash.calc('geo_cidades', {
 dash.calc('geo_corredores', {
   title: 'Rotas país de origem → cidade',
   description: 'Os 12 maiores pares país de origem e município no contexto de filtros (todos aplicados), com participação no total do recorte e variação sobre 2025. Exclui a soma Outros. Só importação.',
-  inputs: ['origem', 'paises', 'cidades'],
-  fn: (origem, paises, cidades) => {
+  inputs: ['origem', 'paises', 'cidades', 'origem_br'],
+  fn: (origem, paises, cidades, obr) => {
     const p = dash.params();
     if ((p.fluxo || 'imp') !== 'imp') return [];
+    // Brasil inteiro (padrão em Rotas): país x município de todo o país; produto e setor só existem para SP
+    if ((p.rt_dest || 'BR') === 'BR' && !p.setor && !p.sh4 && !p.cidade && !p.regiao) {
+      const rows = obr.filter((r) => !p.pais || r.pais === p.pais);
+      const tot = rows.reduce((t, r) => t + (+r.fob_2026 || 0), 0);
+      return rows.filter((r) => +r.fob_2026 > 0).sort((a, b) => b.fob_2026 - a.fob_2026).slice(0, 12).map((r) => ({ pais: r.pais, cidade: r.uf === 'SP' ? r.cidade : r.cidade + '/' + r.uf, uf: r.uf, br: true,
+        fob_2026: +r.fob_2026, participacao: RC.share(+r.fob_2026, tot), variacao: +r.fob_2025 > 0 ? RC.variacao(+r.fob_2026, +r.fob_2025) : null, situacao: +r.fob_2025 > 0 ? '' : 'novo' }));
+    }
     const rows = RC.filtrar(RC.linhasPais(origem, paises, p), p, RC.regioes(cidades));
     const tot = RC.soma(rows, 'fob_2026') || 0;
     return RC.agrupar(rows.filter((r) => r.pais !== 'Outros'), (r) => r.pais + '|' + r.cidade).filter((o) => o.fob_2026 > 0).sort((a, b) => b.fob_2026 - a.fob_2026).slice(0, 12)
@@ -86,7 +93,7 @@ dash.draw('geo_rotas', (el) => {
   const th = t.createTHead().insertRow(); ['#', 'Rota', 'Valor 2026', 'Do recorte', 'vs 2025'].forEach((x, j) => { const c = document.createElement('th'); c.textContent = x; if (j >= 2) c.className = 'num'; if (j === 0) c.className = 'rk'; if (j === 3) c.classList.add('rc-hide-sm'); th.append(c); });
   const tb = t.createTBody();
   g.data.forEach((r, i) => {
-    const tr = tb.insertRow(); tr.className = 'rc-click'; tr.addEventListener('click', () => dash.setParams({ pais: r.pais, cidade: r.cidade }));
+    const tr = tb.insertRow(); tr.className = 'rc-click'; tr.addEventListener('click', () => dash.setParams(r.br && r.uf !== 'SP' ? { pais: r.pais } : { pais: r.pais, cidade: r.cidade }));
     const rk = tr.insertCell(); rk.className = 'rk'; rk.textContent = String(i + 1);
     const c = tr.insertCell(); const b = document.createElement('b'); b.textContent = r.pais; c.append(b, ' → ' + r.cidade);
     const v = tr.insertCell(); v.className = 'num'; v.textContent = rcUSD(r.fob_2026); v.dataset.source = 'geo_corredores'; v.dataset.field = 'fob_2026'; v.dataset.row = String(i);
@@ -131,7 +138,7 @@ dash.draw('geo_portas', (el) => {
   if (mar && aer) li('Marítimo ' + RC_FMT.format(',.0f')((mar.participacao || 0) * 100) + '% e aéreo ' + RC_FMT.format(',.0f')((aer.participacao || 0) * 100) + '% do valor. ' + ((aer.participacao || 0) > 0.35 ? 'Peso alto do aéreo: carga de valor alto ou urgente, terreno para aéreo consolidado e soluções time critical.' : 'Predomínio marítimo: FCL e LCL, com Santos como porta principal.'));
   li('"São Paulo" na lista é a Alfândega de São Paulo: cargas desembaraçadas em recintos do interior (portos secos), depois de chegar por Santos ou por aeroporto. Em geral indica trânsito aduaneiro (DTA) até o recinto, boa oportunidade para quem oferece transporte e desembaraço no interior.');
   if (fora && fora.participacao != null) li(RC_FMT.format(',.1f')(fora.participacao * 100) + '% do valor das importadoras paulistas foi desembaraçado fora da 8ª Região Fiscal (fronteiras do Sul, Paraná, Santa Catarina, Rio). Empresas que usam benefício de outro estado normalmente importam pela filial de lá, e esse volume conta para o outro estado, não para SP.');
-  el.append(ul);
+  /* notas da tabela ocultas */
 });
 
 dash.draw('chips_geo', (el) => {
@@ -143,4 +150,9 @@ dash.draw('chips_geo', (el) => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-btn'; b.textContent = 'Filtros'; b.addEventListener('click', () => { rcAbrir('importacoes'); window.scrollTo({ top: 0, behavior: 'smooth' }); }); box.append(b);
   if (itens.length) { const c = document.createElement('button'); c.type = 'button'; c.className = 'rc-btn'; c.textContent = 'Limpar'; c.addEventListener('click', () => dash.setParams({ setor: null, regiao: null, cidade: null, pais: null, sh4: null })); box.append(c); }
   el.append(box);
+});
+
+dash.draw('geo_rotas_rec', (el) => {
+  const g = dash.data('geo_corredores'); const br = g.status === 'ok' && g.data.length && g.data[0].br;
+  el.textContent = br ? 'Maiores pares país e município, Brasil inteiro. Setor, produto e cidade usam a base de SP.' : 'Maiores pares país e município de SP no recorte.';
 });

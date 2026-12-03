@@ -217,11 +217,11 @@ dash.draw('rt_comparar', (el) => {
   if (sel.length) { const c = document.createElement('button'); c.type = 'button'; c.className = 'rc-btn'; c.textContent = 'Limpar'; c.addEventListener('click', () => dash.setParams({ rt_sel: null })); ad.append(c); }
   el.append(ad);
 
-  const modo = p.rt_mapa || 'globo';
-  const tg = rtSeg('Tipo de mapa', 'rt_mapa', [['globo', 'Globo 3D'], ['plano', 'Mapa plano']], modo, 'globo'); tg.classList.add('rc-rt-modo'); el.append(tg);
+  const modo = 'plano'; // só o mapa plano
+  const topo = document.createElement('div'); topo.className = 'rc-rt-topo'; el.append(topo);
   if (modo === 'globo') rtGlobo(el, rows, sel, cor, fmt, p); else {
   const [W, H] = mundo.viewbox; const NS = 'http://www.w3.org/2000/svg';
-  const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('class', 'rc-rt-mapa').attr('role', 'img').attr('aria-label', 'Mapa das rotas: espessura da linha e área do círculo proporcionais ao volume');
+  const svg = d3.select(topo).append('div').attr('class', 'rc-rt-mapbox').append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('class', 'rc-rt-mapa').attr('role', 'img').attr('aria-label', 'Mapa das rotas: espessura da linha e área do círculo proporcionais ao volume');
   svg.append('path').attr('d', mundo.fundo).attr('class', 'rc-rt-terra');
   const geo = new Map(mundo.paises.map((g) => [g.pais, g]));
   svg.append('g').selectAll('path').data(mundo.paises.filter((g) => g.d)).join('path').attr('d', (g) => g.d)
@@ -246,7 +246,7 @@ dash.draw('rt_comparar', (el) => {
   svg.append('circle').attr('cx', br.x).attr('cy', br.y).attr('r', 5).attr('class', 'rc-rt-br');
   svg.append('text').attr('x', br.x + 8).attr('y', br.y + 4).attr('class', 'rc-rt-rot rc-rt-rot-sel').text((p.rt_dest || 'BR') === 'BR' ? 'Brasil' : 'SP');
   }
-  const nota = document.createElement('p'); nota.className = 'rc-hint'; nota.textContent = '12 maiores rotas e as selecionadas. Espessura e área proporcionais ao volume.' + (modo === 'globo' ? ' Para comparação lado a lado, use o mapa plano ou o ranking.' : ''); el.append(nota);
+  // legenda do mapa removida
 
   const grid = document.createElement('div'); grid.className = 'rc-grid2 rc-rt-grid';
   const cmp = document.createElement('div'); cmp.className = 'rc-rt-cmp';
@@ -280,5 +280,5 @@ dash.draw('rt_comparar', (el) => {
   const ol = document.createElement('ol'); ol.className = 'rc-rt-ol'; top.forEach((r) => ol.append(linha(r)));
   if (extra.length) { const sep = document.createElement('li'); sep.className = 'rc-rt-sep'; sep.textContent = '…'; ol.append(sep); extra.sort((x, y) => x.rank - y.rank).forEach((r) => ol.append(linha(r))); }
   rk.append(ol);
-  grid.append(cmp, rk); el.append(grid);
+  topo.append(rk); grid.append(cmp); el.append(grid);
 });

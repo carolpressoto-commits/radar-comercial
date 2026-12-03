@@ -841,3 +841,10 @@ html.rc-l2 .rc .rc-pv-ficha-sec, html.rc-l2 .rc .rc-pv-resumo-sec { display: non
 .rc .rc-head .rc-lead { display: none; }
 .rc #alertas > .rc-filters { display: none; }
 .rc .rc-com-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+/* Rotas: mapa plano compacto ao lado do ranking */
+.rc .rc-rt-topo { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 18px; align-items: start; margin-top: 6px; }
+.rc .rc-rt-mapbox { background: #f4f7fb; border-radius: 12px; overflow: hidden; }
+.rc .rc-rt-mapa { max-height: 380px; width: 100%; }
+.rc .rc-rt-topo .rc-rt-rank .rc-rt-ol { max-height: 290px; overflow-y: auto; }
+.rc .rc-rt-grid { grid-template-columns: 1fr !important; }
+@media (max-width: 900px) { .rc .rc-rt-topo { grid-template-columns: 1fr; } }
