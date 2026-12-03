@@ -34,6 +34,14 @@
       });
       const ref = el('button', 'rc-tab', 'Referência'); ref.type = 'button'; ref.setAttribute('role', 'tab'); ref.setAttribute('aria-selected', 'false'); ref.dataset.tab = 'referencia'; ref.addEventListener('click', () => rcAbrir('referencia')); bar.insertBefore(ref, antes || null);
     }
+    // 1b. abas e subabas num cabeçalho fixo único
+    const nav0 = document.getElementById('rc-grupo-nav');
+    if (bar && nav0 && !document.getElementById('rc-topo-nav')) {
+      const topo = el('div', 'rc-topo-nav'); topo.id = 'rc-topo-nav';
+      bar.parentNode.insertBefore(topo, bar); topo.append(bar, nav0);
+      const medir = () => document.documentElement.style.setProperty('--rc-topo-h', topo.offsetHeight + 'px');
+      if (window.ResizeObserver) new ResizeObserver(medir).observe(topo); medir();
+    }
     // 2. aviso de teste
     const head = document.querySelector('.rc-head');
     if (false) {

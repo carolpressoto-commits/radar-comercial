@@ -848,3 +848,16 @@ html.rc-l2 .rc .rc-pv-ficha-sec, html.rc-l2 .rc .rc-pv-resumo-sec { display: non
 .rc .rc-rt-topo .rc-rt-rank .rc-rt-ol { max-height: 290px; overflow-y: auto; }
 .rc .rc-rt-grid { grid-template-columns: 1fr !important; }
 @media (max-width: 900px) { .rc .rc-rt-topo { grid-template-columns: 1fr; } }
+
+/* cabeçalho fixo: abas + subabas no mesmo cartão */
+.rc .rc-topo-nav { position: sticky; top: 0; z-index: 6; background: #fff; border: 1px solid var(--rc-line); border-radius: 10px; box-shadow: 0 1px 2px rgba(11, 27, 52, .05), 0 6px 16px -14px rgba(11, 27, 52, .35); }
+.rc .rc-topo-nav > .rc-tabs { position: static; border: 0; box-shadow: none; border-radius: 0; background: transparent; }
+.rc .rc-topo-nav > .rc-grupo-nav { gap: 0; }
+.rc .rc-topo-nav .rc-grupo-bar { margin: 0; padding: 0 20px; gap: 22px; border-top: 1px solid var(--rc-line); flex-wrap: nowrap; overflow-x: auto; }
+.rc .rc-topo-nav .rc-grupo-bar button { position: relative; border: 0; border-radius: 0; background: transparent; color: var(--rc-mute); min-height: 38px; padding: 0 2px; font-size: 13.5px; font-weight: 550; box-shadow: none; }
+.rc .rc-topo-nav .rc-grupo-bar button:hover { color: var(--rc-ink); background: transparent; }
+.rc .rc-topo-nav .rc-grupo-bar button::after { content: ''; display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--rc-navy-2); transform: scaleX(0); transition: transform .2s; }
+.rc .rc-topo-nav .rc-grupo-bar button[aria-selected="true"] { background: transparent; color: var(--rc-navy); border: 0; }
+.rc .rc-topo-nav .rc-grupo-bar button[aria-selected="true"]::after { transform: scaleX(1); }
+.rc .rc-l2-atalhos { top: calc(var(--rc-topo-h, 48px) + 4px); }
+.rc .rc-topo-nav { box-shadow: 0 -14px 0 4px var(--rc-bg, #f4f6fa), 0 1px 2px rgba(11, 27, 52, .05), 0 6px 16px -14px rgba(11, 27, 52, .35); }

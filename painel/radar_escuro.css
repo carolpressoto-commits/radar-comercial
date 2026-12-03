@@ -168,3 +168,10 @@ html[data-tema="escuro"] .rc .rc-ab-conta:hover{background:#1b2a47}
 html[data-tema="escuro"] .rc .rc-ab-dir-h b{background:#24365a;color:#dbe5f3}
 html[data-tema="escuro"] .rc .rc-ab-mais{color:#8fb3f5}
 html[data-tema="escuro"] .rc .rc-l2-atalhos button[aria-selected="true"]{background:#5b8def;border-color:#5b8def;color:#0a1426}
+
+html[data-tema="escuro"] .rc .rc-topo-nav { background: var(--rc-card); border-color: var(--rc-line); }
+html[data-tema="escuro"] .rc .rc-topo-nav .rc-grupo-bar button, html[data-tema="escuro"] .rc .rc-topo-nav .rc-grupo-bar button[aria-selected="true"] { background: transparent; border: 0; }
+html[data-tema="escuro"] .rc .rc-topo-nav .rc-grupo-bar button { color: #9fb0c8; }
+html[data-tema="escuro"] .rc .rc-topo-nav .rc-grupo-bar button[aria-selected="true"] { color: #fff; }
+html[data-tema="escuro"] .rc .rc-topo-nav .rc-grupo-bar button::after { background: #5b8def; }
+html[data-tema="escuro"] .rc .rc-topo-nav { box-shadow: 0 -14px 0 4px var(--rc-bg); }
