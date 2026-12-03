@@ -22,12 +22,12 @@ window.rcLiNome = (s, fantasia) => {
   return a && a.length >= 3 ? a : b || String(s || '').trim();
 };
 // quem decide frete: comex e logística (PT e EN, multinacional escreve perfil em inglês) e procurement de serviços; "compras" genérico fica fora (traz compradores de matéria-prima)
-window.RC_LI_TERMOS = '(comex OR "comércio exterior" OR importação OR "supply chain" OR logística OR logistics OR "foreign trade" OR procurement OR "compras indiretas")';
+window.RC_LI_TERMOS = '(comex OR "comércio exterior" OR importação OR exportação OR logística OR "supply chain" OR procurement OR "compras indiretas")';
 // decisores: exige um cargo de liderança E uma área que contrata frete (lista mais curta para caber no limite de 32 palavras do Google)
-window.RC_LI_CHEFE = '(gerente OR head OR diretor OR coordenador OR manager OR director)';
+window.RC_LI_CHEFE = '(gerente OR head OR diretor OR coordenador OR manager)';
 window.RC_LI_ANALISTA = '(analista OR analyst OR especialista OR specialist OR assistente)';
-window.RC_LI_AREA_ANA = '(comex OR importação OR logística OR logistics OR procurement OR "foreign trade")';
-window.RC_LI_AREA_DEC = '(comex OR importação OR logística OR logistics OR "supply chain" OR procurement)';
+window.RC_LI_AREA_ANA = '(comex OR "comércio exterior" OR importação OR exportação OR logística OR logistics OR procurement)';
+window.RC_LI_AREA_DEC = '(comex OR "comércio exterior" OR importação OR exportação OR logística OR "supply chain" OR procurement)';
 window.rcLiGoogleUrl = (nome, fantasia, extra, decisor) => {
   const m = rcLiNome(nome, fantasia), cheio = String(nome || '').replace(/\([^)]*\)/g, ' ').replace(/\s+(LTDA\.?|LIMITADA|S\/?A|S\.A\.?|EIRELI)\s*$/i, '').replace(/\s+/g, ' ').trim();
   const v = []; const add = (x) => { x = String(x || '').trim(); if (x && !v.some((y) => y.toLowerCase() === x.toLowerCase())) v.push(x); };
