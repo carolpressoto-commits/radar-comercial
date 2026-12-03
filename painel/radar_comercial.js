@@ -3,7 +3,7 @@
    empresas salvas com etapa, próximo passo e notas, guardadas só para quem salvou. */
 window.RC_ETAPAS = [['novo', 'A abordar'], ['contato', 'Contato feito'], ['reuniao', 'Reunião'], ['proposta', 'Proposta'], ['cliente', 'Cliente'], ['descartado', 'Descartado']];
 window.RC_ETAPA_NOME = Object.fromEntries(RC_ETAPAS);
-window.RC_ORDENS = [['total', 'Melhores no geral'], ['fit', 'Perfil importador'], ['momento', 'Hora de abordar'], ['acesso', 'Mais perto de você']];
+window.RC_ORDENS = [['total', 'Melhores no geral'], ['fit', 'Perfil importador'], ['momento', 'Hora de abordar']];
 window.RC_ALERTA_POSITIVO = new Set(['CRESCIMENTO', 'ACELERAÇÃO', 'CARGA NOVA', 'NOVA ORIGEM']);
 window.rcCartAviso = '';
 window.rcComLim = 15;
@@ -48,7 +48,7 @@ window.rcCartSalvar = async (basico, dados) => {
 
 dash.calc('com_base', {
   title: 'Notas comerciais por empresa',
-  description: 'Uma linha por raiz de CNPJ com três notas de 0 a 100 e os motivos. Fit: atividade que importa (CNAE ligado a produtos importados), peso da cidade e setor na importação, porte e capital estrangeiro. Momento: importação da cidade no setor contra 2025, unidades abertas e fechadas em 24 meses, alerta de oportunidade na cidade. Acesso: distância até a sua cidade base, unidades em SP, matriz em SP e telefone. Geral = 40% Fit + 35% Momento + 25% Acesso.',
+  description: 'Uma linha por raiz de CNPJ com três notas de 0 a 100 e os motivos. Fit: atividade que importa (CNAE ligado a produtos importados), peso da cidade e setor na importação, porte e capital estrangeiro. Momento: importação da cidade no setor contra 2025, unidades abertas e fechadas em 24 meses, alerta de oportunidade na cidade. Acesso: número de unidades, matriz e telefone (sem distância). Geral = 40% Fit + 35% Momento + 25% Acesso.',
   inputs: ['emp_perfis', 'empresas', 'fatos', 'eventos', 'cnae_sh4', 'alertas', 'dim_municipio', 'fabricas_br', 'macro_cidades'],
   fn: (perfis, empresas, fatos, eventos, cnae_sh4, alertas, dim, fab, mcid) => {
     const p = dash.params();
@@ -64,7 +64,7 @@ dash.calc('com_base', {
     const alerta = new Set(alertas.filter((a) => RC_ALERTA_POSITIVO.has(a.tipo)).map((a) => a.cidade + '|' + a.setor));
     const tel = new Set(empresas.filter((e) => String(e.telefone || '').trim()).map((e) => String(e.cnpj).replace(/\D/g, '')));
     const geo = new Map(dim.map((d) => [d.cidade, { lat: RC.num(d.latitude), lon: RC.num(d.longitude) }]));
-    const semDist = p.base === 'Brasil';
+    const semDist = true; // sem cidade base: a distância não entra na nota
     const geoBR = new Map((mcid || []).map((c) => [rcNorm(c.cidade) + '/' + c.uf, { lat: +c.lat, lon: +c.lon }]));
     const baseTxt = p.base || 'Campinas';
     const base = semDist ? null : (/\/[A-Z]{2}$/.test(baseTxt) ? geoBR.get(rcNorm(baseTxt.slice(0, -3)) + baseTxt.slice(-3)) : geo.get(baseTxt)) || geo.get('Campinas');
@@ -161,7 +161,8 @@ dash.draw('com_controles', (el) => {
   const limpar = document.createElement('button'); limpar.type = 'button'; limpar.className = 'rc-btn rc-linkbtn rc-com-limpar'; limpar.textContent = 'Remover filtros';
   limpar.addEventListener('click', () => dash.setParams({ com_ord: null, orig: null, com_uf: null, com_cid: null, com_uf_c: null, base: null, setor: null, regiao: null, cidade: null, pais: null, sh4: null }));
   const lin2 = document.createElement('div'); lin2.className = 'rc-com-ctrl rc-com-ctrl2';
-  lin2.append(campo('Empresas em', sUf), campo('Cidade', iCid), campo('Base para distância', iBase), limpar, dl, dlB);
+  void iBase; void dlB;
+  lin2.append(campo('Empresas em', sUf), campo('Cidade', iCid), limpar, dl);
   lin.append(bar, rcOrigSeg()); el.append(lin, lin2);
 });
 
