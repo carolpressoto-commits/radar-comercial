@@ -42,16 +42,14 @@ window.rcLiGoogleUrl = (nome, fantasia, extra, decisor) => {
   const alvo = decisor ? 'intitle:"' + (w.length > 1 && w[0].replace(/\W/g, '').length >= 4 ? w[0] : m) + '"' : v.length > 1 ? '(' + v.map((x) => '"' + x + '"').join(' OR ') + ')' : '"' + v[0] + '"';
   return 'https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in ' + alvo + (extra || '') + ' ' + (decisor === 'ana' ? RC_LI_ANALISTA + ' ' + RC_LI_AREA_ANA : decisor ? RC_LI_AREA_DEC + ' ' + RC_LI_CHEFE : RC_LI_TERMOS));
 };
-// busca direto no LinkedIn (precisa estar logada): empresa atual no campo Empresa, cargo no campo Cargo, área nas palavras-chave
-window.rcLiPessoasUrl = (nome, fantasia, tipo) => {
+// busca direto no LinkedIn (precisa estar logada): só os campos Empresa (atual) e Título, sem palavras-chave (combinação longa zera o resultado)
+window.rcLiPessoasUrl = (nome, fantasia, titulo) => {
   const m = rcLiNome(nome, fantasia), w = m.split(/\s+/);
   const emp = w.length > 1 && w[0].replace(/\W/g, '').length >= 4 ? w[0] : m;
-  const cargo = tipo === 'ana' ? 'analista OR analyst OR especialista OR specialist OR assistente' : 'gerente OR manager OR head OR diretor OR director OR coordenador';
-  const area = tipo === 'ana' ? '"comércio exterior" OR comex OR importação OR exportação OR logística OR logistics OR procurement' : '"comércio exterior" OR comex OR importação OR exportação OR "international logistics" OR "supply chain" OR procurement';
-  return 'https://www.linkedin.com/search/results/people/?company=' + encodeURIComponent(emp) + '&title=' + encodeURIComponent(cargo) + '&keywords=' + encodeURIComponent(area) + '&origin=FACETED_SEARCH';
+  return 'https://www.linkedin.com/search/results/people/?company=' + encodeURIComponent(emp) + '&titleFreeText=' + encodeURIComponent(titulo || 'import') + '&origin=FACETED_SEARCH';
 };
-window.rcLiGoogleBtn = (nome, fantasia) => { const a = document.createElement('a'); a.className = 'rc-btn'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Decisores no LinkedIn ↗'; a.title = 'Busca no LinkedIn: empresa atual ' + rcLiNome(nome, fantasia) + ', cargo de liderança, área de comex, supply chain ou procurement'; a.href = rcLiPessoasUrl(nome, fantasia); return a; };
-window.rcLiAnalistaBtn = (nome, fantasia) => { const a = document.createElement('a'); a.className = 'rc-btn rc-btn-ghost'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Analistas ↗'; a.title = 'Busca no LinkedIn: analistas e especialistas de comex, logística e procurement de ' + rcLiNome(nome, fantasia); a.href = rcLiPessoasUrl(nome, fantasia, 'ana'); return a; };
+window.rcLiGoogleBtn = (nome, fantasia) => { const a = document.createElement('a'); a.className = 'rc-btn'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Import no LinkedIn ↗'; a.title = 'Busca no LinkedIn: empresa atual ' + rcLiNome(nome, fantasia) + ', título com "import"'; a.href = rcLiPessoasUrl(nome, fantasia, 'import'); return a; };
+window.rcLiAnalistaBtn = (nome, fantasia) => { const a = document.createElement('a'); a.className = 'rc-btn rc-btn-ghost'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Comex ↗'; a.title = 'Busca no LinkedIn: empresa atual ' + rcLiNome(nome, fantasia) + ', título com "comex"'; a.href = rcLiPessoasUrl(nome, fantasia, 'comex'); return a; };
 window.rcVisita = (cnpj) => { const dg = String(cnpj || '').replace(/\D/g, ''); if (!dg) return; dash.setParams({ pv: dg, pv_u: dg, vi: dg, em: dg.slice(0, 8), em_b: dg.slice(0, 8) }); rcAbrir('visita'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 window.rcUid = null;
 window.rcCartSalvar = async (basico, dados) => {
