@@ -68,6 +68,8 @@
       window.rcL2Aba = (k) => {
         if (!ABAS[k]) k = 'resumo'; window.rcL2AbaAtual = k;
         vis.querySelectorAll('[data-aba]').forEach((n) => n.classList.toggle('rc-l2-off', n.dataset.aba !== k));
+        // a caixa da ficha fica vazia em NCM e Pares: esconde também
+        pv.classList.toggle('rc-l2-off', k === 'ncm' || k === 'pares');
         nav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.parte === k)));
       };
       [['resumo', 'Resumo'], ['contatos', 'Contatos'], ['comex', 'Comex e roteiro'], ['ncm', 'NCM e regulatório'], ['pares', 'Pares']].forEach(([k, t]) => {

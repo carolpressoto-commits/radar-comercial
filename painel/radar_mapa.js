@@ -101,7 +101,7 @@
     lk('Comex no LinkedIn', 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent('comex ' + nm));
     lk('Site', 'https://www.google.com/search?q=' + encodeURIComponent(nm + ' site oficial'));
     lk('Notícias', 'https://news.google.com/search?q=' + encodeURIComponent('"' + nm + '"') + '&hl=pt-BR&gl=BR&ceid=BR:pt-419');
-    sec.append(acoes);
+    // links externos ficam só na aba Contatos (busca de pessoas, site) e Comex e roteiro (notícias)
     const corpo = el('div', 'rc-cm-corpo'), colMapa = el('div', 'rc-cm-col-mapa'), colLista = el('div', 'rc-cm-col-lista');
     corpo.append(colMapa, colLista); sec.append(corpo); colLista.append(el('h3', 'rc-cm-lt', 'Unidades'));
     // mapa

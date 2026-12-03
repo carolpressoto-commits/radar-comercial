@@ -828,3 +828,4 @@ html.rc-no-inicio .rc .rc-head .rc-lead { display: none; }
 /* Partes da conta como abas */
 .rc .rc-l2-off { display: none !important; }
 .rc .rc-l2-atalhos button[aria-selected="true"] { background: var(--rc-navy, #12305a); border-color: var(--rc-navy, #12305a); color: #fff; }
+.rc .rc-l2-sec > .rc-l2-h { display: none; }

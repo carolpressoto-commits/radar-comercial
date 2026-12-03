@@ -182,7 +182,7 @@ window.rcEmRender = (el) => {
   [['Notícias', 'https://news.google.com/search?q=' + encodeURIComponent('"' + nb + '"') + '&hl=pt-BR'], ['Site', 'https://www.google.com/search?q=' + encodeURIComponent(nb + ' site oficial')], ['LinkedIn', 'https://www.linkedin.com/search/results/companies/?keywords=' + encodeURIComponent(nb)]].forEach(([t, l]) => { const x = rcLink(l, t); x.className = 'rc-btn rc-linkbtn'; links.append(x); });
   const perto = document.createElement('button'); perto.type = 'button'; perto.className = 'rc-btn rc-linkbtn'; perto.textContent = 'Empresas perto desta unidade';
   perto.addEventListener('click', () => { dash.setParams({ vi: (m.cnpj || '').replace(/\D/g, '') }); rcAbrir('visita'); if (window.rcL2Aba) rcL2Aba('comex'); const dp = document.getElementById('pv-perto'); if (dp) { dp.open = true; setTimeout(() => dp.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); } });
-  links.append(perto); head.append(links);
+  links.append(perto); /* links duplicados: contatos e site estão no bloco abaixo; notícias e empresas próximas em Comex e roteiro */
   if (window.rcContatos) head.append(rcContatos(nb, e0.basico, { cidade: mCid, uf: m.uf }));
   if (a.status !== 'ok') return;
   const rows = a.data;
