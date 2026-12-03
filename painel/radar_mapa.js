@@ -77,16 +77,18 @@
     lk('Site', 'https://www.google.com/search?q=' + encodeURIComponent(nm + ' site oficial'));
     lk('Notícias', 'https://news.google.com/search?q=' + encodeURIComponent('"' + nm + '"') + '&hl=pt-BR&gl=BR&ceid=BR:pt-419');
     sec.append(acoes);
+    const corpo = el('div', 'rc-cm-corpo'), colMapa = el('div', 'rc-cm-col-mapa'), colLista = el('div', 'rc-cm-col-lista');
+    corpo.append(colMapa, colLista); sec.append(corpo); colLista.append(el('h3', 'rc-cm-lt', 'Unidades'));
     // mapa
     if (geo.status === 'ok') {
-      const W = 440, H = 360, feats = geo.data.features;
+      const estreito = window.innerWidth < 700, W = estreito ? 360 : 520, H = estreito ? 380 : 440, feats = geo.data.features;
       const comUnid = feats.filter((f) => ufs.has(f.properties.uf));
       const ll = rows.filter((r) => r.lat != null);
       let alvo = { type: 'FeatureCollection', features: comUnid.length ? comUnid : feats };
       if (ll.length) { const xs = ll.map((r) => r.lon), ys = ll.map((r) => r.lat); let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); const mx = Math.max(0, 4 - (x1 - x0)) / 2, my = Math.max(0, 3 - (y1 - y0)) / 2; x0 -= mx + 0.8; x1 += mx + 0.8; y0 -= my + 0.8; y1 += my + 0.8; alvo = { type: 'MultiPoint', coordinates: [[x0, y0], [x1, y1]] }; }
       const proj = d3.geoIdentity().reflectY(true).fitExtent([[24, 20], [W - 24, H - 20]], alvo);
       const path = d3.geoPath(proj);
-      const wrap = el('div', 'rc-cm-mapa'); sec.append(wrap);
+      const wrap = el('div', 'rc-cm-mapa'); colMapa.append(wrap);
       const svg = d3.select(wrap).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'rc-cm-svg').attr('role', 'img').attr('aria-label', 'Unidades da conta no mapa');
       svg.append('g').selectAll('path').data(feats).join('path').attr('d', path).attr('class', (d) => 'rc-cm-uf' + (ufs.has(d.properties.uf) ? ' rc-cm-uf-on' : ''));
       svg.append('g').selectAll('text').data(feats.filter((d) => { const [x, y] = path.centroid(d); return x > 10 && x < W - 10 && y > 10 && y < H - 10; }))
@@ -125,8 +127,9 @@
       item('rc-cm-li-mat', 'Matriz'); item('rc-cm-li-fil', 'Filial'); item('rc-cm-li-sel', 'Aberta agora');
       if (porRaiz.size > 1) item('rc-cm-li-out', 'Outro CNPJ do grupo');
       if (pts.some((p) => p.n > 1)) item('rc-cm-li-n', 'Número = unidades na cidade');
-      sec.append(leg);
+      colMapa.append(leg);
     }
+    if (!colMapa.childNodes.length) corpo.classList.add('rc-cm-corpo-so');
     // lista por CNPJ
     porRaiz.forEach((lista, b) => {
       const r0 = lista[0], bloco = el('div', 'rc-cm-cnpj');
@@ -146,7 +149,7 @@
         li.addEventListener('click', ir); li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(); } });
         ul.append(li);
       });
-      bloco.append(ul); sec.append(bloco);
+      bloco.append(ul); colLista.append(bloco);
     });
     box.append(sec);
   });

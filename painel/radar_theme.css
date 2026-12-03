@@ -736,3 +736,14 @@ html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }
 .rc .rc-voltar[hidden] { display: none; }
 /* mapa: caixa do tamanho do desenho */
 .rc .rc-cm-mapa { max-width: 640px; margin-left: auto; margin-right: auto; }
+/* Conta: mapa grande ao lado da lista de unidades */
+.rc .rc-cm-corpo { display: grid; gap: 16px; margin-top: 4px; }
+.rc .rc-cm-mapa, .rc .rc-cm-svg { max-width: none; width: 100%; }
+.rc .rc-cm-lt { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--rc-mute); margin: 0 0 4px; }
+.rc .rc-cm-col-lista .rc-cm-cnpj:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+@media (min-width: 900px) {
+  .rc .rc-cm-corpo { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); align-items: start; }
+  .rc .rc-cm-corpo-so { grid-template-columns: 1fr; }
+  .rc .rc-cm-col-mapa { position: sticky; top: 72px; }
+  .rc .rc-cm-col-lista { max-height: calc(100vh - 110px); overflow-y: auto; padding-right: 4px; }
+}
