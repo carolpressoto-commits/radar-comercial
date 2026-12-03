@@ -270,7 +270,7 @@ dash.draw('rt_comparar', (el) => {
   } else { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Selecione até 4 países no mapa ou na lista.'; cmp.append(t); }
   const rk = document.createElement('div'); rk.className = 'rc-rt-rank';
   const h2 = document.createElement('h3'); h2.textContent = 'Ranking das rotas'; rk.append(h2);
-  const sub = document.createElement('p'); sub.className = 'rc-hint'; sub.textContent = rtRecorte(p, caps) + '. Total: ' + fmt(lider.total) + ' em ' + lider.total_paises + ' países.'; rk.append(sub);
+  const sub = document.createElement('p'); sub.className = 'rc-hint'; sub.textContent = rtRecorte(p, caps) + '. Total: ' + fmt(lider.total) + ' em ' + lider.total_paises + ' países.'; sub.hidden = true; rk.append(sub);
   const top = rows.slice(0, 15); const extra = sel.map((s) => por.get(s)).filter((r) => r.rank > 15);
   const linha = (r) => { const li = document.createElement('li'); li.className = 'rc-rt-li' + (cor(r.pais) ? ' rc-rt-li-sel' : ''); li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-pressed', String(!!cor(r.pais)));
     const n = document.createElement('span'); n.className = 'rc-rt-n'; n.textContent = r.rank; const nm = document.createElement('span'); nm.className = 'rc-rt-nm'; nm.textContent = r.pais;
