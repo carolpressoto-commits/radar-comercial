@@ -7,6 +7,31 @@ window.RC_ORDENS = [['total', 'Melhores no geral'], ['fit', 'Perfil importador']
 window.RC_ALERTA_POSITIVO = new Set(['CRESCIMENTO', 'ACELERAÇÃO', 'CARGA NOVA', 'NOVA ORIGEM']);
 window.rcCartAviso = '';
 window.rcComLim = 15;
+window.rcLiNome = (s, fantasia) => {
+  // nome como a empresa aparece no LinkedIn: marca, sem forma jurídica, "Brasil" e termos genéricos
+  const limpa = (x) => {
+    let t = String(x || '').replace(/\([^)]*\)/g, ' ').replace(/\s+-\s+.*$/, ' ').replace(/[.,]+$/g, '').trim();
+    const w = t.split(/\s+/).filter(Boolean); const out = [];
+    const CORTE = /^(LTDA\.?|LIMITADA|S\/?A\.?|S\.A\.?|EIRELI|ME|EPP|BRASIL|BRAZIL|BRASILEIRA|IND[UÚ]STRIA[S]?|IND\.?|COM[EÉ]RCIO|COM\.?|IMPORTA[CÇ][AÃ]O|EXPORTA[CÇ][AÃ]O|IMP\.?|EXP\.?|PARTICIPA[CÇ][OÕ]ES|HOLDING|DO|DA|DE|DOS|DAS|E|&)$/i;
+    for (const p of w) { if (CORTE.test(p) && out.length) break; if (!CORTE.test(p)) out.push(p); }
+    const GEN = /^(TECNOLOGIA|SISTEMAS|SOLU[CÇ][OÕ]ES|SERVI[CÇ]OS|EQUIPAMENTOS|PRODUTOS|DISTRIBUIDORA|LOG[IÍ]STICA|EMBALAGENS|ALIMENTOS|QU[IÍ]MICA|AUTOMOTIVOS?|ENERGIA|MEDICAMENTOS|FARMACEUTICOS?|EMPREENDIMENTOS)$/i;
+    while (out.length > 1 && GEN.test(out[out.length - 1])) out.pop();
+    return out.join(' ');
+  };
+  const a = limpa(fantasia), b = limpa(s);
+  return a && a.length >= 3 ? a : b || String(s || '').trim();
+};
+window.rcLiGoogleUrl = (nome, fantasia, extra) => {
+  const m = rcLiNome(nome, fantasia), cheio = String(nome || '').replace(/\([^)]*\)/g, ' ').replace(/\s+(LTDA\.?|LIMITADA|S\/?A|S\.A\.?|EIRELI)\s*$/i, '').replace(/\s+/g, ' ').trim();
+  const v = []; const add = (x) => { x = String(x || '').trim(); if (x && !v.some((y) => y.toLowerCase() === x.toLowerCase())) v.push(x); };
+  const w = m.split(/\s+/);
+  if (w.length > 1 && w[0].replace(/\W/g, '').length >= 4) add(w[0]);
+  if (m.replace(/\W/g, '').length <= 3) { add(m + ' Brasil'); add(m + ' Brazil'); } else add(m);
+  if (cheio.split(' ').length <= 4) add(cheio);
+  const alvo = v.length > 1 ? '(' + v.map((x) => '"' + x + '"').join(' OR ') + ')' : '"' + v[0] + '"';
+  return 'https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in ' + alvo + (extra || '') + ' (comex OR "comércio exterior" OR importação OR "supply chain" OR compras OR procurement)');
+};
+window.rcLiGoogleBtn = (nome, fantasia) => { const a = document.createElement('a'); a.className = 'rc-btn'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'LinkedIn + Google ↗'; a.title = 'Perfis de comex, supply chain, compras e procurement de ' + rcLiNome(nome, fantasia) + ' no LinkedIn, pelo Google'; a.href = rcLiGoogleUrl(nome, fantasia); return a; };
 window.rcVisita = (cnpj) => { const dg = String(cnpj || '').replace(/\D/g, ''); if (!dg) return; dash.setParams({ pv: dg, pv_u: dg, vi: dg, em: dg.slice(0, 8), em_b: dg.slice(0, 8) }); rcAbrir('visita'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 window.rcUid = null;
 window.rcCartSalvar = async (basico, dados) => {
@@ -24,8 +49,8 @@ window.rcCartSalvar = async (basico, dados) => {
 dash.calc('com_base', {
   title: 'Notas comerciais por empresa',
   description: 'Uma linha por raiz de CNPJ com três notas de 0 a 100 e os motivos. Fit: atividade que importa (CNAE ligado a produtos importados), peso da cidade e setor na importação, porte e capital estrangeiro. Momento: importação da cidade no setor contra 2025, unidades abertas e fechadas em 24 meses, alerta de oportunidade na cidade. Acesso: distância até a sua cidade base, unidades em SP, matriz em SP e telefone. Geral = 40% Fit + 35% Momento + 25% Acesso.',
-  inputs: ['emp_perfis', 'empresas', 'fatos', 'eventos', 'cnae_sh4', 'alertas', 'dim_municipio'],
-  fn: (perfis, empresas, fatos, eventos, cnae_sh4, alertas, dim) => {
+  inputs: ['emp_perfis', 'empresas', 'fatos', 'eventos', 'cnae_sh4', 'alertas', 'dim_municipio', 'fabricas_br', 'macro_cidades'],
+  fn: (perfis, empresas, fatos, eventos, cnae_sh4, alertas, dim, fab, mcid) => {
     const p = dash.params();
     const importa = new Set(cnae_sh4.map((c) => String(c.cnae).slice(0, 4)));
     const cs = RC.agrupar(fatos.filter((r) => (r.fluxo || 'imp') === 'imp').map((r) => ({ cidade: r.cidade, setor: r.setor, fob_2026: RC.num(r.fob_2026) || 0, fob_2025: RC.num(r.fob_2025) || 0 })), (r) => r.cidade + '|' + r.setor);
@@ -40,15 +65,34 @@ dash.calc('com_base', {
     const tel = new Set(empresas.filter((e) => String(e.telefone || '').trim()).map((e) => String(e.cnpj).replace(/\D/g, '')));
     const geo = new Map(dim.map((d) => [d.cidade, { lat: RC.num(d.latitude), lon: RC.num(d.longitude) }]));
     const semDist = p.base === 'Brasil';
-    const base = semDist ? null : (geo.get(p.base || 'Campinas') || geo.get('Campinas'));
+    const geoBR = new Map((mcid || []).map((c) => [rcNorm(c.cidade) + '/' + c.uf, { lat: +c.lat, lon: +c.lon }]));
+    const baseTxt = p.base || 'Campinas';
+    const base = semDist ? null : (/\/[A-Z]{2}$/.test(baseTxt) ? geoBR.get(rcNorm(baseTxt.slice(0, -3)) + baseTxt.slice(-3)) : geo.get(baseTxt)) || geo.get('Campinas');
+    // demais estados: fábricas, atacadistas e distribuidores médios e grandes, notas pela cidade (todos os setores)
+    const impC = (mcid || []).filter((c) => +c.imp_2026 > 0).map((c) => +c.imp_2026).sort((a, b) => a - b);
+    const pctC = (v) => { if (!impC.length || !(v > 0)) return 0; let lo = 0, hi = impC.length; while (lo < hi) { const m = (lo + hi) >> 1; if (impC[m] <= v) lo = m + 1; else hi = m; } return lo / impC.length; };
+    const cidBR = new Map((mcid || []).map((c) => [rcNorm(c.cidade) + '/' + c.uf, c]));
+    const raizBR = new Map();
+    (fab || []).forEach((f) => { if (f.uf === 'SP' || f.uf === 'EX') return; const b = String(f.cnpj).replace(/\D/g, '').slice(0, 8); const o = raizBR.get(b); const cap = +f.capital_social || 0; if (!o) raizBR.set(b, { f, n: 1, cap }); else { o.n++; if ((f.tipo === 'Matriz' && o.f.tipo !== 'Matriz') || (o.f.tipo !== 'Matriz' && cap > o.cap)) { o.f = f; o.cap = cap; } } });
+    const doBR = [];
+    raizBR.forEach((o, b) => {
+      const f = o.f, cc = cidBR.get(rcNorm(f.cidade) + '/' + f.uf), imp26 = cc ? +cc.imp_2026 : 0, imp25 = cc ? +cc.imp_2025ytd : 0;
+      const fit = RC.scoreFit({ importa: importa.has(String(f.cnae).padStart(7, '0').slice(0, 4)), pctMercado: pctC(imp26), capital: o.cap, multinacional: f.capital_origem === 'Multinacional' });
+      const mo = RC.scoreMomento({ variacao: imp25 > 0 ? imp26 / imp25 - 1 : null, situacao: imp25 > 0 || !imp26 ? null : 'novo', aberturas: 0, encerramentos: 0, alerta: false });
+      const km = semDist || !cc ? null : RC.distKm(base, { lat: +cc.lat, lon: +cc.lon });
+      const ac = RC.scoreAcesso({ km, unidades: o.n, matriz: f.tipo === 'Matriz', telefone: false, semDistancia: semDist || km == null });
+      const fx = (t) => t.replace('cidade e setor no topo da importação', 'cidade no topo da importação').replace('importação da cidade no setor em', 'importação da cidade em').replace(/ em SP/g, '');
+      doBR.push({ basico: b, cnpj: f.cnpj, nome: f.razao_social, cidade: f.cidade + '/' + f.uf, cid: f.cidade, uf: f.uf, regiao: '', setor: rcSetorCnae(f.cnae) || 'Outros', cnae: f.cnae, capital: o.cap, capital_origem: f.capital_origem, pais: f.pais_socio, unidades: o.n, km: km == null ? null : Math.round(km), fit: fit.nota, momento: mo.nota, acesso: ac.nota, total: RC.scoreTotal(fit.nota, mo.nota, ac.nota), motivos_fit: fx(fit.motivos.join(' · ')), motivos_momento: fx(mo.motivos.join(' · ')), motivos_acesso: fx(ac.motivos.join(' · ')) });
+    });
+    if (base && !geo.has(baseTxt)) { /* base fora de SP: distância das empresas de SP pela malha nacional */ dim.forEach((d) => { const g2 = geoBR.get(rcNorm(d.cidade) + '/SP'); if (g2) geo.set(d.cidade, g2); }); }
     return perfis.map((x) => {
       const k = x.cidade + '|' + x.setor, c = mapCs.get(k), e = ev.get(x.basico) || { ab: 0, en: 0 };
       const f = RC.scoreFit({ importa: importa.has(String(x.cnae).slice(0, 4)), pctMercado: pct(c ? c.fob_2026 : 0), capital: x.capital, multinacional: x.capital_origem === 'Multinacional' });
       const m = RC.scoreMomento({ variacao: c ? c.variacao : null, situacao: c ? c.situacao : null, aberturas: e.ab, encerramentos: e.en, alerta: alerta.has(k) });
       const km = semDist ? null : RC.distKm(base, geo.get(x.cidade));
       const a = RC.scoreAcesso({ km, unidades: x.unidades, matriz: x.tipo === 'Matriz', telefone: tel.has(x.cnpj), semDistancia: semDist });
-      return { basico: x.basico, cnpj: x.cnpj, nome: x.nome, cidade: x.cidade, regiao: x.regiao, setor: x.setor, cnae: x.cnae, capital: x.capital, capital_origem: x.capital_origem, pais: x.pais, unidades: x.unidades, km: km == null ? null : Math.round(km), fit: f.nota, momento: m.nota, acesso: a.nota, total: RC.scoreTotal(f.nota, m.nota, a.nota), motivos_fit: f.motivos.join(' · '), motivos_momento: m.motivos.join(' · '), motivos_acesso: a.motivos.join(' · ') };
-    });
+      return { basico: x.basico, cnpj: x.cnpj, nome: x.nome, cidade: x.cidade, cid: x.cidade, uf: 'SP', regiao: x.regiao, setor: x.setor, cnae: x.cnae, capital: x.capital, capital_origem: x.capital_origem, pais: x.pais, unidades: x.unidades, km: km == null ? null : Math.round(km), fit: f.nota, momento: m.nota, acesso: a.nota, total: RC.scoreTotal(f.nota, m.nota, a.nota), motivos_fit: f.motivos.join(' · '), motivos_momento: m.motivos.join(' · '), motivos_acesso: a.motivos.join(' · ') };
+    }).concat(doBR);
   }
 });
 
@@ -58,7 +102,8 @@ dash.calc('com_scores', {
   inputs: ['com_base'],
   fn: (base) => {
     const p = dash.params(); const o = ['total', 'fit', 'momento', 'acesso'].includes(p.com_ord) ? p.com_ord : 'total';
-    return base.filter((x) => (!p.setor || x.setor === p.setor) && (p.cidade ? x.cidade === p.cidade : (!p.regiao || x.regiao === p.regiao)) && rcOrigOk(x.capital_origem))
+    const uf = p.com_uf || 'SP', cid = p.com_cid ? rcNorm(p.com_cid) : '';
+    return base.filter((x) => (uf === 'BR' || x.uf === uf) && (!cid || (rcNorm(x.cid) === cid && (!p.com_uf_c || x.uf === p.com_uf_c))) && (!p.setor || x.setor === p.setor) && (uf !== 'SP' || (p.cidade ? x.cidade === p.cidade : (!p.regiao || x.regiao === p.regiao))) && rcOrigOk(x.capital_origem))
       .sort((a, b) => b[o] - a[o] || b.total - a.total || b.capital - a.capital).slice(0, 50);
   }
 });
@@ -93,14 +138,31 @@ dash.draw('com_controles', (el) => {
   const lin = document.createElement('div'); lin.className = 'rc-com-ctrl';
   const bar = document.createElement('div'); bar.className = 'rc-seg'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Ordenar por');
   RC_ORDENS.forEach(([k, n]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', String(k === o)); b.addEventListener('click', () => dash.setParams({ com_ord: k === 'total' ? null : k })); bar.append(b); });
-  const lab = document.createElement('label'); lab.className = 'rc-com-base'; lab.append('Base: ');
-  const sel = document.createElement('select'); sel.className = 'dash-select'; sel.setAttribute('aria-label', 'Cidade base para a distância');
-  const cid = g.status === 'ok' ? g.data.map((d) => d.cidade).sort((a, b) => a.localeCompare(b, 'pt')) : ['Campinas'];
-  sel.append(new Option('Brasil (sem distância)', 'Brasil'));
-  cid.forEach((c) => sel.append(new Option(c, c)));
-  sel.value = p.base || 'Campinas';
-  sel.addEventListener('change', () => dash.setParams({ base: sel.value === 'Campinas' ? null : sel.value }));
-  lab.append(sel); lin.append(bar, rcOrigSeg(), lab); el.append(lin);
+  void g;
+  const mc = dash.data('macro_cidades'); const cids = mc.status === 'ok' ? mc.data : [];
+  const campo = (rot, ctl) => { const l = document.createElement('label'); l.className = 'rc-com-campo'; const s = document.createElement('span'); s.textContent = rot; l.append(s, ctl); return l; };
+  // onde estão as empresas
+  const uf = p.com_uf || 'SP';
+  const sUf = document.createElement('select'); sUf.className = 'dash-select';
+  sUf.append(new Option('Brasil inteiro', 'BR'));
+  [...new Set(cids.map((c) => c.uf))].sort().forEach((u) => sUf.append(new Option(u === 'SP' ? 'SP (padrão)' : u, u)));
+  sUf.value = uf; sUf.addEventListener('change', () => dash.setParams({ com_uf: sUf.value === 'SP' ? null : sUf.value, com_cid: null, cidade: null, regiao: null }));
+  const dl = document.createElement('datalist'); dl.id = 'rc-com-cids';
+  cids.filter((c) => uf === 'BR' || c.uf === uf).sort((a, b) => String(a.cidade).localeCompare(String(b.cidade), 'pt')).forEach((c) => { const o = document.createElement('option'); o.value = uf === 'BR' ? c.cidade + '/' + c.uf : c.cidade; dl.append(o); });
+  const iCid = document.createElement('input'); iCid.type = 'search'; iCid.className = 'rc-input'; iCid.setAttribute('list', 'rc-com-cids'); iCid.placeholder = 'Todas as cidades'; iCid.value = p.com_cid ? (uf === 'BR' && p.com_uf_c ? p.com_cid + '/' + p.com_uf_c : p.com_cid) : '';
+  iCid.addEventListener('change', () => { const v = iCid.value.trim(); const m = v.match(/^(.*)\/([A-Z]{2})$/); dash.setParams(m ? { com_cid: m[1], com_uf_c: m[2] } : { com_cid: v || null, com_uf_c: null }); });
+  // base para a distância
+  const dlB = document.createElement('datalist'); dlB.id = 'rc-com-bases';
+  const ob = document.createElement('option'); ob.value = 'Brasil'; ob.label = 'sem distância'; dlB.append(ob);
+  cids.slice().sort((a, b) => String(a.cidade).localeCompare(String(b.cidade), 'pt')).forEach((c) => { const o = document.createElement('option'); o.value = c.cidade + '/' + c.uf; dlB.append(o); });
+  const iBase = document.createElement('input'); iBase.type = 'search'; iBase.className = 'rc-input'; iBase.setAttribute('list', 'rc-com-bases');
+  const bv = p.base || 'Campinas'; iBase.value = bv === 'Brasil' ? 'Brasil' : /\/[A-Z]{2}$/.test(bv) ? bv : bv + '/SP';
+  iBase.addEventListener('change', () => { const v = iBase.value.trim(); dash.setParams({ base: !v || v === 'Campinas/SP' ? null : v === 'Brasil' ? 'Brasil' : v.replace(/\/SP$/, '') }); });
+  const limpar = document.createElement('button'); limpar.type = 'button'; limpar.className = 'rc-btn rc-linkbtn rc-com-limpar'; limpar.textContent = 'Remover filtros';
+  limpar.addEventListener('click', () => dash.setParams({ com_ord: null, orig: null, com_uf: null, com_cid: null, com_uf_c: null, base: null, setor: null, regiao: null, cidade: null, pais: null, sh4: null }));
+  const lin2 = document.createElement('div'); lin2.className = 'rc-com-ctrl rc-com-ctrl2';
+  lin2.append(campo('Empresas em', sUf), campo('Cidade', iCid), campo('Base para distância', iBase), limpar, dl, dlB);
+  lin.append(bar, rcOrigSeg()); el.append(lin, lin2);
 });
 
 dash.draw('com_ranking', (el) => {
@@ -124,7 +186,7 @@ dash.draw('com_ranking', (el) => {
     if (salvas.has(r.basico)) { sv.textContent = '★ Conta salva'; sv.addEventListener('click', () => { dash.setParams({ cart_sel: r.basico }); rcAbrir('carteira'); window.scrollTo({ top: 0, behavior: 'smooth' }); }); }
     else { sv.textContent = '☆ Salvar conta'; sv.addEventListener('click', () => { sv.disabled = true; sv.textContent = 'Salvando…'; rcCartSalvar(r.basico, { cnpj: r.cnpj, nome: r.nome, cidade: r.cidade, setor: r.setor, etapa: 'novo', proximo: '', data_proximo: '', nota: '', salvo_em: new Date().toISOString().slice(0, 10), nota_ao_salvar: r.total }); }); }
     const pv = document.createElement('button'); pv.type = 'button'; pv.className = 'rc-btn'; pv.textContent = 'Briefing →'; pv.addEventListener('click', () => rcVisita(r.cnpj));
-    acoes.append(sv, pv);
+    acoes.append(sv, pv, rcLiGoogleBtn(r.nome));
     li.append(top, notas, acoes); ul.append(li);
   });
   el.append(ul);
@@ -192,7 +254,7 @@ dash.draw('cart_editor', {
     const pv = document.createElement('button'); pv.type = 'button'; pv.className = 'rc-btn'; pv.textContent = 'Briefing →'; pv.addEventListener('click', () => rcVisita(r.cnpj));
     const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rc-btn rc-btn-ghost'; rm.textContent = 'Tirar da carteira';
     rm.addEventListener('click', () => { if (rm.dataset.conf) { rcCartSalvar(r.basico, null); dash.setParams({ cart_sel: null }); } else { rm.dataset.conf = '1'; rm.textContent = 'Toque de novo para confirmar'; } });
-    acoes.append(ok, pv, rm);
+    acoes.append(ok, pv, rcLiGoogleBtn(r.nome), rm);
     f.addEventListener('submit', (ev) => { ev.preventDefault(); ok.disabled = true; ok.textContent = 'Salvando…'; rcCartSalvar(r.basico, { cnpj: r.cnpj, nome: r.nome, cidade: r.cidade, setor: r.setor, etapa: et.value, proximo: px.value.trim(), data_proximo: dt.value && dt.validity.valid ? dt.value : '', nota: nt.value, salvo_em: r.salvo_em }).then(() => { ok.disabled = false; ok.textContent = 'Salvar'; }); });
     f.append(h, s, linha, campo('Próximo passo', px), campo('Notas', nt), acoes);
     el.append(f);

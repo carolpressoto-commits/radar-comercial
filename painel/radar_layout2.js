@@ -70,7 +70,8 @@
       // cada parte da conta vira uma aba: só a escolhida aparece
       const ABAS = { resumo: ['[data-draw="pv_mapa"]', '[data-draw="pv_lista"]', '[data-draw="pv_pipe"]'],
         contatos: ['[data-draw="pv_linkedin"]'],
-        comex: ['.rc-pv-filtros', '[data-draw="pv_painel"]', '[data-draw="pv_inter"]', '[data-draw="pv_noticias"]', '#pv-lc-box', '#pv-perto'],
+        comex: ['[data-draw="pv_brief"]', '#pv-lc-box', '#pv-perto'],
+        oculto: ['.rc-pv-filtros', '[data-draw="pv_painel"]', '[data-draw="pv_inter"]', '[data-draw="pv_noticias"]'],
         ncm: ['#l2-ncm'], pares: ['#l2-pares'] };
       Object.entries(ABAS).forEach(([k, sels]) => sels.forEach((q) => vis.querySelectorAll(q).forEach((n) => { n.dataset.aba = k; })));
       window.rcL2Aba = (k) => {

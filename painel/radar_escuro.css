@@ -180,3 +180,9 @@ html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos button { color: #9fb0c8
 html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos button[aria-selected="true"] { color: #fff; }
 html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos button::after { background: #5b8def; }
 html[data-tema="escuro"] .rc details.rc-colap > summary::after { border-color: #2a3a57; color: #dbe5f3; }
+html[data-tema="escuro"] .rc .rc-bf-card { background: var(--rc-card); border-color: var(--rc-line); }
+html[data-tema="escuro"] .rc .rc-bf-chip { background: #16223a; border-color: #2a3a57; color: #dbe5f3; }
+html[data-tema="escuro"] .rc .rc-bf-tab-un tbody tr:hover td { background: #16223a; }
+html[data-tema="escuro"] .rc .rc-bf-modal { background: #1e2b44; }
+html[data-tema="escuro"] .rc .rc-bf-news a, html[data-tema="escuro"] .rc .rc-bf-h h3, html[data-tema="escuro"] .rc .rc-bf-topo { color: #e6edf8; }
+html[data-tema="escuro"] .rc .rc-bf-dado { background: #10301f; color: #7ee2a8; } html[data-tema="escuro"] .rc .rc-bf-hip { background: #3a2a0a; color: #f5c46b; }

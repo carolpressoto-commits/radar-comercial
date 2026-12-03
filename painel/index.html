@@ -457,6 +457,7 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
       </div>
       <div class="rc-em-grid rc-pv-grupo" data-draw="hj_emp" data-source="emp_unidades emp_analise"></div>
       <div data-draw="pv_pipe" data-source="hj_busca_cart"></div>
+      <div data-draw="pv_brief" data-source="brief conta_mapa"></div>
       <div data-draw="pv_painel" data-source="pv_unidade pv_homonimos pv_mercado pv_alertas pv_reg"></div>
       <div data-draw="pv_inter" data-source="pv_internacional"></div>
       <div data-draw="pv_noticias" data-source="pv_noticias noticias_impacto"></div>
@@ -774,7 +775,7 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
     <section class="rc-block rc-an-sec" id="com-bloco">
       <h2>Ranking de prospects</h2>
       <p class="rc-hint">Top 50 do filtro, por ordem. <b>F</b> = perfil importador: quanto a empresa tende a importar. <b>M</b> = hora de abordar: mercado dela crescendo e mudanças recentes. <b>A</b> = acesso: perto da sua base e fácil de contatar. A nota geral junta as três.</p>
-      <div data-draw="com_controles" data-source="dim_municipio"></div>
+      <div data-draw="com_controles" data-source="dim_municipio macro_cidades"></div>
       <div data-draw="cart_aviso"></div>
       <div data-draw="com_ranking" data-source="com_scores carteira"></div>
     </section>
@@ -2152,6 +2153,7 @@ dash.draw('aula_corpo', (el) => {
 <script src="radar_layout2.js"></script>
 <script src="radar_voltar.js"></script>
 <script src="radar_abertura.js"></script>
+<script src="radar_briefing.js"></script>
 <script src="radar_dobras.js"></script>
 <script>
 dash.calc('lista_paises', {

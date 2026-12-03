@@ -61,12 +61,12 @@
       if (slug) {
         CARGOS_PAG.forEach(([rot, termo]) => buscas.append(link('https://www.linkedin.com/company/' + encodeURIComponent(slug) + '/people/?keywords=' + encodeURIComponent(termo + kc), rot)));
         buscas.append(link('https://www.linkedin.com/company/' + encodeURIComponent(slug) + '/people/' + (kc ? '?keywords=' + encodeURIComponent(cid) : ''), 'Todos'));
-        buscas.append(link('https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in "' + nome + '"' + gc + ' (comex OR "comércio exterior" OR importação OR "supply chain" OR compras OR procurement)'), 'Pelo Google (sem login)'));
+        buscas.append(link(rcLiGoogleUrl(nome, (onde && onde.fantasia) || '', gc), 'Pelo Google (sem login)'));
         aviso.textContent = 'Os botões abrem a aba Pessoas da empresa no LinkedIn, só com quem trabalha lá hoje. Exigem estar logada no LinkedIn no navegador que abrir; se não carregar, use "Pelo Google".';
       } else {
-        const q = '"' + nome + '"';
+        const q = '"' + rcLiNome(nome, (onde && onde.fantasia) || '') + '"';
         CARGOS.forEach(([rot, termos]) => buscas.append(link('https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(q + kc + ' ' + termos), rot)));
-        buscas.append(link('https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in ' + q + gc + ' (comex OR "comércio exterior" OR importação OR "supply chain" OR compras OR procurement)'), 'Google + LinkedIn'));
+        buscas.append(link(rcLiGoogleUrl(nome, (onde && onde.fantasia) || '', gc), 'Google + LinkedIn'));
         aviso.textContent = 'Sem a página da empresa, a busca é por nome e pode trazer gente de outras empresas. Clique em "Achar página", copie o link da empresa e cole acima.';
       }
     };

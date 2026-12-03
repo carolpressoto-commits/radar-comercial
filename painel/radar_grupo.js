@@ -183,7 +183,7 @@ window.rcEmRender = (el) => {
   const perto = document.createElement('button'); perto.type = 'button'; perto.className = 'rc-btn rc-linkbtn'; perto.textContent = 'Empresas perto desta unidade';
   perto.addEventListener('click', () => { dash.setParams({ vi: (m.cnpj || '').replace(/\D/g, '') }); rcAbrir('visita'); if (window.rcL2Aba) rcL2Aba('comex'); const dp = document.getElementById('pv-perto'); if (dp) { dp.open = true; setTimeout(() => dp.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); } });
   links.append(perto); /* links duplicados: contatos e site estão no bloco abaixo; notícias e empresas próximas em Comex e roteiro */
-  if (window.rcContatos) head.append(rcContatos(nb, e0.basico, { cidade: mCid, uf: m.uf }));
+  if (window.rcContatos) head.append(rcContatos(nb, e0.basico, { cidade: mCid, uf: m.uf, fantasia: m.nome_fantasia || '' }));
   if (a.status !== 'ok') return;
   const rows = a.data;
   const lista = (titulo, sc, cls) => {
