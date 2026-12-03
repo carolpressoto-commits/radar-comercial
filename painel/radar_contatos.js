@@ -12,7 +12,7 @@
   const valido = (d) => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d);
   const ler = (k) => { try { return localStorage.getItem('rc_dom_' + k) || ''; } catch (e) { return ''; } };
   const gravar = (k, v) => { try { v ? localStorage.setItem('rc_dom_' + k, v) : localStorage.removeItem('rc_dom_' + k); } catch (e) {} };
-  const CARGOS_PAG = [['Comex', 'comex'], ['Comércio exterior', 'comércio exterior'], ['Importação', 'importação'], ['Supply chain', 'supply chain'], ['Logística', 'logística'], ['Compras', 'compras']];
+  const CARGOS_PAG = [['Comex', 'comex'], ['Comércio exterior', 'comércio exterior'], ['Importação', 'importação'], ['Supply chain', 'supply chain'], ['Logística', 'logística'], ['Compras', 'compras'], ['Procurement', 'procurement']];
   const slugLi = (v) => { const m = String(v || '').trim().match(/linkedin\.com\/(?:company|showcase)\/([^\/?#\s]+)/i) || String(v || '').trim().match(/^([a-z0-9][a-z0-9-_%.]*)$/i); return m ? decodeURIComponent(m[1]).toLowerCase() : ''; };
   const lerLi = (k) => { const s = (() => { try { return localStorage.getItem('rc_li_' + k) || ''; } catch (e) { return ''; } })(); return s ? 'linkedin.com/company/' + s : ''; };
   const gravarLi = (k, v) => { try { v ? localStorage.setItem('rc_li_' + k, v) : localStorage.removeItem('rc_li_' + k); } catch (e) {} };
@@ -61,12 +61,12 @@
       if (slug) {
         CARGOS_PAG.forEach(([rot, termo]) => buscas.append(link('https://www.linkedin.com/company/' + encodeURIComponent(slug) + '/people/?keywords=' + encodeURIComponent(termo + kc), rot)));
         buscas.append(link('https://www.linkedin.com/company/' + encodeURIComponent(slug) + '/people/' + (kc ? '?keywords=' + encodeURIComponent(cid) : ''), 'Todos'));
-        buscas.append(link('https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in "' + nome + '"' + gc + ' (comex OR "comércio exterior" OR importação OR "supply chain" OR compras)'), 'Pelo Google (sem login)'));
+        buscas.append(link('https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in "' + nome + '"' + gc + ' (comex OR "comércio exterior" OR importação OR "supply chain" OR compras OR procurement)'), 'Pelo Google (sem login)'));
         aviso.textContent = 'Os botões abrem a aba Pessoas da empresa no LinkedIn, só com quem trabalha lá hoje. Exigem estar logada no LinkedIn no navegador que abrir; se não carregar, use "Pelo Google".';
       } else {
         const q = '"' + nome + '"';
         CARGOS.forEach(([rot, termos]) => buscas.append(link('https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(q + kc + ' ' + termos), rot)));
-        buscas.append(link('https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in ' + q + gc + ' (comex OR "comércio exterior" OR importação OR "supply chain")'), 'Google + LinkedIn'));
+        buscas.append(link('https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in ' + q + gc + ' (comex OR "comércio exterior" OR importação OR "supply chain" OR compras OR procurement)'), 'Google + LinkedIn'));
         aviso.textContent = 'Sem a página da empresa, a busca é por nome e pode trazer gente de outras empresas. Clique em "Achar página", copie o link da empresa e cole acima.';
       }
     };
