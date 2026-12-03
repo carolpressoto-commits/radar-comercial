@@ -212,7 +212,5 @@ window.rcEmRender = (el) => {
     s.append(ul);
   }
   lista('Alertas nas cidades dela', 'alerta');
-  const est = lista('Estados fora de SP', 'estado');
-  if (est) { est.style.gridColumn = '1 / -1'; const n = document.createElement('p'); n.className = 'rc-hint'; n.textContent = 'Importação total do estado, todos os produtos (Comexstat). Não é volume da empresa.'; est.insertBefore(n, est.querySelector('ul')); }
 };
 dash.draw('em_painel', (el) => rcEmRender(el));
