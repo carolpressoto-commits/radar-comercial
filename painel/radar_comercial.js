@@ -3,7 +3,7 @@
    empresas salvas com etapa, próximo passo e notas, guardadas só para quem salvou. */
 window.RC_ETAPAS = [['novo', 'A abordar'], ['contato', 'Contato feito'], ['reuniao', 'Reunião'], ['proposta', 'Proposta'], ['cliente', 'Cliente'], ['descartado', 'Descartado']];
 window.RC_ETAPA_NOME = Object.fromEntries(RC_ETAPAS);
-window.RC_ORDENS = [['total', 'Nota geral'], ['fit', 'Fit'], ['momento', 'Momento'], ['acesso', 'Acesso']];
+window.RC_ORDENS = [['total', 'Melhores no geral'], ['fit', 'Perfil importador'], ['momento', 'Hora de abordar'], ['acesso', 'Mais perto de você']];
 window.RC_ALERTA_POSITIVO = new Set(['CRESCIMENTO', 'ACELERAÇÃO', 'CARGA NOVA', 'NOVA ORIGEM']);
 window.rcCartAviso = '';
 window.rcComLim = 15;

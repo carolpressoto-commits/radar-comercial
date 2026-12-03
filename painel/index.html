@@ -776,7 +776,7 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
     <div data-draw="chips_geo" data-source="com_scores"></div>
     <section class="rc-block rc-an-sec" id="com-bloco">
       <h2>Ranking de prospects</h2>
-      <p class="rc-hint">Top 50 do filtro. <b>Fit</b>: perfil importador. <b>Momento</b>: sinais recentes de mercado e cadastro. <b>Acesso</b>: distância, presença em SP e contato.</p>
+      <p class="rc-hint">Top 50 do filtro, por ordem. <b>F</b> = perfil importador: quanto a empresa tende a importar. <b>M</b> = hora de abordar: mercado dela crescendo e mudanças recentes. <b>A</b> = acesso: perto da sua base e fácil de contatar. A nota geral junta as três.</p>
       <div data-draw="com_controles" data-source="dim_municipio"></div>
       <div data-draw="cart_aviso"></div>
       <div data-draw="com_ranking" data-source="com_scores carteira"></div>
@@ -2159,6 +2159,7 @@ dash.draw('aula_corpo', (el) => {
 <script src="radar_layout2.js"></script>
 <script src="radar_voltar.js"></script>
 <script src="radar_abertura.js"></script>
+<script src="radar_dobras.js"></script>
 <script>
 dash.calc('lista_paises', {
   title: 'Países de origem da importação',

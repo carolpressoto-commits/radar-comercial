@@ -829,3 +829,10 @@ html.rc-no-inicio .rc .rc-head .rc-lead { display: none; }
 .rc .rc-l2-off { display: none !important; }
 .rc .rc-l2-atalhos button[aria-selected="true"] { background: var(--rc-navy, #12305a); border-color: var(--rc-navy, #12305a); color: #fff; }
 .rc .rc-l2-sec > .rc-l2-h { display: none; }
+/* Blocos minimizáveis */
+.rc .rc-dobra > h2 { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; user-select: none; }
+.rc .rc-dobra > h2::after { content: '−'; flex: 0 0 auto; width: 26px; height: 26px; border: 1px solid var(--rc-line-2, #d5dce6); border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: var(--rc-navy-2, #1e3a66); }
+.rc .rc-dobra.rc-fechado > h2::after { content: '+'; }
+.rc .rc-dobra.rc-fechado > :not(h2) { display: none !important; }
+.rc .rc-dobra.rc-fechado { padding-bottom: 14px; }
+.rc .rc-dobra.rc-fechado > h2 { margin-bottom: 0; }
