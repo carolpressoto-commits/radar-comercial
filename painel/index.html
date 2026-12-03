@@ -368,10 +368,11 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
   </div>
 
   <section id="hoje" class="rc-panel">
+    <div data-draw="ab_hero" data-source="cart_lista"></div>
     <div data-draw="hj_pulso" data-source="hj_pulso_dados"></div>
     <section class="rc-block rc-an-sec" id="hj-carteira">
-      <h2>Pipeline nas notícias</h2>
-      <p class="rc-hint">Notícias com possível impacto nas contas do pipeline</p>
+      <h2>Contas salvas nas notícias</h2>
+      <p class="rc-hint">Notícias com possível impacto nas contas salvas</p>
       <div data-draw="hj_cart_news" data-source="cart_noticias"></div>
     </section>
     <div class="rc-hj-duas">
@@ -2173,6 +2174,7 @@ dash.draw('aula_corpo', (el) => {
 <script src="radar_mapa.js"></script>
 <script src="radar_layout2.js"></script>
 <script src="radar_voltar.js"></script>
+<script src="radar_abertura.js"></script>
 <script>
 dash.calc('lista_paises', {
   title: 'Países de origem da importação',

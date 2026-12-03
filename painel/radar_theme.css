@@ -788,3 +788,22 @@ html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }
 .rc .rc-btn-pri, .rc #rc-busca-global button, .rc #vi-ir, .rc .rc-btn.rc-hj-ver { background: var(--rc-navy, #12305a); border-color: var(--rc-navy, #12305a); color: #fff; }
 .rc .rc-btn-pri:hover, .rc #rc-busca-global button:hover, .rc #vi-ir:hover { background: #0b1b34; border-color: #0b1b34; color: #fff; }
 .rc .rc-btn:disabled { opacity: .55; cursor: default; }
+/* Abertura: busca no centro do Início */
+html.rc-no-inicio .rc #rc-busca-global { display: none; }
+.rc .rc-ab { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 16px 40px; }
+.rc .rc-ab-t { font-size: 30px; font-weight: 700; color: var(--rc-ink, #0f1b2d); margin: 0 0 6px; letter-spacing: -.01em; }
+.rc .rc-ab-s { font-size: 14.5px; color: var(--rc-mute); margin: 0 0 24px; }
+.rc .rc-ab-busca { display: flex; align-items: center; gap: 8px; width: min(760px, 100%); height: 62px; padding: 0 8px 0 20px; border: 2px solid var(--rc-navy, #12305a); border-radius: 14px; background: #fff; box-shadow: 0 8px 24px rgba(18, 48, 90, .10); }
+.rc .rc-ab-inp { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--rc-ink, #0f1b2d); }
+.rc .rc-ab-bt { height: 46px; padding: 0 24px; font-size: 14.5px; }
+.rc .rc-ab-rec { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: 14px; }
+.rc .rc-ab-rot { font-size: 12.5px; color: var(--rc-mute); margin-right: 4px; }
+.rc .rc-ab-salvas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; width: min(1000px, 100%); margin-top: 40px; text-align: left; }
+.rc .rc-ab-conta { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border: 1px solid var(--rc-line); border-radius: 12px; background: #fff; font: inherit; text-align: left; cursor: pointer; }
+.rc .rc-ab-conta:hover { border-color: var(--rc-navy-2, #1e3a66); }
+.rc .rc-ab-conta .rc-ab-rot { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; margin: 0; }
+.rc .rc-ab-conta b { font-size: 16px; color: var(--rc-ink, #0f1b2d); }
+.rc .rc-ab-conta span:last-child { font-size: 12.5px; color: var(--rc-mute); }
+.rc .rc-ab-mais { margin-top: 14px; }
+@media (max-width: 700px) { .rc .rc-ab { padding: 24px 4px 24px; } .rc .rc-ab-t { font-size: 22px; } .rc .rc-ab-busca { height: 54px; padding-left: 14px; } .rc .rc-ab-bt { height: 40px; padding: 0 16px; } }
+html.rc-no-inicio .rc .rc-head .rc-lead { display: none; }

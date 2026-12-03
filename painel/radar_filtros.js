@@ -4,7 +4,7 @@
 (function () {
   const CHAVES = ['setor', 'regiao', 'cidade', 'pais', 'sh4'];
   const APLICA = { hoje: [], alertas: ['setor', 'cidade', 'pais'], importacoes: CHAVES, prioridades: CHAVES, geografia: CHAVES, comparar: ['setor'], setores: ['setor'], noticias: ['setor'] };
-  const SEM_BARRA = new Set(['setores', 'macro', 'carteira', 'visita', 'ncm', 'empresa', 'comparaveis', 'fiscal', 'metodologia', 'glossario']);
+  const SEM_BARRA = new Set(['hoje', 'setores', 'macro', 'carteira', 'visita', 'ncm', 'empresa', 'comparaveis', 'fiscal', 'metodologia', 'glossario']);
   const bar = document.getElementById('rc-gfiltros');
   let ant = {};
 

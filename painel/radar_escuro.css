@@ -160,3 +160,8 @@ html[data-tema="escuro"] .rc .rc-voltar{background:#16223a;color:#e2e8f0;border-
 html[data-tema="escuro"] .rc .rc-voltar:hover{background:#1b2a47}
 html[data-tema="escuro"] .rc .rc-seg button, html[data-tema="escuro"] .rc .rc-fluxo button, html[data-tema="escuro"] .rc .rc-grupo-bar button, html[data-tema="escuro"] .rc .rc-l2-atalhos button, html[data-tema="escuro"] .rc .rc-btn, html[data-tema="escuro"] .rc .rc-linkbtn { background: #16223a; border-color: #2a3a57; color: #dbe5f3; }
 html[data-tema="escuro"] .rc .rc-seg button[aria-pressed="true"], html[data-tema="escuro"] .rc .rc-fluxo button[aria-pressed="true"], html[data-tema="escuro"] .rc .rc-grupo-bar button[aria-selected="true"], html[data-tema="escuro"] .rc .rc-btn-pri, html[data-tema="escuro"] .rc #rc-busca-global button, html[data-tema="escuro"] .rc #vi-ir { background: #5b8def; border-color: #5b8def; color: #0a1426; }
+html[data-tema="escuro"] .rc .rc-ab-busca{background:#0f1b30;border-color:#5b8def;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+html[data-tema="escuro"] .rc .rc-ab-inp{color:#e6edf8}
+html[data-tema="escuro"] .rc .rc-ab-t{color:#e6edf8}
+html[data-tema="escuro"] .rc .rc-ab-conta{background:#16223a;border-color:#2a3a57}
+html[data-tema="escuro"] .rc .rc-ab-conta b{color:#e6edf8}

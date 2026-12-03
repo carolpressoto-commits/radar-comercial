@@ -81,8 +81,8 @@ dash.draw('hj_cart_news', (el) => {
   el.replaceChildren();
   const g = dash.data('cart_noticias'), c = dash.data('cart_lista');
   if (g.status !== 'ok' || c.status !== 'ok') { el.textContent = '—'; return; }
-  if (!c.data.length) { const p = document.createElement('p'); p.className = 'rc-hint'; p.textContent = 'Sem contas no pipeline.'; el.append(p); return; }
-  if (!g.data.length) { const p = document.createElement('p'); p.className = 'rc-hint'; p.textContent = 'Sem notícias relacionadas às contas do pipeline.'; el.append(p); return; }
+  if (!c.data.length) { const p = document.createElement('p'); p.className = 'rc-hint'; p.textContent = 'Nenhuma conta salva ainda. Salve contas pela busca ou pelo Ranking.'; el.append(p); return; }
+  if (!g.data.length) { const p = document.createElement('p'); p.className = 'rc-hint'; p.textContent = 'Sem notícias relacionadas às contas salvas.'; el.append(p); return; }
   const porEmp = new Map(); g.data.forEach((n, i) => { const l = porEmp.get(n.basico) || []; l.push([n, i]); porEmp.set(n.basico, l); });
   const ul = document.createElement('div'); ul.className = 'rc-hj-lista';
   [...porEmp.values()].slice(0, 6).forEach((l) => {
