@@ -84,7 +84,10 @@ dash.draw('pv_linkedin', (el) => {
   el.replaceChildren();
   const g = dash.data('pv_internacional'); if (g.status !== 'ok' || !g.data.length) return;
   const r = g.data[0];
-  const s = rcVisSec(el, 'Abordagem no LinkedIn', 'pv-linkedin');
+  // no layout novo começa minimizado; abre ao tocar no título e continua como você deixou
+  const s = document.createElement('details'); s.className = 'rc-block rc-an-sec rc-colap'; s.id = 'pv-linkedin'; s.open = window.rcLiAberto != null ? window.rcLiAberto : !window.RC_LAYOUT2; // minimizado no layout novo
+  const sm = document.createElement('summary'); sm.textContent = 'Abordagem no LinkedIn'; s.append(sm); el.append(s);
+  sm.addEventListener('click', () => { window.rcLiAberto = !s.open; });
   const p = document.createElement('p'); p.className = 'rc-hint'; p.textContent = 'Sequência: apresentação, homologação e e-mail, retomada. Substitua [Nome] e [sua empresa]. Convite: até 300 caracteres (Premium) ou 200.'; s.append(p);
   const o0 = r.origens[0]; const prod = r.produto ? r.produto.toLowerCase() : '';
   const varTxt = r.produto_var == null ? '' : (r.produto_var >= 0 ? 'cresceu ' : 'caiu ') + RC_FMT.format(',.0f')(Math.abs(r.produto_var) * 100) + '%';

@@ -698,3 +698,9 @@
 .rc .rc-l2-conta:hover { border-color: var(--rc-navy-2); }
 .rc .rc-l2-conta b { color: var(--rc-navy); font-size: 14.5px; } .rc .rc-l2-conta span { font-size: 12.5px; color: var(--rc-mute); }
 html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }
+/* bloco minimizável */
+.rc details.rc-colap > summary { cursor: pointer; list-style: none; font-size: 17px; font-weight: 650; color: var(--rc-navy); display: flex; align-items: center; justify-content: space-between; }
+.rc details.rc-colap > summary::-webkit-details-marker { display: none; }
+.rc details.rc-colap > summary::after { content: '+'; font-size: 20px; font-weight: 500; color: var(--rc-mute); }
+.rc details.rc-colap[open] > summary::after { content: '−'; }
+.rc details.rc-colap[open] > summary { margin-bottom: 8px; }
