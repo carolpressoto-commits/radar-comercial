@@ -616,9 +616,6 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
   <section class="rc-block rc-an-sec" id="pais-raiox" hidden>
     <div data-draw="pais_raiox" data-source="filtrado empresas_cidade ncm"></div>
   </section>
-  <section class="rc-block rc-an-sec" id="porque">
-    <div class="rc-an-sec" data-draw="k_porque" data-source="drivers"></div>
-  </section>
   <section class="rc-block rc-capital" id="capital-estrangeiro">
     <h2>Quem importa: capital nacional x estrangeiro</h2>
     <div class="rc-capital-row">
@@ -2371,7 +2368,7 @@ window.rcAlCtx = (r) => {
   const k = [r.tipo, r.cidade, r.sh4 || '', r.setor].join('|');
   return g.data.find((x) => x.chave === k) || null;
 };
-window.rcSubGrupos = { resumo: ['navegar', 'porque', 'mercado-segmentos', 'regioes'], ranking: ['cidades-top', 'paises'], empresas: ['empresas'] };
+window.rcSubGrupos = { resumo: ['navegar', 'mercado-segmentos', 'regioes'], ranking: ['cidades-top', 'paises'], empresas: ['empresas'] };
 window.rcSub = (nome, abrir = true) => {
   window.rcSubAtual = nome;
   Object.entries(rcSubGrupos).forEach(([g, ids]) => ids.forEach((id) => {
