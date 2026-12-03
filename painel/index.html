@@ -2690,7 +2690,7 @@ dash.draw('pv_painel', (el) => {
   }
   const e = U.data[0];
   const merc = M.status === 'ok' ? M.data : [], als = A.status === 'ok' ? A.data : [];
-  const s1 = sec(e.nome_fantasia || rcTitulo(e.razao_social));
+  const s1 = sec(e.nome_fantasia || rcTitulo(e.razao_social)); s1.classList.add('rc-pv-ficha-sec');
   const g = document.createElement('div'); g.className = 'rc-pv-ficha';
   const item = (k, v, field) => { if (!v) return; const d = document.createElement('div'); const a = document.createElement('span'); a.className = 'rc-card-sub'; a.textContent = k; const b = document.createElement('b'); b.textContent = v; if (field) { b.dataset.source = 'pv_unidade'; b.dataset.field = field; b.dataset.row = '0'; } d.append(a, b); g.append(d); };
   item('Razão social', rcTitulo(e.razao_social), 'razao_social'); item('CNPJ', e.cnpj + ' · ' + e.tipo, 'cnpj');
@@ -2705,7 +2705,7 @@ dash.draw('pv_painel', (el) => {
     av.append(H.data.slice(0, 6).map((h) => rcTitulo(h.razao_social) + ' (' + h.cidade + ', CNPJ raiz ' + h.cnpj.slice(0, 10) + ')').join('; ') + (H.data.length > 6 ? '; e mais ' + (H.data.length - 6) : '') + '.');
     s1.append(av);
   }
-  const s2 = sec('Resumo para a visita');
+  const s2 = sec('Resumo para a visita'); s2.classList.add('rc-pv-resumo-sec');
   const ul = document.createElement('ul');
   const li = (t) => { const x = document.createElement('li'); x.textContent = t; ul.append(x); };
   if (merc.length) li('Mercado de ' + e.cidade + ': ' + merc.slice(0, 3).map((r) => r.produto.toLowerCase() + ' ' + rcUSD(r.fob_2026) + (r.variacao == null ? '' : ' (' + rcPct(r.variacao) + ')')).join('; ') + '. Volume do município, não da empresa.');

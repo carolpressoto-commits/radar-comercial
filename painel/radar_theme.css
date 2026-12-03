@@ -836,3 +836,7 @@ html.rc-no-inicio .rc .rc-head .rc-lead { display: none; }
 .rc .rc-dobra.rc-fechado > :not(h2) { display: none !important; }
 .rc .rc-dobra.rc-fechado { padding-bottom: 14px; }
 .rc .rc-dobra.rc-fechado > h2 { margin-bottom: 0; }
+/* Sem repetição: ficha e resumo da conta já estão em Resumo, Contatos e NCM; frase do topo repete o indicador de SP; filtros de Sinais repetem a barra global e os chips */
+html.rc-l2 .rc .rc-pv-ficha-sec, html.rc-l2 .rc .rc-pv-resumo-sec { display: none !important; }
+.rc .rc-head .rc-lead { display: none; }
+.rc #alertas > .rc-filters { display: none; }
