@@ -440,7 +440,7 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
   <section id="visita" class="rc-panel" hidden>
     <section class="rc-block rc-pv" id="pv">
       <h2>Briefing de conta</h2>
-      <div data-draw="pv_mapa" data-source="conta_mapa macro_br pv_mercado hj_busca_cart"></div>
+      <div data-draw="pv_mapa" data-source="conta_mapa conta_pos macro_br pv_mercado hj_busca_cart"></div>
       <div data-draw="pv_lista" data-source="pv_grupos"></div>
       <div class="rc-filters rc-pv-filtros">
         <div class="rc-vi-busca">
@@ -1054,7 +1054,7 @@ dash.draw('g_regioes', (el) => {
   if (g.status === 'error') { rcFail(el, 'Não foi possível carregar este gráfico.'); return; }
   if (g.status !== 'ok' || !g.data || !g.data.length) { el.textContent = '—'; return; }
   const data = g.data, sel = dash.params().regiao;
-  const W = Math.max(el.clientWidth, 280), rowH = 30, barH = 16, top = 2;
+  const W = Math.max(rcLarg(el), 280), rowH = 30, barH = 16, top = 2;
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${top + data.length * rowH}`).attr('role', 'img').attr('aria-label', 'Importação por região de São Paulo, janeiro a outubro de 2026');
   const probe = svg.append('g');
   const lw = d3.max(data, (d) => { const t = probe.append('text').text(d.regiao); const w = t.node().getComputedTextLength(); t.remove(); return w; }) || 120;
@@ -1086,7 +1086,7 @@ dash.draw('g_tend', (el) => {
   el.replaceChildren();
   if (g.status === 'error') { rcFail(el, 'Não foi possível carregar este gráfico.'); return; }
   if (g.status !== 'ok' || !g.data || !g.data.length) { el.textContent = '—'; return; }
-  const W = Math.max(el.clientWidth, 280), H = 280, m = { t: 16, r: 44, b: 28, l: 52 };
+  const W = Math.max(rcLarg(el), 280), H = 280, m = { t: 16, r: 44, b: 28, l: 52 };
   const anos = [2025, 2026];
   const cor = { 2025: 'var(--cds-chart-muted)', 2026: dash.colors[0] };
   const series = anos.map((a) => ({ ano: a, pts: g.data.filter((d) => d.ano === a) }));
@@ -1192,6 +1192,7 @@ window.RC_LEAD = {
   glossario: 'Termos de comércio exterior.',
   metodologia: 'Fontes, fórmulas e filtros.'
 };
+window.rcLarg = (el) => { if (el.clientWidth) return el.clientWidth; let n = el.parentElement, meia = false; while (n && !n.clientWidth) { if (n.classList.contains('rc-grid2')) meia = true; n = n.parentElement; } let w = n ? n.clientWidth : 800; if (n && n.classList.contains('rc-grid2')) meia = true; if (meia) w = (w - 16) / 2; return Math.max(280, w - 48); };
 window.rcUltimo = {};
 window.rcGrupoDe = (id) => RC_GRUPOS[id] ? id : Object.keys(RC_GRUPOS).find((g) => RC_GRUPOS[g].some(([p]) => p === id)) || 'hoje';
 window.rcAbrir = (id) => {
@@ -1624,7 +1625,7 @@ dash.draw('g_comp', (el) => {
   el.replaceChildren();
   if (g.status === 'error') { rcFail(el, 'Não foi possível carregar este gráfico.'); return; }
   if (g.status !== 'ok' || !Array.isArray(g.data) || !g.data.length) { el.textContent = '—'; return; }
-  const W = Math.max(el.clientWidth, 280), H = 260, m = { t: 16, r: 20, b: 28, l: 52 };
+  const W = Math.max(rcLarg(el), 280), H = 260, m = { t: 16, r: 20, b: 28, l: 52 };
   const x = d3.scaleLinear().domain([1, d3.max(g.data, (d) => d.m) || 12]).range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([0, d3.max(g.data, (d) => d.fob) || 1]).nice().range([H - m.b, m.t]);
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Importação mensal das duas cidades em 2026');
@@ -2178,7 +2179,7 @@ dash.onData(() => {
   document.querySelectorAll('#tend-nota-pais').forEach((n) => { n.hidden = !(p.pais && (p.fluxo || 'imp') === 'imp'); });
 });
 
-window.rcAl = { tipo: '', setor: '', cidade: '', limite: 50 };
+window.rcAl = { tipo: '', setor: '', cidade: '', limite: 24 };
 window.RC_AL_TIPOS = { 'CRESCIMENTO': 'Crescimento', 'CARGA NOVA': 'Carga nova', 'ACELERAÇÃO': 'Aceleração', 'NOVA ORIGEM': 'Nova origem', 'QUEDA': 'Queda' };
 window.rcAlPais = (r) => { const pp = dash.params().pais; return !pp || r.pais === pp; };
 window.rcAlFiltro = (rows) => rows.filter((r) => (!rcAl.tipo || r.tipo === rcAl.tipo) && (!rcAl.setor || r.setor === rcAl.setor) && (!rcAl.cidade || r.cidade === rcAl.cidade) && rcAlPais(r));
@@ -2247,8 +2248,8 @@ dash.draw('al_lista', (el) => {
     card.append(top, tx, ...extra, meta, b); el.append(card);
   });
   if (rows.length > rcAl.limite) {
-    const m = document.createElement('button'); m.type = 'button'; m.className = 'rc-btn rc-mais'; m.textContent = 'Mostrar mais ' + Math.min(50, rows.length - rcAl.limite);
-    m.addEventListener('click', () => { rcAl.limite += 50; dash.draw('al_lista'); });
+    const m = document.createElement('button'); m.type = 'button'; m.className = 'rc-btn rc-mais'; m.textContent = 'Mostrar mais ' + Math.min(24, rows.length - rcAl.limite) + ' de ' + (rows.length - rcAl.limite);
+    m.addEventListener('click', () => { rcAl.limite += 24; dash.draw('al_lista'); });
     el.append(m);
   }
 });

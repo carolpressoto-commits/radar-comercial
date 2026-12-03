@@ -32,7 +32,10 @@
     const dir = el('aside', 'rc-ab-dir'); dir.setAttribute('aria-label', 'Contas salvas');
     const g = dash.data('cart_lista'); const lista = g.status === 'ok' ? g.data : [];
     const h = el('div', 'rc-ab-dir-h'); h.append(el('span', null, 'Contas salvas'), el('b', null, String(lista.length))); dir.append(h);
-    if (!lista.length) dir.append(el('p', 'rc-ab-vazio', 'Busque uma conta e toque em "Salvar conta" para acompanhar aqui.'));
+    if (!lista.length) {
+      dir.append(el('p', 'rc-ab-vazio', 'Nenhuma conta salva. Salve contas na busca ou no Ranking para acompanhar notícias e sinais delas aqui.'));
+      const r = el('button', 'rc-ab-mais', 'Abrir Ranking de prospects →'); r.type = 'button'; r.addEventListener('click', () => rcAbrir('prioridades')); dir.append(r);
+    }
     else {
       const ul = el('ul', 'rc-ab-salvas');
       lista.slice(0, 6).forEach((r) => { const li = el('li'); const c = el('button', 'rc-ab-conta'); c.type = 'button'; const t = el('span', 'rc-ab-conta-t'); t.append(el('b', null, (window.rcTitulo ? rcTitulo(r.nome) : r.nome)), el('span', null, [r.cidade, r.setor].filter(Boolean).join(' · '))); c.append(t, el('span', 'rc-ab-seta', '→')); c.addEventListener('click', () => rcVisita(r.cnpj || r.basico)); li.append(c); ul.append(li); });

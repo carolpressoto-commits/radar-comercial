@@ -175,3 +175,8 @@ html[data-tema="escuro"] .rc .rc-topo-nav .rc-grupo-bar button { color: #9fb0c8;
 html[data-tema="escuro"] .rc .rc-topo-nav .rc-grupo-bar button[aria-selected="true"] { color: #fff; }
 html[data-tema="escuro"] .rc .rc-topo-nav .rc-grupo-bar button::after { background: #5b8def; }
 html[data-tema="escuro"] .rc .rc-topo-nav { box-shadow: 0 -14px 0 4px var(--rc-bg); }
+html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos button, html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos button[aria-selected="true"] { background: transparent; border: 0; }
+html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos button { color: #9fb0c8; }
+html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos button[aria-selected="true"] { color: #fff; }
+html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos button::after { background: #5b8def; }
+html[data-tema="escuro"] .rc details.rc-colap > summary::after { border-color: #2a3a57; color: #dbe5f3; }

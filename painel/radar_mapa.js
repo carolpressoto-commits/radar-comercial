@@ -64,6 +64,26 @@
     }
   });
 
+  // tamanho da conta no Brasil: posição do grupo por capital social entre as empresas da base (SP: 5 setores; demais UFs: médias e grandes)
+  dash.calc('conta_pos', {
+    title: 'Tamanho da conta no Brasil',
+    description: 'Posição do grupo da conta aberta por capital social entre todas as raízes de CNPJ da base do Radar no Brasil (SP: cinco setores; demais estados: fábricas, atacadistas e distribuidores de médio e grande porte) e entre as do mesmo setor. Capital social não é valor importado: a Receita e a Secex não divulgam importação por empresa.',
+    inputs: ['conta_mapa', 'empresas', 'fabricas_br'],
+    fn: (rows, empresas, fab) => {
+      if (!rows || !rows.length) return [];
+      const meus = new Set(rows.map((r) => r.basico));
+      const capR = new Map(); rows.forEach((r) => capR.set(r.basico, Math.max(capR.get(r.basico) || 0, r.capital)));
+      const cap = [...capR.values()].reduce((a, b) => a + b, 0);
+      const mat = rows.find((r) => r.principal && r.tipo === 'Matriz') || rows[0];
+      const setor = rcSetorCnae(mat.cnae);
+      const outros = new Map();
+      rcEmpBR(empresas, fab).forEach((e) => { const b = String(e.cnpj).replace(/\D/g, '').slice(0, 8); if (meus.has(b)) return; const c = +e.capital_social || 0; const o = outros.get(b); if (!o || c > o.c) outros.set(b, { c, s: o && o.c >= c ? o.s : rcSetorCnae(e.cnae) }); });
+      let n = 1, k = 1, ns = 1, ks = 1;
+      outros.forEach((o) => { n++; if (o.c > cap) k++; if (setor && o.s === setor) { ns++; if (o.c > cap) ks++; } });
+      return [{ capital: cap, pos: k, total: n, top: k / n, setor: setor || '', pos_setor: setor ? ks : null, total_setor: setor ? ns : null }];
+    }
+  });
+
   dash.draw('pv_mapa', (box) => {
     box.replaceChildren();
     const g = dash.data('conta_mapa'), geo = dash.data('br_ufs');
@@ -82,7 +102,13 @@
     const multi = rows[0].origem === 'Multinacional';
     tile('Origem', multi ? 'Multinacional' : 'Nacional', multi ? 'sócio em ' + (rows[0].pais || 'exterior') + ' · frete pode vir nomeado' : 'frete decidido no Brasil', multi ? 'rc-cm-tile-multi' : '');
     tile('Presença', rows.length + (rows.length === 1 ? ' unidade' : ' unidades'), cids.size + (cids.size === 1 ? ' cidade' : ' cidades') + ' em ' + ufs.size + (ufs.size === 1 ? ' estado' : ' estados') + (porRaiz.size > 1 ? ' · ' + porRaiz.size + ' CNPJs' : ''));
-    tile('Porte', rcBRL(cap), 'capital social' + (aberta.desde ? ' · unidade desde ' + aberta.desde : ''));
+    const pos = dash.data('conta_pos'); const ps = pos.status === 'ok' && pos.data[0];
+    const nf = (v) => Math.round(v).toLocaleString('pt-BR');
+    const topTxt = (t) => t <= 0.001 ? 'top 0,1%' : t < 0.01 ? 'top ' + (Math.ceil(t * 1000) / 10).toFixed(1).replace('.', ',') + '%' : 'top ' + Math.ceil(t * 100) + '%';
+    if (ps && cap > 0) {
+      const tt = tile('Tamanho no Brasil', 'nº ' + nf(ps.pos) + ' de ' + nf(ps.total), topTxt(ps.top) + ' por capital social (' + rcBRL(cap) + ')' + (ps.setor ? ' · nº ' + nf(ps.pos_setor) + ' de ' + nf(ps.total_setor) + ' em ' + ps.setor : ''), 'rc-cm-tile-pos');
+      tt.title = 'Ranking por capital social entre as empresas médias e grandes da base do Radar. Importação por empresa não é pública (Receita e Secex não divulgam por CNPJ).';
+    } else tile('Porte', rcBRL(cap), 'capital social' + (aberta.desde ? ' · unidade desde ' + aberta.desde : ''));
     const c0 = cart.status === 'ok' && cart.data[0];
     const l2 = !!window.RC_LAYOUT2;
     const tp = l2 ? tile('Acompanhamento', c0 ? '★ Salva' : 'Não salva', c0 ? (c0.proximo ? 'próximo: ' + c0.proximo : 'em Contas salvas') : 'toque para salvar', c0 ? 'rc-cm-tile-pipe' : 'rc-cm-tile-off')

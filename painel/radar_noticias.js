@@ -139,7 +139,7 @@ dash.draw('n_filtro', (el) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-nf-chip'; b.dataset.v = v; b.textContent = t;
       b.addEventListener('click', () => dash.setParams({ setor: v || null })); chips.append(b);
     });
-    const busca = document.createElement('input'); busca.type = 'search'; busca.className = 'dash-input rc-nf-busca'; busca.placeholder = 'Buscar: frete, China, cosméticos, tarifa…'; busca.setAttribute('aria-label', 'Buscar nas notícias');
+    const busca = document.createElement('input'); busca.type = 'search'; busca.className = 'rc-input rc-nf-busca'; busca.placeholder = 'Buscar: frete, China, cosméticos, tarifa…'; busca.setAttribute('aria-label', 'Buscar nas notícias');
     busca.value = p.n_q || '';
     let t; busca.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => dash.setParams({ n_q: busca.value.trim() || null }), 250); });
     const lista = document.createElement('div'); lista.className = 'rc-not-lista rc-nf-lista';

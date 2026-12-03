@@ -82,10 +82,12 @@
       };
       [['resumo', 'Resumo'], ['contatos', 'Contatos'], ['comex', 'Comex e roteiro'], ['ncm', 'NCM e regulatório'], ['pares', 'Pares']].forEach(([k, t]) => {
         const b = el('button', null, t); b.type = 'button'; b.dataset.parte = k; b.setAttribute('role', 'tab');
-        b.addEventListener('click', () => { rcL2Aba(k); const top = nav.getBoundingClientRect().top + window.scrollY - 70; if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' }); });
+        b.addEventListener('click', () => { rcL2Aba(k); const top = vis.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rc-topo-h')) || 90) - 12; if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' }); });
         nav.append(b);
       });
       vis.insertBefore(nav, vis.firstChild);
+      const topoN = document.getElementById('rc-topo-nav');
+      if (topoN) { topoN.append(nav); const sv = () => { nav.hidden = vis.hidden; }; new MutationObserver(sv).observe(vis, { attributes: true, attributeFilter: ['hidden'] }); sv(); }
       // bloco da empresa: o cabeçalho com contatos vai para Contatos; pontos, ângulo, mercado e alertas ficam no Resumo
       const origR = window.rcEmRender;
       if (origR) window.rcEmRender = (box) => {

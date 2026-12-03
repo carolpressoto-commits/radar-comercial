@@ -861,3 +861,63 @@ html.rc-l2 .rc .rc-pv-ficha-sec, html.rc-l2 .rc .rc-pv-resumo-sec { display: non
 .rc .rc-topo-nav .rc-grupo-bar button[aria-selected="true"]::after { transform: scaleX(1); }
 .rc .rc-l2-atalhos { top: calc(var(--rc-topo-h, 48px) + 4px); }
 .rc .rc-topo-nav { box-shadow: 0 -14px 0 4px var(--rc-bg, #f4f6fa), 0 1px 2px rgba(11, 27, 52, .05), 0 6px 16px -14px rgba(11, 27, 52, .35); }
+/* ===== polimento geral (dez/2026) ===== */
+/* cabeçalho das telas internas: uma linha só */
+.rc .rc-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "eye eye eye" "tit bus flx"; align-items: center; column-gap: 24px; row-gap: 4px; padding: 14px 22px 16px; border-top: 1px solid var(--rc-line); }
+.rc .rc-head .rc-eyebrow { grid-area: eye; font-size: 11px; }
+.rc .rc-head .rc-title { grid-area: tit; font-size: 22px; line-height: 1.2; }
+.rc .rc-head .rc-busca-global { grid-area: bus; margin: 0; justify-self: end; width: 100%; max-width: 520px; }
+.rc .rc-head .rc-fluxo { grid-area: flx; }
+.rc .rc-head .rc-busca-global .rc-input { min-height: 38px; }
+@media (max-width: 760px) {
+  .rc .rc-head { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "eye eye" "tit flx" "bus bus"; row-gap: 10px; padding: 14px 16px; }
+  .rc .rc-head .rc-busca-global { max-width: none; }
+}
+/* controles segmentados: opções exclusivas em um bloco só */
+.rc .rc-seg, .rc .rc-fluxo { gap: 0; flex-wrap: nowrap; }
+.rc .rc-seg button, .rc .rc-fluxo button { border-radius: 0; margin-left: -1px; white-space: nowrap; }
+.rc .rc-seg button:first-child, .rc .rc-fluxo button:first-child { border-radius: 7px 0 0 7px; margin-left: 0; }
+.rc .rc-seg button:last-child, .rc .rc-fluxo button:last-child { border-radius: 0 7px 7px 0; }
+.rc .rc-seg button:only-child, .rc .rc-fluxo button:only-child { border-radius: 7px; }
+.rc .rc-seg button[aria-pressed="true"], .rc .rc-fluxo button[aria-pressed="true"] { position: relative; z-index: 1; }
+.rc .rc-rt-ctl { gap: 10px 14px; }
+/* cartões: sem faixa colorida no topo, todos iguais */
+.rc .rc-kpis .rc-card::before, .rc .rc-setor::before { display: none; }
+.rc .rc-kpis .rc-card:first-child, .rc .rc-setor { border-top: 1px solid var(--rc-line); }
+/* blocos minimizados: compactos e com o título centrado */
+.rc .rc-dobra > h2 { justify-content: flex-start; }
+.rc .rc-dobra > h2::after { margin-left: auto; }
+.rc .rc-dobra.rc-fechado { padding-top: 16px !important; padding-bottom: 16px !important; min-height: 0; }
+.rc .rc-dobra.rc-fechado > h2 { margin: 0; }
+/* details com o mesmo botão dos blocos */
+.rc details.rc-colap > summary { font-size: 17px; font-weight: 650; text-transform: none; letter-spacing: 0; gap: 10px; }
+.rc details.rc-colap > summary.rc-ind-h { font-size: 17px; text-transform: none; letter-spacing: 0; color: var(--rc-navy); }
+.rc details.rc-colap > summary::after { content: '+'; flex: 0 0 auto; width: 26px; height: 26px; border: 1px solid var(--rc-line-2, #d5dce6); border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: var(--rc-navy-2, #1e3a66); }
+.rc details.rc-colap[open] > summary::after { content: '−'; }
+/* página da conta: sem cartão dentro de cartão; partes da conta no cabeçalho fixo */
+html.rc-l2 .rc #pv.rc-pv { background: transparent; border: 0; padding: 0; box-shadow: none; }
+html.rc-l2 .rc #pv .rc-cm { border-left: 1px solid var(--rc-line); }
+.rc .rc-topo-nav .rc-l2-atalhos { position: static; margin: 0; padding: 0 20px; gap: 22px; background: transparent; border-top: 1px solid var(--rc-line); flex-wrap: nowrap; overflow-x: auto; }
+.rc .rc-topo-nav .rc-l2-atalhos[hidden] { display: none; }
+.rc .rc-topo-nav .rc-l2-atalhos button { position: relative; border: 0; border-radius: 0; background: transparent; color: var(--rc-mute); min-height: 38px; padding: 0 2px; font-size: 13.5px; font-weight: 550; }
+.rc .rc-topo-nav .rc-l2-atalhos button:hover { color: var(--rc-ink); background: transparent; }
+.rc .rc-topo-nav .rc-l2-atalhos button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--rc-navy-2); transform: scaleX(0); transition: transform .2s; }
+.rc .rc-topo-nav .rc-l2-atalhos button[aria-selected="true"] { background: transparent; color: var(--rc-navy); }
+.rc .rc-topo-nav .rc-l2-atalhos button[aria-selected="true"]::after { transform: scaleX(1); }
+/* filtros repetidos e detalhes */
+.rc .rc-geo-filtros { display: none !important; }
+.rc .rc-nf-busca { max-width: 420px; width: 100%; min-height: 38px; }
+.rc .rc-lado > h2 { gap: 10px; }
+.rc .rc-ind-filtros .rc-seg { flex-wrap: nowrap; }
+.rc .rc-al-lista > .rc-mais { grid-column: 1 / -1; justify-self: center; margin-top: 6px; }
+.rc .rc-ab-mais { align-self: flex-start; }
+.rc .rc-cm-tile-pos b { font-variant-numeric: tabular-nums; }
+.rc [data-draw="chips_geo"] { display: none !important; }
+.rc .rc-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.rc .rc-seg::-webkit-scrollbar { display: none; }
+@media (max-width: 760px) {
+  .rc .rc-head .rc-eyebrow { display: none; }
+  .rc .rc-head .rc-title { font-size: 19px; white-space: nowrap; }
+  .rc .rc-kpis .rc-card-value { font-size: 24px; }
+}
+.rc .rc-al-card { display: flex; flex-direction: column; } .rc .rc-al-card > button:last-child, .rc .rc-al-card > .rc-btn:last-child { margin-top: auto; align-self: flex-start; }
