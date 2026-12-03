@@ -2863,7 +2863,9 @@ dash.draw('an_reg', (el) => {
   const R = dash.data('pv_reg');
   const regs = R.status === 'ok' ? R.data.map((r, i) => [r, i]) : [];
   if (R.status !== 'ok') return;
-  const s = rcNcmSec(el, 'Alertas regulatórios por NCM');
+  const s = document.createElement('details'); s.className = 'rc-block rc-an-sec rc-colap'; s.open = !!window.rcRegAberto;
+  const sm0 = document.createElement('summary'); sm0.textContent = 'Alertas regulatórios por NCM'; s.append(sm0); el.append(s);
+  sm0.addEventListener('click', () => { window.rcRegAberto = !s.open; });
   rcNcmExplica(s, 'Como ler:', 'o NCM tem 8 dígitos; os 4 primeiros são a posição (SH4). Uma mudança costuma atingir só alguns subitens da posição, por isso a tabela mostra os afetados e, logo abaixo, os principais subitens que SP importa e que não mudaram. Confirme com o cliente em qual subitem está o produto dele.');
   if (!regs.length) { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Sem alertas regulatórios para estes produtos.'; s.append(t); return; }
   const tipos = [...new Set(regs.map(([r]) => r.tipo).filter((t) => RC_REG_EXPLICA[t]))];

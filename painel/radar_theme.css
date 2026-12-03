@@ -747,3 +747,4 @@ html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }
   .rc .rc-cm-col-mapa { position: sticky; top: 72px; }
   .rc .rc-cm-col-lista { max-height: calc(100vh - 110px); overflow-y: auto; padding-right: 4px; }
 }
+.rc .rc-an-tipo .rc-an-explica { display: block !important; }
