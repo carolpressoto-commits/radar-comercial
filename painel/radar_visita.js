@@ -80,6 +80,47 @@ dash.draw('pv_inter', (el) => {
   s.append(rcPvCopiar('Roteiro: internacional', per.map((x) => '• ' + x).join('\n')));
 });
 
+// Tema da abordagem: algo que mexe no dia a dia de quem cuida do comex (custo, regra, fornecedor), não estatística da cidade.
+// Prioridade: mudança regulatória nos produtos dela > origem nova ganhando espaço > notícia que cita a empresa > lead time da principal origem.
+window.rcLiTema = (r) => {
+  const reg = dash.data('pv_reg'), mer = dash.data('pv_mercado');
+  const nomeSh = (sh) => { const m = mer.status === 'ok' ? mer.data.find((x) => x.sh4 === sh) : null; return m ? String(m.produto).toLowerCase() : 'produtos da posição ' + sh; };
+  const R = reg.status === 'ok' ? reg.data.filter((x) => !['NAO_AFETADO', 'SEM_ALERTA'].includes(x.tipo)) : [];
+  const ordem = ['II', 'ANTIDUMPING', 'INVESTIGACAO', 'ANUENCIA', 'EX_TARIFARIO'];
+  R.sort((a, b) => ordem.indexOf(a.tipo) - ordem.indexOf(b.tipo));
+  const x = R[0];
+  if (x) {
+    const prod = nomeSh(x.sh4);
+    const fato = { II: (() => { const pc = (v) => String(v).replace(/%$/, '') + '%'; const n = (v) => parseFloat(String(v).replace(',', '.')); const ok = x.aliquota_antes !== '' && x.aliquota_antes != null && x.aliquota_depois !== '' && x.aliquota_depois != null; const verbo = ok && n(x.aliquota_depois) > n(x.aliquota_antes) ? 'subiu' : ok && n(x.aliquota_depois) < n(x.aliquota_antes) ? 'caiu' : 'mudou'; return 'o imposto de importação de alguns subitens de ' + prod + ' ' + verbo + (ok ? ' de ' + pc(x.aliquota_antes) + ' para ' + pc(x.aliquota_depois) : ''); })(),
+      ANTIDUMPING: 'há direito antidumping em vigor sobre subitens de ' + prod,
+      INVESTIGACAO: 'foi aberta investigação antidumping sobre subitens de ' + prod,
+      ANUENCIA: 'mudaram as exigências de anuência e licenciamento' + (x.orgao ? ' (' + x.orgao + ')' : '') + ' para subitens de ' + prod,
+      EX_TARIFARIO: 'saíram novos Ex tarifários em ' + prod + ', o que pode reduzir o imposto de importação de equipamentos sem similar nacional' }[x.tipo];
+    const perg = { II: 'como isso está entrando no custo de importação e no planejamento de compras de vocês',
+      ANTIDUMPING: 'se isso já mudou a escolha de origem ou de fornecedor de vocês',
+      INVESTIGACAO: 'se vocês já estão avaliando o impacto caso a medida seja aplicada, inclusive em origem e estoque',
+      ANUENCIA: 'como vocês estão se organizando com o licenciamento, que costuma pesar no prazo de desembaraço',
+      EX_TARIFARIO: 'se vocês já utilizam Ex tarifário nas importações de máquinas e equipamentos' }[x.tipo];
+    return { texto: 'Tenho acompanhado as mudanças regulatórias na importação e vi que ' + fato + '. Gostaria de entender ' + perg + '.',
+      convite: 'Olá, [Nome]. Acompanho as mudanças regulatórias na importação de ' + prod + ' e gostaria de trocar ideias com a área de comex da ' + r.empresa + '. Podemos nos conectar?',
+      porque: 'mudança de regra nos produtos ligados à atividade da empresa afeta custo e prazo de quem cuida do comex. Confira o detalhe na aba NCM e regulatório antes de enviar.' };
+  }
+  const alta = String(r.origens_alta || '').split(', ')[0].replace(/\s*\(.*$/, '');
+  const prod = r.produto ? String(r.produto).toLowerCase() : '';
+  if (alta && prod) {
+    const base = r.origens[0] && r.origens[0].pais !== alta ? r.origens[0].pais : '';
+    return { texto: 'Tenho acompanhado a importação de ' + prod + ' e vi ' + rcArt(alta) + ' ganhando espaço como origem neste ano. Gostaria de entender se a ' + r.empresa + ' também está diversificando fornecedores' + (base ? ' ou se a base continua concentrada ' + rcDe(base).replace(/^de /, 'em ').replace(/^d/, 'n') : '') + '.',
+      convite: 'Olá, [Nome]. Acompanho a mudança de origens na importação de ' + prod + ' e gostaria de trocar ideias com a área de comex da ' + r.empresa + '. Podemos nos conectar?',
+      porque: 'nova origem significa novo fornecedor, nova rota e novo lead time, temas do dia a dia de quem cuida do comex.' };
+  }
+  if (r.noticia_citada && r.noticia_titulo) return { texto: 'Acompanhei a notícia recente sobre a ' + r.empresa + ' e gostaria de entender como isso impacta o comex de vocês.',
+    convite: 'Olá, [Nome]. Acompanhei a notícia recente sobre a ' + r.empresa + ' e gostaria de me conectar com a área de comex. Podemos nos conectar?', porque: 'a notícia cita a empresa.' };
+  const o0 = r.origens[0];
+  if (o0) return { texto: 'Tenho acompanhado as importações vindas ' + rcDe(o0.pais) + ', onde prazo e disponibilidade de espaço têm oscilado bastante. Gostaria de entender como a ' + r.empresa + ' tem lidado com o lead time dessa origem.',
+    convite: 'Olá, [Nome]. Acompanho as importações vindas ' + rcDe(o0.pais) + ' e gostaria de trocar ideias com a área de comex da ' + r.empresa + '. Podemos nos conectar?', porque: 'lead time da principal origem é dor comum de quem importa.' };
+  return null;
+};
+
 dash.draw('pv_linkedin', (el) => {
   el.replaceChildren();
   const g = dash.data('pv_internacional'); if (g.status !== 'ok' || !g.data.length) return;
@@ -93,14 +134,17 @@ dash.draw('pv_linkedin', (el) => {
   const varTxt = r.produto_var == null ? '' : (r.produto_var >= 0 ? 'cresceu ' : 'caiu ') + RC_FMT.format(',.0f')(Math.abs(r.produto_var) * 100) + '%';
   const notas = [];
   notas.push(['Direto', 'Olá, [Nome]. Sou gerente de contas na [sua empresa], em logística internacional, e gostaria de me conectar com a área de comex da ' + r.empresa + '.']);
-  if (prod && varTxt) notas.push(['Com dado de mercado', 'Olá, [Nome]. Acompanho a importação de ' + prod + ' em ' + r.cidade + ', que ' + varTxt + ' este ano' + (r.produto_origem ? (r.produto_origem_pct >= 40 ? ', boa parte vinda ' + rcDe(r.produto_origem) : ', com ' + rcArt(r.produto_origem) + ' como principal origem') : '') + '. Sou gerente de contas em logística internacional e gostaria de me conectar.']);
-  if (r.noticia_tema) notas.push(['Com uma notícia', r.noticia_citada ? 'Olá, [Nome]. Acompanhei a notícia recente sobre a ' + r.empresa + ' e gostaria de entender como isso impacta o comex de vocês. Sou gerente de contas em logística internacional. Podemos nos conectar?' : 'Olá, [Nome]. Tenho acompanhado o tema ' + r.noticia_tema + ' e o impacto no comex do setor. Sou gerente de contas em logística internacional e gostaria de me conectar.']);
+  const tema = rcLiTema(r);
+  if (tema) notas.push(['Com tema de comex', tema.convite]);
+  if (r.noticia_tema) notas.push(['Com uma notícia', r.noticia_citada ? 'Olá, [Nome]. Acompanhei a notícia recente sobre a ' + r.empresa + ' e gostaria de entender como isso impacta o comex de vocês. Podemos nos conectar?' : 'Olá, [Nome]. Tenho acompanhado o tema "' + r.noticia_tema + '" e o que ele muda para quem importa no setor. Gostaria de trocar ideias com a área de comex da ' + r.empresa + '.']);
   notas.forEach(([t, txt]) => { s.append(rcPvCopiar('Convite: ' + t.toLowerCase() + ' (' + txt.length + ' caracteres)', txt)); });
   const rota = r.rotas[0];
   const msg1 = ['Olá [Nome], tudo bem?', 'É um prazer me conectar com você. Sou gerente de contas na [sua empresa] e estou buscando me aproximar da área de comex da ' + r.empresa + '. Seria com você ou poderia me indicar o responsável por essa frente?', 'Muito obrigada!'].join('\n\n');
   s.append(rcPvCopiar('1. Primeira mensagem', msg1));
-  const gancho = prod && varTxt ? 'Acompanho a importação de ' + prod + ' em ' + r.cidade + ', que ' + varTxt + ' este ano' + (r.produto_origem ? ', com ' + rcArt(r.produto_origem) + ' como principal origem' : '') + ', e gostaria de entender como vocês estão organizando o internacional.' : (rota ? 'Tenho acompanhado as rotas ' + rota.regiao + ' x Brasil e gostaria de entender como vocês estão organizando o internacional.' : '');
-  if (gancho) s.append(rcPvCopiar('1b. Primeira mensagem com um dado do mercado', ['Olá [Nome], tudo bem?', 'É um prazer me conectar com você. Sou gerente de contas na [sua empresa] e estou buscando me aproximar da área de comex da ' + r.empresa + '. ' + gancho, 'Seria com você ou poderia me indicar o responsável por essa frente?', 'Muito obrigada!'].join('\n\n')));
+  if (tema) {
+    s.append(rcPvCopiar('1b. Primeira mensagem com um tema de comex', ['Olá [Nome], tudo bem?', tema.texto, 'Seria com você essa frente de comex? Se fizer sentido, fico à disposição para trocar o que temos visto no mercado.', 'Muito obrigada!'].join('\n\n')));
+    const w = document.createElement('p'); w.className = 'rc-hint rc-li-porque'; w.textContent = 'Por que este tema: ' + tema.porque; s.append(w);
+  }
   const msgResp = ['Olá [Nome], tudo bem?', 'Obrigada pelo retorno. Gostaria de entender como funciona o processo de homologação de novos fornecedores na ' + r.empresa + '.', 'Poderia me passar seu e-mail para agendarmos uma conversa? Assim nos apresentamos e coloco a [sua empresa] à disposição para participarmos das cotações spot e dos próximos BIDs.', 'Obrigada!'].join('\n\n');
   s.append(rcPvCopiar('2. Quando a pessoa confirma que cuida do comex', msgResp));
   const msgInd = ['Olá [Nome], tudo bem?', 'Muito obrigada pela indicação. Vou entrar em contato com [Indicado] e, se estiver confortável, menciono que falamos por aqui.', 'Obrigada!'].join('\n\n');
