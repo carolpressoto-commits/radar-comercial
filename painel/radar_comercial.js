@@ -24,8 +24,9 @@ window.rcLiNome = (s, fantasia) => {
 // quem decide frete: comex e logística (PT e EN, multinacional escreve perfil em inglês) e procurement de serviços; "compras" genérico fica fora (traz compradores de matéria-prima)
 window.RC_LI_TERMOS = '(comex OR "comércio exterior" OR importação OR exportação OR logística OR "supply chain" OR procurement OR "compras indiretas")';
 // decisores: exige um cargo de liderança E uma área que contrata frete (lista mais curta para caber no limite de 32 palavras do Google)
-window.RC_LI_CHEFE = '(gerente OR head OR diretor OR coordenador OR manager)';
-window.RC_LI_ANALISTA = '(analista OR analyst OR especialista OR specialist OR assistente)';
+// cargo e empresa vão no título da página (o título do perfil é "Nome - cargo - empresa atual | LinkedIn"): corta ex-funcionários e menções soltas no texto
+window.RC_LI_CHEFE = '(intitle:gerente OR intitle:head OR intitle:diretor OR intitle:coordenador OR intitle:manager OR intitle:director)';
+window.RC_LI_ANALISTA = '(intitle:analista OR intitle:analyst OR intitle:especialista OR intitle:specialist OR intitle:assistente)';
 window.RC_LI_AREA_ANA = '(comex OR "comércio exterior" OR importação OR exportação OR logística OR logistics OR procurement)';
 window.RC_LI_AREA_DEC = '(comex OR "comércio exterior" OR importação OR exportação OR logística OR "supply chain" OR procurement)';
 window.rcLiGoogleUrl = (nome, fantasia, extra, decisor) => {
@@ -36,7 +37,7 @@ window.rcLiGoogleUrl = (nome, fantasia, extra, decisor) => {
   const curta = cheio.split(' ').length <= 4;
   if (m.replace(/\W/g, '').length <= 3) { if (curta) add(cheio); else { add(m + ' Brasil'); add(m + ' Brazil'); } } else add(m);
   if (curta && v.length < 2) add(cheio);
-  const alvo = v.length > 1 ? '(' + v.map((x) => '"' + x + '"').join(' OR ') + ')' : '"' + v[0] + '"';
+  const alvo = decisor ? 'intitle:"' + (w.length > 1 && w[0].replace(/\W/g, '').length >= 4 ? w[0] : m) + '"' : v.length > 1 ? '(' + v.map((x) => '"' + x + '"').join(' OR ') + ')' : '"' + v[0] + '"';
   return 'https://www.google.com/search?q=' + encodeURIComponent('site:linkedin.com/in ' + alvo + (extra || '') + ' ' + (decisor === 'ana' ? RC_LI_ANALISTA + ' ' + RC_LI_AREA_ANA : decisor ? RC_LI_CHEFE + ' ' + RC_LI_AREA_DEC : RC_LI_TERMOS));
 };
 window.rcLiGoogleBtn = (nome, fantasia) => { const a = document.createElement('a'); a.className = 'rc-btn'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'LinkedIn + Google ↗'; a.title = 'Gerentes, heads, diretores e coordenadores de comex, logística, supply chain e procurement de ' + rcLiNome(nome, fantasia) + ', pelo Google'; a.href = rcLiGoogleUrl(nome, fantasia, '', true); return a; };
