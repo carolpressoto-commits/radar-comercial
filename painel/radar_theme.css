@@ -704,3 +704,4 @@ html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }
 .rc details.rc-colap > summary::after { content: '+'; font-size: 20px; font-weight: 500; color: var(--rc-mute); }
 .rc details.rc-colap[open] > summary::after { content: '−'; }
 .rc details.rc-colap[open] > summary { margin-bottom: 8px; }
+.rc details.rc-colap-pv > summary { font-size: 16px; padding: 4px 0; }

@@ -2727,7 +2727,10 @@ dash.draw('pv_painel', (el) => {
   li(reais.length ? reais.length + ' alerta' + (reais.length > 1 ? 's' : '') + ' regulatório' + (reais.length > 1 ? 's' : '') + ': ' + Object.entries(tipos).map(([k, n]) => n + ' de ' + (nomes[k] || k)).join(', ') + '.' : 'Nenhum alerta regulatório nos produtos mapeados.');
   li('Benefício fiscal: veja na análise se faria sentido a empresa importar por outro estado.');
   s2.append(ul); botao(s2); fonte(s2, RC_PV_FONTE);
-  const s6 = sec('Pronto para a visita');
+  // Visita: minimizado por padrão; abre ao tocar e continua como você deixou
+  const s6 = document.createElement('details'); s6.className = 'rc-pv-sec rc-colap rc-colap-pv'; s6.open = !!window.rcVisAberto;
+  const sm6 = document.createElement('summary'); sm6.textContent = 'Visita'; s6.append(sm6); el.append(s6);
+  sm6.addEventListener('click', () => { window.rcVisAberto = !s6.open; });
   const nomeE = e.nome_fantasia || rcTitulo(e.razao_social);
   const frases = [];
   merc.slice(0, 2).forEach((r) => frases.push(e.cidade + ' importou ' + rcUSD(r.fob_2026) + ' em ' + r.produto.toLowerCase() + ' de jan a out 2026, ' + (r.variacao == null ? 'sem registro em 2025' : rcPct(r.variacao).replace('▲ ', 'alta de ').replace('▼ ', 'queda de ') + ' sobre 2025') + '; é o ' + r.posicao + 'º município do estado nesse item' + (r.origens ? ', com ' + r.origens.split(', ')[0].replace(/ (\d+%)$/, ' respondendo por $1') : '') + ' (Comexstat).'));
