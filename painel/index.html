@@ -485,7 +485,8 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
         <div data-draw="pv_logcomex" data-source="pv_mercado pv_reg"></div>
       </details>
     </section>
-    <h2 class="rc-pv-perto">Empresas próximas</h2>
+    <details class="rc-pv-sec rc-colap rc-colap-pv" id="pv-perto">
+    <summary>Empresas próximas</summary>
     <div class="rc-filters">
       <div class="rc-vi-busca">
         <div class="rc-field">
@@ -537,6 +538,7 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
         <li>É uma aproximação: dois CEPs parecidos quase sempre estão perto, mas a numeração não mede quilômetros. O link "rota" abre o trajeto real no Google Maps.</li>
         <li>Entram só empresas ativas de médio e grande porte com atividade principal nos cinco setores (cadastro da Receita, nov/2026). O tamanho é medido pelo capital social, que é da empresa inteira e se repete nas filiais.</li>
       </ul>
+    </details>
     </details>
   </section>
 
@@ -2026,7 +2028,7 @@ window.rcFicha = (r) => {
     try { navigator.clipboard.writeText(txt).then(() => { cp.textContent = 'Copiado'; }, () => { cp.textContent = 'Não foi possível copiar'; }); } catch (e) { cp.textContent = 'Não foi possível copiar'; }
   });
   const perto = document.createElement('button'); perto.type = 'button'; perto.className = 'rc-btn rc-linkbtn'; perto.textContent = 'Empresas próximas';
-  perto.addEventListener('click', (ev) => { ev.stopPropagation(); dash.setParams({ vi: (r.cnpj || '').replace(/\D/g, '') }); rcAbrir('visita'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  perto.addEventListener('click', (ev) => { ev.stopPropagation(); dash.setParams({ vi: (r.cnpj || '').replace(/\D/g, '') }); rcAbrir('visita'); const dp = document.getElementById('pv-perto'); if (dp) { dp.open = true; setTimeout(() => dp.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); } });
   links.append(cp, perto); box.append(links);
   if (window.rcContatos) box.append(rcContatos(nomeBusca, (r.cnpj || '').replace(/\D/g, '').slice(0, 8)));
   box.addEventListener('click', (ev) => ev.stopPropagation());
