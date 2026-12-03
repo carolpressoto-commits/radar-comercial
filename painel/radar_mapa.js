@@ -99,7 +99,6 @@
       const mostra = (p) => {
         tip.replaceChildren(el('b', null, p.r.cidade + '/' + p.r.uf));
         p.lista.forEach((u) => tip.append(el('span', null, (u.tipo || 'Unidade') + ' · ' + u.razao.replace(/\s+(Ltda\.?|Limitada|S\/A|S\.A\.?)$/i, ''))));
-        if (p.r.imp_cidade) tip.append(el('span', 'rc-cm-tip-s', 'Cidade importa ' + rcUSD(p.r.imp_cidade)));
         const bw = wrap.clientWidth / W; tip.style.left = Math.min(wrap.clientWidth - 200, Math.max(4, p.x * bw - 100)) + 'px'; tip.style.top = Math.max(4, p.y * bw - 14) + 'px'; tip.style.transform = 'translateY(-100%)'; tip.hidden = false;
       };
       const gp = svg.append('g');
@@ -143,7 +142,7 @@
         const li = el('li', 'rc-cm-item' + (x.sel ? ' rc-cm-item-sel' : '')); li.tabIndex = 0; li.setAttribute('role', 'button');
         const a = el('div', 'rc-cm-l1'); a.append(el('b', null, x.cidade + '/' + x.uf), el('span', 'rc-cm-tipo' + (x.tipo === 'Matriz' ? ' rc-cm-tipo-m' : ''), x.tipo || 'Unidade'));
         if (x.fantasia) a.append(el('span', 'rc-cm-fant', x.fantasia));
-        const s = el('div', 'rc-cm-l2', [x.atividade, x.desde ? 'desde ' + x.desde : '', x.imp_cidade ? 'cidade importa ' + rcUSD(x.imp_cidade) + ' (' + x.ano_imp + ate + ')' : ''].filter(Boolean).join(' · '));
+        const s = el('div', 'rc-cm-l2', [x.atividade, x.desde ? 'desde ' + x.desde : ''].filter(Boolean).join(' · '));
         li.append(a, s);
         const ir = () => dash.setParams({ pv_u: x.cnpj14, vi: x.cnpj14 });
         li.addEventListener('click', ir); li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(); } });
