@@ -997,3 +997,40 @@ html.rc-l2 .rc #pv .rc-cm { border-left: 1px solid var(--rc-line); }
 @media (max-width: 700px) { .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-nova span { display: none; } .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-nova { padding: 0 9px; } }
 @media (max-width: 700px) { .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-nova { position: sticky; right: 0; box-shadow: -10px 0 8px -2px #fff; } .rc .rc-head .rc-title { overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 17px; } }
 @media (max-width: 700px) { .rc .rc-topo-nav .rc-l2-atalhos { padding-right: 0; } .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-nova { border-radius: 7px 0 0 7px; border-right: 0; min-height: 38px; } }
+/* ===== aba Contatos ===== */
+.rc .rc-ct2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; margin: 0; padding: 0; border: 0; background: none; }
+@media (max-width: 900px) { .rc .rc-ct2 { grid-template-columns: 1fr; } }
+.rc .rc-ct-card { background: #fff; border: 1px solid var(--rc-line); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.rc .rc-ct-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rc .rc-ct-h h3 { margin: 0; font-size: 15.5px; font-weight: 650; color: var(--rc-navy); }
+.rc .rc-ct-rot { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--rc-mute); margin-bottom: 7px; }
+.rc .rc-ct-grupo { display: flex; flex-direction: column; }
+.rc .rc-ct-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.rc .rc-ct-btns .rc-btn { min-height: 34px; padding: 0 13px; font-size: 13.5px; }
+.rc .rc-ct-row { display: flex; gap: 8px; align-items: stretch; }
+.rc .rc-ct-row .rc-input { flex: 1 1 auto; min-width: 0; min-height: 38px; }
+.rc .rc-ct-row .rc-btn { white-space: nowrap; min-height: 38px; display: inline-flex; align-items: center; }
+.rc .rc-ct-pg { border-top: 1px solid var(--rc-line); padding-top: 14px; }
+.rc .rc-ct-pg-ok .rc-input { border-color: #9fd3b4; background: #f3fbf6; }
+.rc .rc-ct-nota { margin: 7px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--rc-mute); }
+.rc .rc-ct-sw { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--rc-ink); cursor: pointer; user-select: none; }
+.rc .rc-ct-sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rc .rc-ct-sw-ui { width: 32px; height: 18px; border-radius: 999px; background: #cfd6e2; position: relative; transition: background .15s; flex: 0 0 auto; }
+.rc .rc-ct-sw-ui::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .15s; }
+.rc .rc-ct-sw input:checked + .rc-ct-sw-ui { background: var(--rc-navy-2, #1e3a66); }
+.rc .rc-ct-sw input:checked + .rc-ct-sw-ui::after { transform: translateX(14px); }
+.rc .rc-ct-sw input:focus-visible + .rc-ct-sw-ui { outline: 2px solid #5b8def; outline-offset: 2px; }
+.rc .rc-ct-tab { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 4px; }
+.rc .rc-ct-tab td { padding: 8px 0; border-bottom: 1px solid var(--rc-line); vertical-align: middle; }
+.rc .rc-ct-tab tr:last-child td { border-bottom: 0; }
+.rc .rc-ct-tab td:first-child { color: var(--rc-mute); width: 46%; }
+.rc .rc-ct-tab code { font-size: 13px; color: var(--rc-ink); background: none; padding: 0; word-break: break-all; }
+.rc .rc-ct-tag { margin-left: 8px; font-size: 10.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; background: #e7f6ee; color: #11683b; border-radius: 999px; padding: 2px 7px; }
+.rc .rc-ct-fmt { display: flex; flex-direction: column; gap: 12px; }
+.rc .rc-ct-sim { border-top: 1px solid var(--rc-line); padding-top: 14px; }
+.rc .rc-ct-sim .rc-input { width: 100%; min-height: 38px; }
+.rc .rc-ct-res ol { margin: 10px 0 8px; padding-left: 20px; font-size: 13px; line-height: 1.7; }
+.rc .rc-ct-res .rc-btn { min-height: 32px; }
+.rc .rc-em-head > .rc-card-sub { margin: 4px 0 0; }
+.rc .rc-em-loc { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: 10px 0 4px; padding: 4px 10px; border-radius: 999px; background: #eef3fb; color: var(--rc-navy); font-size: 12.5px; font-weight: 600; }
+.rc .rc-em-loc::before { content: 'Unidade'; font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--rc-mute); }

@@ -34,88 +34,101 @@
 
   window.rcContatos = (nome, chave, onde) => {
     const cid = onde && onde.cidade ? onde.cidade : '';
+    const fant = (onde && onde.fantasia) || '';
     let soCidade = !!cid;
-    const box = document.createElement('div'); box.className = 'rc-ct';
+    const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+    const box = el('div', 'rc-ct rc-ct2');
     box.addEventListener('click', (e) => e.stopPropagation());
-    const t = document.createElement('span'); t.className = 'rc-sec-t'; t.textContent = 'Contatos de comex'; box.append(t);
-    // Página da empresa no LinkedIn: com ela, as buscas abrem a aba Pessoas da própria empresa
-    const liLinha = document.createElement('div'); liLinha.className = 'rc-ct-dom';
-    const liLab = document.createElement('label'); liLab.textContent = 'Página no LinkedIn';
-    const liInp = document.createElement('input'); liInp.type = 'text'; liInp.placeholder = 'linkedin.com/company/nome-da-empresa'; liInp.className = 'rc-ct-inp rc-ct-inp-li'; liInp.autocomplete = 'off'; liInp.spellcheck = false;
-    const liId = 'rc-li-' + String(chave).replace(/\W/g, ''); liInp.id = liId; liLab.htmlFor = liId;
-    liInp.value = lerLi(chave);
-    const liAchar = link('https://www.linkedin.com/search/results/companies/?keywords=' + encodeURIComponent(nome), 'Achar página');
-    liLinha.append(liLab, liInp, liAchar); box.append(liLinha);
+
+    // ---------- cartão 1: pessoas ----------
+    const c1 = el('section', 'rc-ct-card');
+    const h1 = el('div', 'rc-ct-h'); h1.append(el('h3', null, 'Pessoas na empresa'));
     if (cid) {
-      const f = document.createElement('label'); f.className = 'rc-ct-onde';
-      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true;
+      const sw = el('label', 'rc-ct-sw'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = true;
       cb.addEventListener('change', () => { soCidade = cb.checked; pintarBuscas(); });
-      f.append(cb, ' Só quem está em ' + cid + (onde.uf ? '/' + onde.uf : '')); box.append(f);
+      sw.append(cb, el('span', 'rc-ct-sw-ui'), el('span', null, 'Só ' + cid + (onde.uf ? '/' + onde.uf : '')));
+      h1.append(sw);
     }
-    const buscas = document.createElement('div'); buscas.className = 'rc-ficha-links'; box.append(buscas);
-    const aviso = document.createElement('p'); aviso.className = 'rc-hint'; box.append(aviso);
+    c1.append(h1);
+    const gLi = el('div', 'rc-ct-grupo'); const gLiT = el('span', 'rc-ct-rot', 'No LinkedIn'); const gLiB = el('div', 'rc-ct-btns'); gLi.append(gLiT, gLiB);
+    const gGo = el('div', 'rc-ct-grupo'); gGo.append(el('span', 'rc-ct-rot', 'Pelo Google, sem login')); const gGoB = el('div', 'rc-ct-btns'); gGo.append(gGoB);
+    const aviso = el('p', 'rc-ct-nota');
+    c1.append(gLi, gGo);
+    // página da empresa (melhora a busca)
+    const pg = el('div', 'rc-ct-pg');
+    const liId = 'rc-li-' + String(chave).replace(/\W/g, '');
+    const liLab = el('label', 'rc-ct-rot', 'Página da empresa no LinkedIn'); liLab.htmlFor = liId;
+    const liRow = el('div', 'rc-ct-row');
+    const liInp = el('input', 'rc-input rc-ct-inp-li'); liInp.type = 'text'; liInp.placeholder = 'linkedin.com/company/nome-da-empresa'; liInp.autocomplete = 'off'; liInp.spellcheck = false; liInp.id = liId;
+    liInp.value = lerLi(chave);
+    const liAchar = link('https://www.linkedin.com/search/results/companies/?keywords=' + encodeURIComponent(rcLiNome(nome, fant)), 'Achar página ↗');
+    liRow.append(liInp, liAchar); pg.append(liLab, liRow, aviso); c1.append(pg);
     const pintarBuscas = () => {
-      buscas.replaceChildren();
+      gLiB.replaceChildren(); gGoB.replaceChildren();
       const slug = slugLi(liInp.value);
       const kc = soCidade ? ' ' + cid : '', gc = soCidade ? ' "' + cid + '"' : '';
       if (slug) {
-        CARGOS_PAG.forEach(([rot, termo]) => buscas.append(link('https://www.linkedin.com/company/' + encodeURIComponent(slug) + '/people/?keywords=' + encodeURIComponent(termo + kc), rot)));
-        buscas.append(link('https://www.linkedin.com/company/' + encodeURIComponent(slug) + '/people/' + (kc ? '?keywords=' + encodeURIComponent(cid) : ''), 'Todos'));
-        buscas.append(link(rcLiGoogleUrl(nome, (onde && onde.fantasia) || '', gc, true), 'Decisores pelo Google'), link(rcLiGoogleUrl(nome, (onde && onde.fantasia) || '', gc, 'ana'), 'Analistas pelo Google'));
-        aviso.textContent = 'Os botões abrem a aba Pessoas da empresa no LinkedIn, só com quem trabalha lá hoje. Exigem estar logada no LinkedIn no navegador que abrir; se não carregar, use "Decisores pelo Google".';
+        CARGOS_PAG.forEach(([rot, termo]) => gLiB.append(link('https://www.linkedin.com/company/' + encodeURIComponent(slug) + '/people/?keywords=' + encodeURIComponent(termo + kc), rot)));
+        gLiB.append(link('https://www.linkedin.com/company/' + encodeURIComponent(slug) + '/people/' + (kc ? '?keywords=' + encodeURIComponent(cid) : ''), 'Todos'));
+        gLiT.textContent = 'No LinkedIn · página da empresa';
+        aviso.textContent = 'Página conectada: as buscas mostram só quem trabalha lá hoje. Precisa estar logada no LinkedIn.';
+        pg.classList.add('rc-ct-pg-ok');
       } else {
-        const q = '"' + rcLiNome(nome, (onde && onde.fantasia) || '') + '"';
-        CARGOS.forEach(([rot, termos]) => buscas.append(link('https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(q + kc + ' ' + termos), rot)));
-        buscas.append(link(rcLiGoogleUrl(nome, (onde && onde.fantasia) || '', gc, true), 'Decisores pelo Google'), link(rcLiGoogleUrl(nome, (onde && onde.fantasia) || '', gc, 'ana'), 'Analistas pelo Google'));
-        aviso.textContent = 'Sem a página da empresa, a busca é por nome e pode trazer gente de outras empresas. Clique em "Achar página", copie o link da empresa e cole acima.';
+        const q = '"' + rcLiNome(nome, fant) + '"';
+        CARGOS.forEach(([rot, termos]) => gLiB.append(link('https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(q + kc + ' ' + termos), rot)));
+        gLiT.textContent = 'No LinkedIn · busca pelo nome';
+        aviso.textContent = 'Cole o link da página da empresa para buscar só quem trabalha lá hoje. Sem ele, a busca é pelo nome e pode trazer outras empresas.';
+        pg.classList.remove('rc-ct-pg-ok');
       }
+      gGoB.append(link(rcLiGoogleUrl(nome, fant, gc, true), 'Decisores'), link(rcLiGoogleUrl(nome, fant, gc, 'ana'), 'Analistas'));
     };
     liInp.addEventListener('change', () => { const sl = slugLi(liInp.value); if (liInp.value.trim() && !sl) { aviso.textContent = 'Link não reconhecido. Use o endereço da página da empresa, por exemplo linkedin.com/company/nome-da-empresa'; return; } liInp.value = sl ? 'linkedin.com/company/' + sl : ''; gravarLi(chave, sl); pintarBuscas(); });
     liInp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') liInp.dispatchEvent(new Event('change')); });
     pintarBuscas();
+    box.append(c1);
 
-    const linha = document.createElement('div'); linha.className = 'rc-ct-dom';
-    const lab = document.createElement('label'); lab.textContent = 'Domínio de e-mail';
-    const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'empresa.com.br'; inp.className = 'rc-ct-inp'; inp.autocomplete = 'off'; inp.spellcheck = false;
-    const id = 'rc-ct-' + String(chave).replace(/\W/g, ''); inp.id = id; lab.htmlFor = id;
+    // ---------- cartão 2: e-mail ----------
+    const c2 = el('section', 'rc-ct-card');
+    const h2 = el('div', 'rc-ct-h'); h2.append(el('h3', null, 'E-mail corporativo')); c2.append(h2);
+    const id = 'rc-ct-' + String(chave).replace(/\W/g, '');
+    const lab = el('label', 'rc-ct-rot', 'Domínio da empresa'); lab.htmlFor = id;
+    const row = el('div', 'rc-ct-row');
+    const inp = el('input', 'rc-input'); inp.type = 'text'; inp.placeholder = 'empresa.com.br'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.id = id;
     inp.value = ler(chave);
-    const achar = link('https://www.google.com/search?q=' + encodeURIComponent(nome + ' site oficial'), 'Achar site');
-    linha.append(lab, inp, achar); box.append(linha);
-
-    const fmt = document.createElement('div'); fmt.className = 'rc-ct-fmt'; box.append(fmt);
+    row.append(inp, link('https://www.google.com/search?q=' + encodeURIComponent(rcLiNome(nome, fant) + ' site oficial'), 'Achar site ↗'));
+    c2.append(lab, row);
+    const fmt = el('div', 'rc-ct-fmt'); c2.append(fmt);
     const pintar = () => {
       const d = limpaDom(inp.value); fmt.replaceChildren();
-      if (!d) { const p = document.createElement('p'); p.className = 'rc-hint'; p.textContent = 'Informe o domínio do site da empresa para ver os formatos de e-mail mais usados.'; fmt.append(p); return; }
-      if (!valido(d)) { const p = document.createElement('p'); p.className = 'rc-hint'; p.textContent = 'Domínio inválido. Exemplo: empresa.com.br'; fmt.append(p); return; }
-      const ul = document.createElement('ul');
-      [['nome.sobrenome@', 'o mais comum em multinacionais'], ['nome@', ''], ['inicialsobrenome@', 'ex.: jsilva@'], ['nome.inicial@', 'ex.: joao.s@']].forEach(([f, obs]) => { const li = document.createElement('li'); const c = document.createElement('code'); c.textContent = f + d; li.append(c); if (obs) li.append(' ' + obs); ul.append(li); });
-      fmt.append(ul);
-      const lk = document.createElement('div'); lk.className = 'rc-ficha-links';
-      lk.append(link('https://www.google.com/search?q=' + encodeURIComponent('"@' + d + '"'), 'Ver formato usado'));
-      fmt.append(lk);
-      const sim = document.createElement('div'); sim.className = 'rc-ct-sim';
-      const sl = document.createElement('label'); sl.textContent = 'Simular e-mail da pessoa';
-      const si = document.createElement('input'); si.type = 'text'; si.className = 'rc-ct-inp rc-ct-inp-li'; si.placeholder = 'Nome ou link do perfil (linkedin.com/in/...)'; si.autocomplete = 'off'; si.spellcheck = false;
-      const sid = 'rc-sim-' + String(chave).replace(/\W/g, ''); si.id = sid; sl.htmlFor = sid;
-      const res = document.createElement('div'); res.className = 'rc-ct-res';
+      if (!d) { fmt.append(el('p', 'rc-ct-nota', 'Informe o domínio do site para ver os formatos de e-mail mais usados.')); return; }
+      if (!valido(d)) { fmt.append(el('p', 'rc-ct-nota', 'Domínio inválido. Exemplo: empresa.com.br')); return; }
+      const tb = el('table', 'rc-ct-tab'); const tbody = el('tbody');
+      [['nome.sobrenome', 'joao.silva', 'mais comum'], ['nome', 'joao', ''], ['inicial + sobrenome', 'jsilva', ''], ['nome.inicial', 'joao.s', '']].forEach(([f, ex, tag]) => {
+        const tr = el('tr'); const a = el('td'); a.append(el('span', null, f)); if (tag) a.append(el('span', 'rc-ct-tag', tag));
+        const b = el('td'); b.append(el('code', null, ex + '@' + d)); tr.append(a, b); tbody.append(tr);
+      });
+      tb.append(tbody); fmt.append(tb);
+      const acoes = el('div', 'rc-ct-btns'); acoes.append(link('https://www.google.com/search?q=' + encodeURIComponent('"@' + d + '"'), 'Ver formato usado ↗')); fmt.append(acoes);
+      const sid = 'rc-sim-' + String(chave).replace(/\W/g, '');
+      const sl = el('label', 'rc-ct-rot', 'Simular e-mail de uma pessoa'); sl.htmlFor = sid;
+      const si = el('input', 'rc-input'); si.type = 'text'; si.placeholder = 'Nome ou link do perfil (linkedin.com/in/...)'; si.autocomplete = 'off'; si.spellcheck = false; si.id = sid;
+      const res = el('div', 'rc-ct-res');
       const simular = () => {
         res.replaceChildren(); const toks = nomeDe(si.value); if (!toks.length) return;
         const lista = emailsDe(toks, d);
-        const ol = document.createElement('ol'); lista.forEach((e) => { const li = document.createElement('li'); const c = document.createElement('code'); c.textContent = e; li.append(c); ol.append(li); });
-        const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'rc-btn rc-linkbtn'; cp.textContent = 'Copiar todos';
+        const ol = el('ol'); lista.forEach((e) => { const li = el('li'); li.append(el('code', null, e)); ol.append(li); });
+        const cp = el('button', 'rc-btn', 'Copiar todos'); cp.type = 'button';
         cp.addEventListener('click', (ev) => { ev.stopPropagation(); const txt = lista.join('; '); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { cp.textContent = 'Copiado'; setTimeout(() => { cp.textContent = 'Copiar todos'; }, 1500); }).catch(() => { cp.textContent = 'Selecione e copie'; }); });
-        const h = document.createElement('p'); h.className = 'rc-hint'; h.textContent = 'Ordem do mais provável para o menos provável. Se o "Ver formato usado" mostrar o padrão da empresa, use só o que segue esse padrão.';
-        res.append(ol, cp, h);
+        res.append(ol, cp, el('p', 'rc-ct-nota', 'Do mais provável ao menos provável. Se o "Ver formato usado" mostrar o padrão da empresa, fique só com o que segue esse padrão.'));
       };
-      si.addEventListener('input', simular);
-      si.addEventListener('keydown', (e) => e.stopPropagation());
-      sim.append(sl, si); fmt.append(sim, res);
-      const p = document.createElement('p'); p.className = 'rc-hint'; p.textContent = 'O formato é uma hipótese. Confirme com o "Ver formato usado" ou num verificador antes de enviar: e-mail que volta prejudica a entrega dos próximos.';
-      fmt.append(p);
+      si.addEventListener('input', simular); si.addEventListener('keydown', (e) => e.stopPropagation());
+      const sim = el('div', 'rc-ct-sim'); sim.append(sl, si, res); fmt.append(sim);
+      fmt.append(el('p', 'rc-ct-nota', 'O formato é hipótese. Confirme antes de enviar: e-mail que volta prejudica a entrega dos próximos.'));
     };
     inp.addEventListener('change', () => { const d = limpaDom(inp.value); inp.value = d; gravar(chave, valido(d) ? d : ''); pintar(); });
     inp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') inp.dispatchEvent(new Event('change')); });
     pintar();
+    box.append(c2);
     return box;
   };
 })();

@@ -173,10 +173,10 @@ window.rcEmRender = (el) => {
   const mCid = String(m.cidade || '').replace(/\/[A-Z]{2}$/, '');
   const sec = (titulo, cls) => { const s = document.createElement('section'); s.className = 'rc-block rc-em-sec' + (cls ? ' ' + cls : ''); const h = document.createElement('h2'); h.textContent = titulo; s.append(h); el.append(s); return s; };
   const head = sec(m.nome_fantasia || rcTitulo(m.razao_social), 'rc-em-head'); head.style.gridColumn = '1 / -1';
-  const sub = document.createElement('p'); sub.className = 'rc-card-sub'; sub.textContent = [rcTitulo(m.razao_social), 'CNPJ raiz ' + e0.basico.slice(0, 2) + '.' + e0.basico.slice(2, 5) + '.' + e0.basico.slice(5, 8), [...new Set(un.map((x) => x.setor))].join(', ')].join(' · ');
+  const sub = document.createElement('p'); sub.className = 'rc-card-sub'; sub.textContent = [(m.nome_fantasia && rcTitulo(m.razao_social) !== m.nome_fantasia) ? rcTitulo(m.razao_social) : null, 'CNPJ raiz ' + e0.basico.slice(0, 2) + '.' + e0.basico.slice(2, 5) + '.' + e0.basico.slice(5, 8), [...new Set(un.map((x) => x.setor))].join(', ')].filter(Boolean).join(' · ');
   head.append(sub);
-  const loc = document.createElement('p'); loc.className = 'rc-em-loc'; loc.textContent = 'Unidade: ' + mCid + '/' + m.uf + ' · ' + (m.tipo || 'Unidade') + (m.cnpj ? ' · CNPJ ' + m.cnpj : ''); head.append(loc);
-  if (e0.capital_origem === 'Multinacional') { const bd = document.createElement('span'); bd.className = 'rc-badge'; bd.style.marginLeft = '0'; bd.textContent = 'Multinacional' + (e0.pais_socio ? ' · ' + e0.pais_socio : ''); head.querySelector('h2').append(bd); }
+  const loc = document.createElement('p'); loc.className = 'rc-em-loc'; loc.textContent = mCid + '/' + m.uf + ' · ' + (m.tipo || 'Unidade') + (m.cnpj ? ' · CNPJ ' + m.cnpj : ''); head.append(loc);
+  if (e0.capital_origem === 'Multinacional') { const bd = document.createElement('span'); bd.className = 'rc-badge'; bd.style.marginLeft = '10px'; bd.style.verticalAlign = 'middle'; bd.textContent = 'Multinacional' + (e0.pais_socio ? ' · ' + e0.pais_socio : ''); head.querySelector('h2').append(bd); }
   const links = document.createElement('div'); links.className = 'rc-ficha-links';
   const nb = rcTitulo(m.razao_social).replace(/\s+(Ltda|S\.?A\.?|S\/A|Eireli)\.?$/i, '');
   [['Notícias', 'https://news.google.com/search?q=' + encodeURIComponent('"' + nb + '"') + '&hl=pt-BR'], ['Site', 'https://www.google.com/search?q=' + encodeURIComponent(nb + ' site oficial')], ['LinkedIn', 'https://www.linkedin.com/search/results/companies/?keywords=' + encodeURIComponent(nb)]].forEach(([t, l]) => { const x = rcLink(l, t); x.className = 'rc-btn rc-linkbtn'; links.append(x); });
