@@ -119,7 +119,7 @@ dash.calc('com_scores', {
   description: 'As 50 empresas com a maior nota (geral, Fit, Momento ou Acesso, como escolhido) no setor, região e cidade do filtro. País de origem e produto não se aplicam: a nota é da empresa, não do fluxo.',
   inputs: ['com_base'],
   fn: (base) => {
-    const p = dash.params(); const o = ['total', 'fit', 'momento', 'acesso'].includes(p.com_ord) ? p.com_ord : 'total';
+    const p = dash.params(); const o = 'total'; // ranking sempre pela nota geral
     const uf = p.com_uf || 'SP', cid = p.com_cid ? rcNorm(p.com_cid) : '';
     return base.filter((x) => (uf === 'BR' || x.uf === uf) && (!cid || (rcNorm(x.cid) === cid && (!p.com_uf_c || x.uf === p.com_uf_c))) && (!p.setor || x.setor === p.setor) && (uf !== 'SP' || (p.cidade ? x.cidade === p.cidade : (!p.regiao || x.regiao === p.regiao))) && rcOrigOk(x.capital_origem))
       .sort((a, b) => b[o] - a[o] || b.total - a.total || b.capital - a.capital).slice(0, 50);
@@ -181,7 +181,7 @@ dash.draw('com_controles', (el) => {
   const lin2 = document.createElement('div'); lin2.className = 'rc-com-ctrl rc-com-ctrl2';
   void iBase; void dlB;
   lin2.append(campo('Empresas em', sUf), campo('Cidade', iCid), limpar, dl);
-  lin.append(bar, rcOrigSeg()); el.append(lin, lin2);
+  void bar; lin.append(rcOrigSeg()); el.append(lin, lin2);
 });
 
 dash.draw('com_ranking', (el) => {
