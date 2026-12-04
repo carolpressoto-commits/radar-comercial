@@ -186,3 +186,5 @@ html[data-tema="escuro"] .rc .rc-bf-tab-un tbody tr:hover td { background: #1622
 html[data-tema="escuro"] .rc .rc-bf-modal { background: #1e2b44; }
 html[data-tema="escuro"] .rc .rc-bf-news a, html[data-tema="escuro"] .rc .rc-bf-h h3, html[data-tema="escuro"] .rc .rc-bf-topo { color: #e6edf8; }
 html[data-tema="escuro"] .rc .rc-bf-dado { background: #10301f; color: #7ee2a8; } html[data-tema="escuro"] .rc .rc-bf-hip { background: #3a2a0a; color: #f5c46b; }
+html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-nova { background: transparent; border: 1px solid #2a3a57; color: #dbe5f3; }
+html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-nova { background: var(--rc-card); box-shadow: -10px 0 8px -2px var(--rc-card); }

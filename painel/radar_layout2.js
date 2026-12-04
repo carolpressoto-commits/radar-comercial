@@ -89,6 +89,12 @@
       vis.insertBefore(nav, vis.firstChild);
       const topoN = document.getElementById('rc-topo-nav');
       if (topoN) { topoN.append(nav); const sv = () => { nav.hidden = vis.hidden; }; new MutationObserver(sv).observe(vis, { attributes: true, attributeFilter: ['hidden'] }); sv(); }
+      // buscar outra conta: leva ao campo de busca do topo, limpo e com foco (atalho: tecla /)
+      const nova = el('button', 'rc-l2-nova'); nova.type = 'button'; nova.setAttribute('aria-label', 'Buscar outra conta (atalho /)'); nova.title = 'Buscar outra conta (atalho: /)';
+      nova.innerHTML = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Buscar outra conta</span>';
+      const irBusca = () => { const i = document.getElementById('rc-bg'); if (!i) return; window.scrollTo({ top: 0, behavior: 'smooth' }); i.value = ''; setTimeout(() => { i.focus(); }, 250); };
+      nova.addEventListener('click', irBusca); nav.append(nova);
+      document.addEventListener('keydown', (e) => { if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return; e.preventDefault(); irBusca(); });
       // bloco da empresa: o cabeçalho com contatos vai para Contatos; pontos, ângulo, mercado e alertas ficam no Resumo
       const origR = window.rcEmRender;
       if (origR) window.rcEmRender = (box) => {
