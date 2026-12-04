@@ -23,8 +23,9 @@
   dash.calc('brief', {
     title: 'Briefing de comex da conta',
     description: 'Para cada unidade do grupo: perfil típico da atividade (produtos, clientes, matérias-primas e SH4 dos insumos, por CNAE, feito pelo Radar), importação e exportação da cidade nesses SH4 (Comexstat, só SP), mercado brasileiro dos insumos por capítulo (volume, preço médio US$/kg 2026 x 2025, origens, modal), oportunidades de frete e perguntas. Perfil é hipótese; dados de cidade e Brasil não são da empresa.',
-    inputs: ['conta_mapa', 'cnae_perfil', 'cnae_sh4', 'fatos', 'origem', 'rotas', 'ncm', 'pv_noticias', 'ncm8_sp'],
-    fn: (rows, P, cs, fatos, origem, rotas, ncm, notic, n8) => {
+    inputs: ['conta_mapa', 'cnae_perfil', 'cnae_sh4', 'fatos', 'origem', 'rotas', 'ncm', 'pv_noticias', 'ncm8_sp', 'cidade_sh4', 'sh4_nomes'],
+    fn: (rows, P, cs, fatos, origem, rotas, ncm, notic, n8, csh, shn) => {
+      const csIdx = new Map(); (csh || []).forEach((r) => { const k = r.uf + '|' + rcNorm(r.cidade); const l = csIdx.get(k); if (l) l.push(r); else csIdx.set(k, [r]); });
       if (!rows || !rows.length || !P || !P.grupos) return [];
       const p = dash.params();
       const nomeSh4 = new Map((ncm || []).map((x) => [String(x.sh4), x.nome]));
@@ -67,15 +68,18 @@
         const ins = pf ? pf.i.map(([nome, sh, imp]) => ({ nome, sh4: String(sh).split(/\s+/), imp: !!imp })) : [];
         const prods = prodSh4.get(String(u.cnae).padStart(7, '0').slice(0, 4)) || [];
         const alvo = new Set(ins.flatMap((x) => x.sh4).concat(prods));
-        const sp = u.uf === 'SP', cn = rcNorm(u.cidade);
+        const sp = true, cn = rcNorm(u.cidade);
         const doSh = (sh) => ins.find((x) => x.sh4.includes(sh)) || (prods.includes(sh) ? { nome: nomeSh4.get(sh) || 'SH ' + sh, prod: true } : null);
         let imp = [], exp = [];
-        if (sp && alvo.size) {
-          const ag = (fl) => { const m = new Map(); (fatos || []).forEach((f) => { if (f.fluxo !== fl || rcNorm(f.cidade) !== cn || !alvo.has(String(f.sh4))) return; const k = String(f.sh4); const o = m.get(k) || { sh4: k, fob: 0, fob25: 0, kg: 0 }; o.fob += n(f.fob_2026); o.fob25 += n(f.fob_2025); o.kg += n(f.kg_2026); m.set(k, o); }); return [...m.values()].filter((x) => x.fob >= 50000).sort((a, b) => b.fob - a.fob).slice(0, 5); };
+        if (alvo.size) {
+          const doCid = csIdx.get(u.uf + '|' + cn) || [];
+          const ag = (fl) => doCid.filter((r) => r.fluxo === fl && alvo.has(String(r.sh4).padStart(4, '0')) && n(r.fob_2026) >= 50000).sort((a, b) => n(b.fob_2026) - n(a.fob_2026)).slice(0, 5).map((r) => {
+            const sh = String(r.sh4).padStart(4, '0'), d = doSh(sh);
+            return { sh4: sh, fob: n(r.fob_2026), fob25: n(r.fob_2025), kg: n(r.kg_2026), var: n(r.fob_2025) >= 25000 ? n(r.fob_2026) / n(r.fob_2025) - 1 : null,
+              nome: (shn && shn[sh]) || nomeSh4.get(sh) || (d && d.nome) || 'SH ' + sh, insumo: !!(d && !d.prod),
+              origens: [[r.pais1, r.share1], [r.pais2, r.share2]].filter((o) => o[0]).map(([q, v]) => ({ pais: q, share: n(v) })) };
+          });
           imp = ag('imp'); exp = ag('exp');
-          const og = new Map(); (origem || []).forEach((o) => { if (rcNorm(o.cidade) !== cn) return; const k = String(o.sh4); if (!imp.some((x) => x.sh4 === k)) return; const l = og.get(k) || new Map(); l.set(o.pais, (l.get(o.pais) || 0) + n(o.fob_ano_atual)); og.set(k, l); });
-          imp.forEach((x) => { const l = og.get(x.sh4); const tot = l ? [...l.values()].reduce((a, b) => a + b, 0) : 0; x.origens = l ? [...l.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([q, v]) => ({ pais: q, share: tot ? v / tot : 0 })) : []; const d = doSh(x.sh4); x.nome = nomeSh4.get(x.sh4) || (d && d.nome) || 'SH ' + x.sh4; x.insumo = !!(d && !d.prod); x.var = x.fob25 > 0 ? x.fob / x.fob25 - 1 : null; x.ukg = x.kg > 0 ? x.fob / x.kg : null; });
-          exp.forEach((x) => { x.nome = nomeSh4.get(x.sh4) || 'SH ' + x.sh4; x.var = x.fob25 > 0 ? x.fob / x.fob25 - 1 : null; });
         }
         const merc = ins.filter((x) => x.imp).slice(0, 4).map((x) => ({ ...x, m: mercado(x.sh4) })).filter((x) => x.m);
         // oportunidades
@@ -152,9 +156,9 @@
     else c2.append(el('p', 'rc-bf-mute', 'Sem insumos mapeados para esta atividade.'));
     g.append(c2);
     // 3 comércio exterior
-    const c3 = card('3. Comércio exterior', a.imp.length || a.exp.length ? 'dado' : null, a.sp ? 'Importação e exportação de ' + u.cidade + ' nos produtos da atividade (Comexstat, jan a out 2026). É da cidade, não só da empresa.' : null);
+    const c3 = card('3. Comércio exterior', a.imp.length || a.exp.length ? 'dado' : null, 'Importação e exportação de ' + u.cidade + '/' + u.uf + ' nos produtos e insumos da atividade (Comexstat, jan a out 2026). Soma todas as empresas com domicílio fiscal na cidade, não só esta.');
     if (!a.sp) c3.append(el('p', 'rc-bf-mute', 'O Comexstat abre produto por cidade só para SP na base do Radar. Para esta unidade, use o mercado dos insumos ao lado e confirme na conversa.'));
-    else if (!a.imp.length && !a.exp.length) c3.append(el('p', 'rc-bf-mute', u.cidade + ' não registrou importação nem exportação relevante nesses produtos em 2026. Pode comprar via trading ou por outra unidade: pergunte.'));
+    else if (!a.imp.length && !a.exp.length) c3.append(el('p', 'rc-bf-mute', u.cidade + ' não registrou importação nem exportação acima de US$ 50 mil nesses produtos em 2026. A compra pode sair pelo CNPJ de outra unidade (matriz) ou por trading: pergunte quem importa.'));
     if (a.imp.length) { c3.append(el('h4', null, 'Importação')); c3.append(tabela(['Produto', 'US$ 2026', 'vs 2025', 'Origem'], a.imp.map((x) => [curto(x.nome, 38) + (x.insumo ? '' : ' *'), rcUSD(x.fob), varEl(x.var), x.origens.map((o) => o.pais + ' ' + Math.round(o.share * 100) + '%').join(' · ') || '—']))); if (a.imp.some((x) => !x.insumo)) c3.append(el('p', 'rc-bf-nota', '* produto da própria atividade (pode ser revenda ou concorrente importado).')); }
     if (a.exp.length) { c3.append(el('h4', null, 'Exportação')); c3.append(tabela(['Produto', 'US$ 2026', 'vs 2025'], a.exp.map((x) => [curto(x.nome, 38), rcUSD(x.fob), varEl(x.var)]))); }
     g.append(c3);
