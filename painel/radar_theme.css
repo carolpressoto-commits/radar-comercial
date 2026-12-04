@@ -1034,3 +1034,10 @@ html.rc-l2 .rc #pv .rc-cm { border-left: 1px solid var(--rc-line); }
 .rc .rc-em-head > .rc-card-sub { margin: 4px 0 0; }
 .rc .rc-em-loc { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: 10px 0 4px; padding: 4px 10px; border-radius: 999px; background: #eef3fb; color: var(--rc-navy); font-size: 12.5px; font-weight: 600; }
 .rc .rc-em-loc::before { content: 'Unidade'; font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--rc-mute); }
+.rc .rc-bf-cnpj { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.rc .rc-bf-cnpj .rc-ct-rot { margin: 0; }
+.rc .rc-bf-cnpj code { font-size: 14px; font-weight: 600; color: var(--rc-ink); background: none; }
+.rc .rc-bf-lc { border: 0; padding: 0; margin: 0; background: none; }
+.rc .rc-bf-lc > summary { display: none; }
+.rc .rc-bf-lc .rc-pv-textarea { width: 100%; min-height: 110px; }
+.rc .rc-bf-lc > .rc-btn { margin-top: 8px; }

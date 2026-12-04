@@ -49,14 +49,14 @@
         const pr = t.kg > 0 ? t.fob / t.kg : null, pr25 = t.kg25 > 0 ? t.fob25 / t.kg25 : null;
         return { escopo: 'SP', sh: ks, kg: t.kg, fob: t.fob, vol: t.kg25 > 0 ? t.kg / t.kg25 - 1 : null, preco: pr, dpreco: pr && pr25 ? pr / pr25 - 1 : null, origens: [...pais.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([q, v]) => ({ pais: q, share: v / pt })) };
       };
-      const mercado = (sh4s) => {
+      const mercado = (sh4s, uf) => {
         const caps = [...new Set(sh4s.map((s) => s.slice(0, 2)))];
         const t = { kg: 0, kg25: 0, fob: 0, fob25: 0, pais: new Map(), via: new Map() };
         caps.forEach((k) => { const c = cap.get(k); if (!c) return; t.kg += c.kg; t.kg25 += c.kg25; t.fob += c.fob; t.fob25 += c.fob25; c.pais.forEach((v, q) => t.pais.set(q, (t.pais.get(q) || 0) + v)); c.via.forEach((v, q) => t.via.set(q, (t.via.get(q) || 0) + v)); });
         if (!t.fob) return null;
         const vt = [...t.via.values()].reduce((a, b) => a + b, 0) || 1;
         const pr = t.kg > 0 ? t.fob / t.kg : null, pr25 = t.kg25 > 0 ? t.fob25 / t.kg25 : null;
-        const sp = mercadoSP(sh4s);
+        const sp = uf === 'SP' ? mercadoSP(sh4s) : null;
         if (sp) return { ...sp, caps, mar: (t.via.get('MARITIMA') || 0) / vt, aer: (t.via.get('AEREA') || 0) / vt, rod: (t.via.get('RODOVIARIA') || 0) / vt };
         return { escopo: 'BR', caps, kg: t.kg, fob: t.fob, vol: t.kg25 > 0 ? t.kg / t.kg25 - 1 : null, preco: pr, dpreco: pr && pr25 ? pr / pr25 - 1 : null,
           origens: [...t.pais.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([q, v]) => ({ pais: q, share: v / (t.fob || 1) })),
@@ -79,9 +79,9 @@
               nome: (shn && shn[sh]) || nomeSh4.get(sh) || (d && d.nome) || 'SH ' + sh, insumo: !!(d && !d.prod),
               origens: [[r.pais1, r.share1], [r.pais2, r.share2]].filter((o) => o[0]).map(([q, v]) => ({ pais: q, share: n(v) })) };
           });
-          imp = ag('imp'); exp = ag('exp');
+          void ag; // dado da cidade fica fora do briefing: a aba mostra só a empresa
         }
-        const merc = ins.filter((x) => x.imp).slice(0, 4).map((x) => ({ ...x, m: mercado(x.sh4) })).filter((x) => x.m);
+        const merc = ins.filter((x) => x.imp).slice(0, 4).map((x) => ({ ...x, m: mercado(x.sh4, u.uf) })).filter((x) => x.m);
         // oportunidades
         const ops = [];
         const top = imp.find((x) => x.insumo) || imp[0];
@@ -115,6 +115,7 @@
   });
 
   // ---------- desenho ----------
+  let lcCasa = null; // lugar original da caixa da LogComex
   const selo = (base) => el('span', 'rc-bf-selo rc-bf-' + (base === 'dado' ? 'dado' : 'hip'), base === 'dado' ? 'Dado' : 'Hipótese');
   const card = (titulo, base, extra) => { const c = el('section', 'rc-bf-card'); const h = el('div', 'rc-bf-h'); h.append(el('h3', null, titulo)); if (base) h.append(selo(base)); c.append(h); if (extra) c.append(el('p', 'rc-bf-nota', extra)); return c; };
   const chips = (l) => { const d = el('div', 'rc-bf-chips'); l.forEach((x) => d.append(el('span', 'rc-bf-chip', x))); return d; };
@@ -156,11 +157,12 @@
     else c2.append(el('p', 'rc-bf-mute', 'Sem insumos mapeados para esta atividade.'));
     g.append(c2);
     // 3 comércio exterior
-    const c3 = card('3. Comércio exterior', a.imp.length || a.exp.length ? 'dado' : null, 'Importação e exportação de ' + u.cidade + '/' + u.uf + ' nos produtos e insumos da atividade (Comexstat, jan a out 2026). Soma todas as empresas com domicílio fiscal na cidade, não só esta.');
-    if (!a.sp) c3.append(el('p', 'rc-bf-mute', 'O Comexstat abre produto por cidade só para SP na base do Radar. Para esta unidade, use o mercado dos insumos ao lado e confirme na conversa.'));
-    else if (!a.imp.length && !a.exp.length) c3.append(el('p', 'rc-bf-mute', u.cidade + ' não registrou importação nem exportação acima de US$ 50 mil nesses produtos em 2026. A compra pode sair pelo CNPJ de outra unidade (matriz) ou por trading: pergunte quem importa.'));
-    if (a.imp.length) { c3.append(el('h4', null, 'Importação')); c3.append(tabela(['Produto', 'US$ 2026', 'vs 2025', 'Origem'], a.imp.map((x) => [curto(x.nome, 38) + (x.insumo ? '' : ' *'), rcUSD(x.fob), varEl(x.var), x.origens.map((o) => o.pais + ' ' + Math.round(o.share * 100) + '%').join(' · ') || '—']))); if (a.imp.some((x) => !x.insumo)) c3.append(el('p', 'rc-bf-nota', '* produto da própria atividade (pode ser revenda ou concorrente importado).')); }
-    if (a.exp.length) { c3.append(el('h4', null, 'Exportação')); c3.append(tabela(['Produto', 'US$ 2026', 'vs 2025'], a.exp.map((x) => [curto(x.nome, 38), rcUSD(x.fob), varEl(x.var)]))); }
+    const c3 = card('3. Comércio exterior da empresa');
+    c3.append(el('p', 'rc-bf-nota', 'O Comexstat não divulga importação por CNPJ, só por cidade, estado e produto. O dado desta unidade vem da LogComex: pesquise o CNPJ lá e cole o resumo abaixo para cruzar com o mercado.'));
+    const cnpjRow = el('div', 'rc-bf-cnpj'); const cpb = el('button', 'rc-btn', 'Copiar CNPJ'); cpb.type = 'button';
+    cpb.addEventListener('click', () => { try { navigator.clipboard.writeText(String(u.cnpj || '').replace(/\D/g, '')); cpb.textContent = 'Copiado'; setTimeout(() => { cpb.textContent = 'Copiar CNPJ'; }, 1500); } catch (e) { /* sem clipboard */ } });
+    cnpjRow.append(el('span', 'rc-ct-rot', 'CNPJ desta unidade'), el('code', null, u.cnpj || ''), cpb); c3.append(cnpjRow);
+    const lc = document.getElementById('pv-lc-box'); if (lc) { if (!lcCasa) lcCasa = { pai: lc.parentNode, prox: lc.nextSibling }; lc.open = true; lc.classList.add('rc-bf-lc'); c3.append(lc); }
     g.append(c3);
     // 4 inteligência de mercado
     const c4 = card('4. Mercado dos insumos', a.merc.length ? 'dado' : null, 'Comexstat, jan a out 2026 x 2025: por SH4 no estado de SP quando houver, senão por capítulo no Brasil. Modal sempre do Brasil, por capítulo.');
@@ -244,6 +246,7 @@
   };
 
   dash.draw('pv_brief', (box) => {
+    const lcV = document.getElementById('pv-lc-box'); if (lcV && lcCasa && box.contains(lcV)) { lcV.classList.remove('rc-bf-lc'); lcV.open = false; lcCasa.pai.insertBefore(lcV, lcCasa.prox && lcCasa.prox.parentNode === lcCasa.pai ? lcCasa.prox : null); }
     box.replaceChildren(); box.className = 'rc-bf';
     const g = dash.data('brief');
     if (g.status === 'error') { box.append(el('p', 'rc-hint', 'Não foi possível montar o briefing.')); return; }
