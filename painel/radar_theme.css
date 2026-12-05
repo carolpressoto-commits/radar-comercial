@@ -1041,3 +1041,22 @@ html.rc-l2 .rc #pv .rc-cm { border-left: 1px solid var(--rc-line); }
 .rc .rc-bf-lc > summary { display: none; }
 .rc .rc-bf-lc .rc-pv-textarea { width: 100%; min-height: 110px; }
 .rc .rc-bf-lc > .rc-btn { margin-top: 8px; }
+
+/* ===== ações do topo da conta: Remover filtros + Buscar outra conta ===== */
+.rc .rc-topo-nav .rc-l2-atalhos .rc-l2-acoes { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; align-self: center; }
+.rc .rc-topo-nav .rc-l2-atalhos .rc-l2-acoes .rc-l2-nova { margin-left: 0; }
+.rc .rc-topo-nav .rc-l2-atalhos .rc-l2-limpa { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 11px; border: 1px solid var(--rc-line); border-radius: 7px; background: #fff; color: var(--rc-navy); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .15s, border-color .15s, opacity .15s; }
+.rc .rc-topo-nav .rc-l2-atalhos .rc-l2-limpa::after { display: none; }
+.rc .rc-topo-nav .rc-l2-atalhos .rc-l2-limpa:hover:not(:disabled) { background: #f3f6fa; border-color: var(--rc-line-2, #c9d2df); }
+.rc .rc-topo-nav .rc-l2-atalhos .rc-l2-limpa:disabled { opacity: .45; cursor: default; }
+.rc .rc-l2-limpa-n:empty { display: none; }
+.rc .rc-l2-limpa-n { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--rc-navy); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+@media (max-width: 700px) {
+  .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-acoes { position: sticky; right: 0; gap: 0; background: #fff; box-shadow: -10px 0 8px -2px #fff; }
+  .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-acoes .rc-l2-nova { position: static; box-shadow: none; }
+  .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-limpa { min-height: 38px; padding: 0 9px; border-radius: 7px 0 0 7px; border-right: 0; }
+  .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-limpa span { display: none; }
+  .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-acoes .rc-l2-nova { border-radius: 0; }
+  .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-limpa:disabled { display: none; }
+  .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-limpa:disabled + .rc-l2-nova { border-radius: 7px 0 0 7px; }
+}
