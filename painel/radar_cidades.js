@@ -281,7 +281,8 @@
   const nomeCel = (t, s) => { const d = el('div', 'rc-ci-nome'); d.append(el('b', null, t)); if (s) d.append(el('span', null, s)); return d; };
 
   const grafMensal = (box, series, rot) => {
-    const W = Math.max(rcLarg(box), 280), H = 240, m = { t: 14, r: 46, b: 26, l: 50 };
+    if (!box.isConnected) { requestAnimationFrame(() => { if (box.isConnected) grafMensal(box, series, rot); }); return; }
+    const W = Math.max(box.clientWidth || rcLarg(box), 280), H = 240, m = { t: 14, r: 46, b: 26, l: 50 };
     const todos = series.flatMap((s) => s.pts); if (!todos.length) { box.append(el('p', 'rc-hint', 'Sem série mensal para este recorte.')); return; }
     const x = d3.scaleLinear().domain([1, 12]).range([m.l, W - m.r]); const y = d3.scaleLinear().domain([0, d3.max(todos, (d) => d.fob) || 1]).nice().range([H - m.b, m.t]);
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', rot);
@@ -320,33 +321,33 @@
     // linha 1: um nível abaixo + mês a mês
     const g1 = el('div', 'rc-grid2');
     if (d.abaixo && d.abaixo.itens.length) {
-      const b = bloco(d.abaixo.tit, 'Toque para entrar no recorte.');
+      const b = bloco(d.abaixo.tit);
       const lst = d.abaixo.itens.slice(0, 10);
       b.append(tabela([['', 'rk'], [d.abaixo.tipo === 'uf' ? 'Estado' : 'Região'], ['2026', 'num'], ['Part.', 'num'], ['vs 2025', 'num']],
         lst.map((o, i) => ({ o, cel: [String(i + 1), nomeCel(d.abaixo.tipo === 'uf' ? UFN[o.k] || o.k : o.k, d.abaixo.tipo === 'uf' ? o.k : null), rcUSD(o.a), (() => { const w = el('div', 'rc-ci-part'); w.append(barra(o.sh), el('span', null, pctS(o.sh))); return w; })(), varEl(o.var)] })),
         (l) => (d.abaixo.tipo === 'uf' ? setGeo({ geo_rg: UFRG[l.o.k], geo_uf: l.o.k }) : setGeo({ geo_rg: R.rg, geo_uf: R.uf, geo_ri: l.o.k }))));
       g1.append(b);
     } else if (R.cid) {
-      const b = bloco('Setores', 'Mix da cidade. Toque para filtrar.'); b.append(listaSetores(d, p)); g1.append(b);
+      const b = bloco('Setores'); b.append(listaSetores(d, p)); g1.append(b);
     } else g1.append(el('div', 'rc-ci-slot1'));
     const bm = bloco('Mês a mês', d.semSerie ? null : (p.pais ? 'A série mensal não abre por país: ignora o filtro de país.' : null));
     if (d.semSerie) bm.append(el('p', 'rc-hint', 'Esta cidade opera menos de US$ 2 mi no ano: a série mensal dela entra somada na região. Veja a região para o mês a mês.'));
     else { const ch = el('div', 'rc-chart'); bm.append(ch); grafMensal(ch, [{ rot: '2025', cor: 'var(--cds-chart-muted)', pts: d.serie.filter((q) => q.ano === 2025) }, { rot: '2026', cor: dash.colors[0], forte: true, pts: d.serie.filter((q) => q.ano === 2026) }], 'Mês a mês 2025 e 2026'); }
     g1.append(bm); box.append(g1);
     // demais blocos: cidades, produtos, países, setores e empresas
-    const bc = !R.cid ? bloco('Cidades que mais ' + fxT(fx, 'importam', 'exportam'), 'Toque para abrir a cidade.') : null;
+    const bc = !R.cid ? bloco('Cidades que mais ' + fxT(fx, 'importam', 'exportam')) : null;
     if (bc) bc.append(d.cidades.length ? tabela([['#', 'rk'], ['Cidade'], ['2026', 'num'], ['vs 2025', 'num']], d.cidades.map((o, i) => ({ o, cel: [String(i + 1), nomeCel(o.m.nome, R.nivel === 'ri' ? 'região imediata de ' + o.m.rim : o.m.uf + (o.m.ri ? ' · ' + o.m.ri : '')), rcUSD(o.a), varEl(o.var)] })), (l) => irCidade(l.o.k)) : el('p', 'rc-hint', 'Nenhuma cidade neste filtro.'));
-    const bp = bloco('Produtos mais ' + fxT(fx, 'importados', 'exportados'), d.filtros.paisF && !d.filtros.shF ? 'Produtos não abrem por país: ranking sem o filtro de país.' : 'Toque para filtrar pelo produto.');
+    const bp = bloco('Produtos mais ' + fxT(fx, 'importados', 'exportados'), d.filtros.paisF && !d.filtros.shF ? 'Produtos não abrem por país: ranking sem o filtro de país.' : null);
     bp.append(d.prods.length ? tabela([['#', 'rk'], ['Produto (SH4)'], ['2026', 'num'], ['vs 2025', 'num']], d.prods.map((o, i) => ({ o, cel: [String(i + 1), nomeCel(NS.get(o.k) || 'SH4 ' + o.k, o.k + ' · ' + pctS(o.sh)), rcUSD(o.a), varEl(o.var)] })), (l) => dash.setParams({ sh4: p.sh4 && String(p.sh4).padStart(4, '0') === l.o.k ? null : l.o.k }), (l) => p.sh4 && String(p.sh4).padStart(4, '0') === l.o.k) : el('p', 'rc-hint', 'Sem produtos acima de US$ 100 mil neste recorte.'));
-    const bpa = bloco(fxT(fx, 'Países de origem', 'Países de destino'), d.filtros.shF ? 'Países não abrem por produto: ranking sem o filtro de produto.' : 'Toque para filtrar pelo país.');
+    const bpa = bloco(fxT(fx, 'Países de origem', 'Países de destino'), d.filtros.shF ? 'Países não abrem por produto: ranking sem o filtro de produto.' : null);
     bpa.append(d.paises.length ? tabela([['#', 'rk'], ['País'], ['2026', 'num'], ['Part.', 'num'], ['vs 2025', 'num']], d.paises.map((o, i) => ({ o, cel: [String(i + 1), o.k, rcUSD(o.a), (() => { const w = el('div', 'rc-ci-part'); w.append(barra(o.sh, p.pais === o.k), el('span', null, pctS(o.sh))); return w; })(), varEl(o.var)] })), (l) => dash.setParams({ pais: p.pais === l.o.k ? null : l.o.k }), (l) => p.pais === l.o.k) : el('p', 'rc-hint', R.cid ? 'Cidade com menos de US$ 2 mi no ano: países entram somados na região.' : 'Sem dados de país neste recorte.'));
     const par = (x, y) => { const g = el('div', 'rc-grid2'); g.append(x, y); box.append(g); };
-    const bs = bloco('Setores', 'Toque para filtrar.'); bs.append(listaSetores(d, p));
+    const bs = bloco('Setores'); bs.append(listaSetores(d, p));
     const slot = box.querySelector('.rc-ci-slot1');
     if (R.cid) { par(bp, bpa); box.append(blocoEmpresas(d, p)); }
     else if (slot) { slot.replaceWith(bc); par(bp, bpa); par(bs, blocoEmpresas(d, p)); }
     else { par(bc, bp); par(bpa, bs); box.append(blocoEmpresas(d, p)); }
-    box.append(el('p', 'rc-hint rc-ci-fonte', 'Fonte: Comexstat (MDIC), por município do domicílio fiscal de quem ' + fxT(fx, 'importa', 'exporta') + ', jan a out de 2026 e 2025. Mercadoria pode ser desembaraçada em outro estado. Empresas: cadastro CNPJ (Receita Federal), médio e grande porte.'));
+    box.append(el('p', 'rc-hint rc-ci-fonte', 'Fonte: Comexstat (MDIC), município do domicílio fiscal; cadastro CNPJ (Receita Federal).'));
   });
 
   const listaSetores = (d, p) => {
@@ -362,7 +363,7 @@
     return ul;
   };
   const blocoEmpresas = (d, p) => {
-    const b = bloco('Empresas instaladas no recorte', d.nEmp ? rcNum(d.nEmp) + ' de médio e grande porte' + (p.setor ? ' em ' + p.setor.toLowerCase() : '') + '. Maiores por capital social; o Comexstat não informa quanto cada uma importa.' : null);
+    const b = bloco('Empresas no recorte', d.nEmp ? rcNum(d.nEmp) + ' empresas · maiores por capital social' : null);
     const seg = window.rcOrigSeg ? rcOrigSeg() : null; if (seg) b.querySelector('.rc-ci-bh').append(seg);
     if (!d.emp.length) { b.append(el('p', 'rc-hint', 'Nenhuma empresa neste filtro.')); return b; }
     const ul = el('ol', 'rc-ci-emp');

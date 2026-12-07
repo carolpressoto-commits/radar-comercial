@@ -1199,3 +1199,11 @@ html.rc-l2 .rc #pv .rc-cm { border-left: 1px solid var(--rc-line); }
 .rc .rc-fr-leg i { display: inline-block; width: 16px; height: 0; border-top: 2.5px solid; vertical-align: middle; }
 .rc .rc-fr-leg i.a { border-color: var(--cds-chart-1, #2563eb); } .rc .rc-fr-leg i.b { border-color: var(--rc-amber, #f0884f); } .rc .rc-fr-leg i.c { border-color: #9aa5b5; border-top-width: 1.5px; } .rc .rc-fr-leg i.d { border-color: #c5cbd6; border-top-style: dashed; border-top-width: 1.5px; }
 .rc .rc-fr p.rc-fr-fonte { display: block !important; }
+/* perfil buscado na hora: origem, história e matriz */
+.rc .rc-perfil-load { color: var(--rc-mute); font-style: italic; }
+.rc .rc-perfil-origem b, .rc .rc-perfil-hist b { font-weight: 650; color: var(--rc-ink); }
+.rc .rc-perfil-origem a, .rc .rc-perfil-hist a { font-size: 12.5px; white-space: nowrap; }
+.rc .rc-fora { margin-top: 12px; } .rc .rc-fora h2 { margin: 0 0 4px; } .rc .rc-fora ul { margin: 10px 0; padding-left: 18px; }
+/* linhas clicáveis se explicam sozinhas: seta no fim e realce ao passar o mouse */
+.rc .rc-ci-click td:last-child::after { content: '›'; margin-left: 10px; color: #b3bccb; font-weight: 600; }
+.rc .rc-ci-click:hover td:last-child::after { color: var(--rc-navy); }

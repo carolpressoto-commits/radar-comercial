@@ -187,7 +187,6 @@
       h.append(el('b', null, r0.razao), el('span', null, b.replace(/^(\d{2})(\d{3})(\d{3})$/, '$1.$2.$3')), el('span', null, lista.length + (lista.length === 1 ? ' unidade' : ' unidades')));
       if (!r0.principal) h.append(el('span', 'rc-cm-tag' + (r0.confirmar ? ' rc-cm-tag-conf' : ''), r0.confirmar ? 'mesma marca: confirmar se é do grupo' : 'mesmo grupo, outro CNPJ'));
       bloco.append(h);
-      if (!lista.some((x) => x.tipo === 'Matriz')) bloco.append(el('p', 'rc-hint', 'Matriz fora da base (atividade principal fora de indústria e atacado).'));
       const ul = el('ul', 'rc-cm-lista');
       lista.forEach((x) => {
         const li = el('li', 'rc-cm-item' + (x.sel ? ' rc-cm-item-sel' : '')); li.tabIndex = 0; li.setAttribute('role', 'button');

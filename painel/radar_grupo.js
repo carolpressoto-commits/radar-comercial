@@ -79,7 +79,7 @@ dash.calc('emp_analise', {
     const matriz = un.find((u) => u.tipo === 'Matriz');
     const ufs = [...new Set(un.map((u) => u.uf || 'SP'))], nSP = un.filter((u) => (u.uf || 'SP') === 'SP').length;
     add('pontos', un.length + (un.length === 1 ? ' unidade' : ' unidades') + (ufs.length > 1 || ufs[0] !== 'SP' ? ' no Brasil (' + ufs.length + (ufs.length === 1 ? ' estado' : ' estados') + ', ' + nSP + ' em SP)' : ' em SP') + ', em ' + cidades.length + (cidades.length === 1 ? ' cidade' : ' cidades') + ': ' + cidades.slice(0, 8).join(', ') + (cidades.length > 8 ? ' e mais ' + (cidades.length - 8) : '') + '.');
-    add('pontos', matriz ? 'Matriz em ' + matriz.cidade + (matriz.endereco ? ' (' + rcTitulo(matriz.endereco) + ')' : '') + ', CNPJ ' + matriz.cnpj + '.' : 'A matriz não está na base: a atividade principal dela não é industrial (em SP, fora dos cinco setores). CNPJ raiz ' + b.slice(0, 2) + '.' + b.slice(2, 5) + '.' + b.slice(5, 8) + '.');
+    add('pontos', matriz ? 'Matriz em ' + matriz.cidade + (matriz.endereco ? ' (' + rcTitulo(matriz.endereco) + ')' : '') + ', CNPJ ' + matriz.cnpj + '.' : 'A matriz não está na base do Radar (atividade fora da indústria e do atacado). CNPJ raiz ' + b.slice(0, 2) + '.' + b.slice(2, 5) + '.' + b.slice(5, 8) + '.');
     add('pontos', (e0.capital_origem === 'Multinacional' ? 'Multinacional, com sócio ' + (e0.pais_socio ? 'registrado em ' + e0.pais_socio + ' (pode ser a holding do grupo, não o país de origem)' : 'estrangeiro') : 'Capital brasileiro') + '; capital social de ' + rcBRL(e0.capital_social) + '.');
     const antigo = un.map((u) => +u.desde).filter(Boolean).sort((a, x) => a - x)[0];
     if (antigo) add('pontos', 'Unidade mais antiga desde ' + antigo + '.');
@@ -143,7 +143,7 @@ window.rcEmLista = (el, compacto) => {
   if (!p.em) { if (compacto) return; const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Mínimo de 3 letras ou os 8 primeiros dígitos do CNPJ.'; el.append(t); return; }
   if (g.status === 'loading') { el.textContent = 'Buscando…'; return; }
   if (g.status !== 'ok') return;
-  if (!g.data.length) { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Nenhuma empresa encontrada. A base cobre empresas de médio e grande porte com unidade em SP nos cinco setores.'; el.append(t); return; }
+  if (!g.data.length) { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Nenhuma empresa encontrada na base do Radar (indústria e atacado de médio e grande porte, Brasil inteiro). Busque pelo CNPJ para ver qualquer empresa.'; el.append(t); if (/^\d{8,14}$/.test(String(p.em).replace(/\D/g, '')) && window.rcCnpjFora) rcCnpjFora(el, p.em); return; }
   if (u.status === 'ok' && u.data.length) {
     if (g.data.length > 1) { const v = document.createElement('button'); v.type = 'button'; v.className = 'rc-btn'; v.textContent = '← Outras ' + (g.data.length - 1) + ' empresas encontradas'; v.addEventListener('click', () => dash.setParams({ em_b: null })); el.append(v); }
     return;
@@ -192,7 +192,8 @@ window.rcEmRender = (el) => {
     l.forEach(([r, i]) => { const li = document.createElement('li'); li.textContent = r.texto; li.dataset.source = 'emp_analise'; li.dataset.field = 'texto'; li.dataset.row = String(i); ul.append(li); });
     s.append(ul); return s;
   };
-  lista('Pontos relevantes', 'pontos');
+  const sPontos = lista('Pontos relevantes', 'pontos');
+  if (sPontos && window.rcPerfilPontos) rcPerfilPontos(sPontos.querySelector('ul'), { basico: e0.basico, nome: window.rcLiNome ? rcLiNome(m.razao_social, m.nome_fantasia) : nb, temMatriz: un.some((x) => x.tipo === 'Matriz') });
   lista('Ângulo comercial', 'angulo', 'rc-em-angulo');
   const merc = []; // mercado das cidades fica na aba NCM e regulatório (Mercado em volta da empresa)
   if (merc.length) {

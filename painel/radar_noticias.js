@@ -66,7 +66,7 @@ const rcNotBloco = (el, fonte, titulo, vazio) => {
   if (g.status !== 'ok') return;
   const s = document.createElement('section'); s.className = 'rc-block rc-not-bloco';
   const h = document.createElement('h3'); h.textContent = titulo;
-  const sub = document.createElement('p'); sub.className = 'rc-hint'; sub.textContent = 'Correspondência por atividade, produto, país do sócio e citação' + (base.status === 'ok' && base.data && base.data.atualizado ? ' · base de ' + rcDataBR(base.data.atualizado) : '');
+  const sub = document.createElement('p'); sub.className = 'rc-hint'; sub.textContent = base.status === 'ok' && base.data && base.data.atualizado ? 'Atualizado em ' + rcDataBR(base.data.atualizado) : '';
   s.append(h, sub);
   if (!g.data.length) { const p = document.createElement('p'); p.className = 'rc-hint'; p.textContent = vazio; s.append(p); el.append(s); return; }
   const l = document.createElement('div'); l.className = 'rc-not-lista';

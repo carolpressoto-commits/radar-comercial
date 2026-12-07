@@ -101,7 +101,7 @@
     selA.addEventListener('change', () => { const ult = m.data.anos[m.data.anos.length - 1]; dash.setParams({ mc_ano: String(ult.ano) === selA.value ? null : selA.value, mc_sh4: null, mc_cid: null }); });
     labA.append(selA);
     lin.append(seg, labA, lab);
-    if (P) lin.append(el('span', 'rc-hint rc-mc-per', (fx() === 'imp' ? 'Importação' : 'Exportação') + ', ' + P.rot_cur + ' contra ' + P.rot_ant + '. Troque o fluxo no topo do Radar.'));
+    if (P) lin.append(el('span', 'rc-hint rc-mc-per', (fx() === 'imp' ? 'Importação' : 'Exportação') + ', ' + P.rot_cur + ' contra ' + P.rot_ant));
     box.append(lin);
   });
 

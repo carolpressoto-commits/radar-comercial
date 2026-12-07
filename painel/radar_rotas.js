@@ -276,7 +276,7 @@ dash.draw('rt_comparar', (el) => {
     const rec = rtRecorte(p, caps);
     const frase = rec + ' (Comexstat):\n' + sel.map((s) => { const r = por.get(s); return '• ' + s + ': ' + fmt(r.valor) + ', ' + rtShare(r.share) + ' do total, nº ' + r.rank + ' de ' + r.total_paises + ' países' + (r.variacao == null ? '' : ' (' + rcPct(r.variacao).replace('▲ ', '+').replace('▼ ', '-') + ' sobre 2025)') + '.'; }).join('\n') + '\n• Referência: ' + lider.pais + ', nº 1, ' + fmt(lider.valor) + ' (' + rtShare(lider.share) + ').';
     void frase; // resumo copiável removido
-  } else { const t = document.createElement('p'); t.className = 'rc-hint'; t.textContent = 'Selecione até 4 países no mapa ou na lista.'; cmp.append(t); }
+  }
   const rk = document.createElement('div'); rk.className = 'rc-rt-rank';
   const h2 = document.createElement('h3'); h2.textContent = 'Ranking das rotas'; rk.append(h2);
   const sub = document.createElement('p'); sub.className = 'rc-hint'; sub.textContent = rtRecorte(p, caps) + '. Total: ' + fmt(lider.total) + ' em ' + lider.total_paises + ' países.'; sub.hidden = true; rk.append(sub);

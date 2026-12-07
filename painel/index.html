@@ -372,7 +372,6 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
     <div data-draw="hj_pulso" data-source="hj_pulso_dados"></div>
     <section class="rc-block rc-an-sec" id="hj-carteira">
       <h2>Contas salvas nas notícias</h2>
-      <p class="rc-hint">Notícias com possível impacto nas contas salvas</p>
       <div data-draw="hj_cart_news" data-source="cart_noticias"></div>
     </section>
   </section>
@@ -770,7 +769,7 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
       </details>
       <p class="rc-pv-fonte">Elos, tendências e perspectivas: pesquisa do Radar com fontes públicas, atualizada em nov/2026. Empresas de cada elo: Receita Federal (CNPJ ativos de médio e grande porte em SP), pela atividade principal. As ligações mostram como a cadeia funciona, não contratos entre empresas.</p>
     </section>
-    <p class="rc-hint">Pesquisa de mercado de <span data-draw="s_data" data-source="setores">—</span>, com fontes em cada card.</p>
+    <p class="rc-hint">Atualizado em <span data-draw="s_data" data-source="setores">—</span></p>
     <div class="rc-nav-set" data-draw="s_nav" data-source="setores_dados"></div>
     <div class="rc-setores" data-draw="setores_lista" data-source="setores_dados setores"></div>
   </section>
@@ -794,7 +793,6 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
   <section id="geografia" class="rc-panel" hidden>
     <section class="rc-block rc-an-sec" id="rotas-comparar">
       <h2>Rotas internacionais</h2>
-      <p class="rc-hint">Volume por país ou estado, em peso ou valor, por modal e produto</p>
       <div data-draw="rt_comparar" data-source="rt_base mundo capitulos rt_uf mundo_geo"></div>
     </section>
     <div data-draw="chips_geo" data-source="geo_cidades"></div>
@@ -2166,6 +2164,7 @@ dash.draw('aula_corpo', (el) => {
 <script src="radar_dobras.js"></script>
 <script src="radar_cidades.js"></script>
 <script src="radar_frete.js"></script>
+<script src="radar_perfil.js"></script>
 <script>
 dash.calc('lista_paises', {
   title: 'Países de origem da importação',
