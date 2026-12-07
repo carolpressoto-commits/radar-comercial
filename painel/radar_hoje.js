@@ -4,8 +4,8 @@
 dash.calc('hj_pulso_dados', {
   title: 'Pulso da semana (tela Hoje)',
   description: 'Total do estado de SP nos cinco setores no fluxo escolhido (jan a out 2026 contra 2025) com a série mensal de jan/2025 a out/2026, a maior alta em dólares entre os alertas de crescimento e os indicadores de frete e câmbio do painel de mercado.',
-  inputs: ['mensal', 'alertas', 'mercado', 'ncm'],
-  fn: (mensal, alertas, mercado, ncm) => {
+  inputs: ['mensal', 'alertas', 'mercado', 'ncm', 'frete_asia'],
+  fn: (mensal, alertas, mercado, ncm, fa) => {
     const fx = dash.params().fluxo || 'imp';
     const porMes = new Map();
     mensal.forEach((r) => { if ((r.fluxo || 'imp') !== fx) return; porMes.set(r.mes, (porMes.get(r.mes) || 0) + (+r.fob || 0)); });
@@ -18,7 +18,7 @@ dash.calc('hj_pulso_dados', {
     const cr = alertas.filter((r) => r.tipo === 'CRESCIMENTO').map((r) => ({ cidade: r.cidade, sh4: r.sh4, produto: nm.get(r.sh4) || r.sh4, atual: +r.fob_atual || 0, ganho: (+r.fob_atual || 0) - (+r.fob_anterior || 0), variacao: (+r.variacao_pct || 0) / 100 })).sort((x, y) => y.ganho - x.ganho);
     const tipos = {}; alertas.forEach((r) => { tipos[r.tipo] = (tipos[r.tipo] || 0) + 1; });
     const ind = (n) => (mercado || []).find((m) => m.indicador === n) || null;
-    return [{ fluxo: fx, total: a, total_ant: b, variacao: RC.variacao(a, b), serie, ultimo_mes: ult, alertas: tipos, top: cr[0] || null, frete: ind('Frete Ásia x Brasil'), dolar: ind('Dólar'), ormuz: ind('Ormuz') }];
+    return [{ fluxo: fx, total: a, total_ant: b, variacao: RC.variacao(a, b), serie, ultimo_mes: ult, alertas: tipos, top: cr[0] || null, frete: ind('Frete Ásia x Brasil'), dolar: ind('Dólar'), ormuz: ind('Ormuz'), fr: window.rcFreteEstudoDados ? rcFreteEstudoDados(fa, ind('Frete Ásia x Brasil')) : null }];
   }
 });
 
@@ -63,8 +63,16 @@ dash.draw('hj_pulso', (el) => {
   const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'rc-pulso-link'; bt.textContent = 'Ver sinais →'; bt.addEventListener('click', () => { rcAbrir('alertas'); window.scrollTo({ top: 0, behavior: 'smooth' }); }); c2.append(bt);
   [['Frete Ásia x Brasil', d.frete], ['Dólar', d.dolar]].forEach(([rot, m]) => {
     const c = card(rot); const v = document.createElement('b'); v.className = 'rc-pulso-num'; v.textContent = m ? m.valor : 'sem dado'; c.append(v);
+    if (rot === 'Frete Ásia x Brasil' && window.rcFreteEstudo) {
+      c.classList.add('rc-pulso-clic'); if (window.rcFreteAberto) c.classList.add('rc-pulso-on');
+      c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-expanded', String(!!window.rcFreteAberto)); c.setAttribute('aria-controls', 'rc-frete-estudo');
+      const abre = (e) => { if (e.target.closest('a')) return; window.rcFreteAberto = !window.rcFreteAberto; dash.draw('hj_pulso'); if (window.rcFreteAberto) setTimeout(() => { const s = document.getElementById('rc-frete-estudo'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60); };
+      c.addEventListener('click', abre); c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(e); } });
+      if (d.fr) { const t = document.createElement('span'); t.className = 'rc-pulso-tend rc-fr-' + (d.fr.sentido === 'alta' ? 'alta' : d.fr.sentido === 'queda' ? 'queda' : 'est'); t.textContent = (window.rcFreteAberto ? 'Fechar estudo ▴' : 'Tendência: ' + d.fr.sentido + ' · ver estudo ▾'); c.append(t); }
+    }
     if (m) { const s = document.createElement('span'); s.className = 'rc-pulso-sub' + (/queda|cai/i.test(m.detalhe) ? ' rc-down' : /alta|sobe|supera/i.test(m.detalhe) ? ' rc-up' : ''); s.textContent = m.detalhe; c.append(s); if (m.link) { const a = document.createElement('a'); a.href = m.link; a.target = '_blank'; a.rel = 'noopener'; a.className = 'rc-pulso-fonte'; a.textContent = m.fonte; c.append(a); } }
   });
   el.append(box);
+  if (window.rcFreteAberto && window.rcFreteEstudo) el.append(rcFreteEstudo());
   if (d.ormuz && /fechad/i.test(d.ormuz.valor)) { const al = document.createElement('p'); al.className = 'rc-pulso-alerta'; al.innerHTML = '<span class="rc-pulso-pino"></span>'; al.append('Estreito de Ormuz: ' + d.ormuz.valor.toLowerCase() + '. ' + d.ormuz.detalhe + '.'); el.append(al); }
 });

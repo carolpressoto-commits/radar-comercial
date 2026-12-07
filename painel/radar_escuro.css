@@ -211,3 +211,7 @@ html[data-tema="escuro"] .rc .rc-ci-passo.atual, html[data-tema="escuro"] .rc .r
 html[data-tema="escuro"] .rc .rc-ci-chip { background: rgba(127,167,255,.12); border-color: #2a3a57; color: #dbe5f3; } html[data-tema="escuro"] .rc .rc-ci-chip b { background: transparent; }
 html[data-tema="escuro"] .rc .rc-ci-var.up { color: #4ade80; } html[data-tema="escuro"] .rc .rc-ci-var.dn { color: #f87171; }
 html[data-tema="escuro"] .rc .rc-ci-setor.on { border-color: #7fa7ff; box-shadow: inset 3px 0 0 #7fa7ff; }
+html[data-tema="escuro"] .rc .rc-fr-ver { background: rgba(255,255,255,.04); } html[data-tema="escuro"] .rc .rc-fr-ver p, html[data-tema="escuro"] .rc .rc-fr-kv b, html[data-tema="escuro"] .rc .rc-fr-lista { color: #e6ebf2; }
+html[data-tema="escuro"] .rc .rc-fr-kv > div, html[data-tema="escuro"] .rc .rc-fr { border-color: #2a3a57; } html[data-tema="escuro"] .rc .rc-fr-selo { background: rgba(255,255,255,.08); color: #dbe5f3; }
+html[data-tema="escuro"] .rc .rc-fr-alta .rc-fr-selo, html[data-tema="escuro"] .rc .rc-pulso-tend.rc-fr-alta { color: #f87171; } html[data-tema="escuro"] .rc .rc-fr-queda .rc-fr-selo, html[data-tema="escuro"] .rc .rc-pulso-tend.rc-fr-queda { color: #4ade80; }
+html[data-tema="escuro"] .rc .rc-pulso-on { border-color: #7fa7ff; box-shadow: inset 0 -3px 0 #7fa7ff; } html[data-tema="escuro"] .rc .rc-fr-fechar:hover { background: rgba(255,255,255,.06); color: #e6ebf2; }
