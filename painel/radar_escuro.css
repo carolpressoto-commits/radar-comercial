@@ -195,8 +195,7 @@ html[data-tema="escuro"] .rc .rc-ct-tag { background: #10301f; color: #7ee2a8; }
 html[data-tema="escuro"] .rc .rc-ct-h h3 { color: #e6edf8; }
 html[data-tema="escuro"] .rc .rc-em-loc { background: #16223a; color: #dbe5f3; }
 
-html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-limpa { background: var(--rc-card); border: 1px solid #2a3a57; color: #dbe5f3; }
-html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-limpa:hover:not(:disabled) { background: rgba(255,255,255,.06); }
+html[data-tema="escuro"] .rc .rc-tabs .rc-limpa-glob { border-color: #2a3a57; color: #dbe5f3; }
+html[data-tema="escuro"] .rc .rc-tabs .rc-limpa-glob:hover:not(:disabled) { background: rgba(255,255,255,.06); }
 html[data-tema="escuro"] .rc .rc-l2-limpa-n { background: #7fa7ff; color: #0d121a; }
-html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-acoes .rc-l2-nova { box-shadow: none; }
-@media (max-width: 700px) { html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos .rc-l2-acoes { background: var(--rc-card); box-shadow: -10px 0 8px -2px var(--rc-card); } }
+@media (max-width: 700px) { html[data-tema="escuro"] .rc .rc-tabs .rc-limpa-glob { background: var(--rc-card); box-shadow: -10px 0 8px -2px var(--rc-card); } }

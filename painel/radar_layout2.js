@@ -94,7 +94,7 @@
       nova.innerHTML = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Buscar outra conta</span>';
       const irBusca = () => { const i = document.getElementById('rc-bg'); if (!i) return; window.scrollTo({ top: 0, behavior: 'smooth' }); i.value = ''; setTimeout(() => { i.focus(); }, 250); };
       nova.addEventListener('click', irBusca);
-      // limpar filtros: zera tudo que foi aplicado, mantendo a empresa e a unidade abertas
+      // limpar filtros (site inteiro): fica na barra principal de abas; zera tudo que foi aplicado em qualquer aba, mantendo a empresa e a unidade abertas
       const FIXOS = new Set(['em', 'em_b', 'pv', 'pv_u', 'vi', 'comp_a', 'comp_b']); // empresa, unidade e o par de cidades do Comparar (seleção, não filtro)
       const ativos = () => Object.entries(dash.params()).filter(([k, v]) => !FIXOS.has(k) && v != null && v !== '').map(([k]) => k);
       const limpa = el('button', 'rc-l2-limpa'); limpa.type = 'button';
@@ -103,7 +103,9 @@
       limpa.addEventListener('click', () => { const z = {}; ativos().forEach((k) => { z[k] = null; }); if (Object.keys(z).length) dash.setParams(z); atualiza(); });
       const setP = dash.setParams.bind(dash); dash.setParams = (o) => { const r = setP(o); setTimeout(atualiza, 0); return r; };
       atualiza();
-      const acoes = el('div', 'rc-l2-acoes'); acoes.append(limpa, nova); nav.append(acoes);
+      nav.append(nova);
+      const barTop = document.querySelector('.rc-tabs'); limpa.classList.add('rc-limpa-glob');
+      if (barTop) barTop.insertBefore(limpa, barTop.querySelector('.rc-tema-btn')); else nav.append(limpa);
       document.addEventListener('keydown', (e) => { if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return; e.preventDefault(); irBusca(); });
       // bloco da empresa: o cabeçalho com contatos vai para Contatos; pontos, ângulo, mercado e alertas ficam no Resumo
       const origR = window.rcEmRender;
