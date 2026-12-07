@@ -172,9 +172,12 @@ RUNTIME = r"""
 })();
 """
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from limpa_pf import limpa_bytes
+
 blocos = []
 for nome, arq, fmt in DADOS:
-    b = open(os.path.join(RAIZ, arq), 'rb').read()
+    b = limpa_bytes(arq, open(os.path.join(RAIZ, arq), 'rb').read())  # LGPD: nunca embute CPF nem contato de pessoa física
     z = base64.b64encode(gzip.compress(b, 9)).decode('ascii')
     blocos.append(f'<script type="application/x-radar-dados" data-nome="{nome}" data-formato="{fmt}">{z}</script>')
 
