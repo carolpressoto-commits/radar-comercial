@@ -11,7 +11,12 @@ o Comexstat registra só FOB e peso.
 Recorte de carga, para que o US$ por tonelada compare coisas parecidas:
   marítimo importação: capítulos de carga conteinerizada (os mesmos do estudo Ásia x Brasil);
   marítimo exportação: todos os capítulos menos os de granel (10, 12, 23, 25, 26, 27, 31);
-  aéreo: todos os capítulos.
+  aéreo importação: todos os capítulos; aéreo exportação: todos menos o 27 (combustível de bordo de aeronaves).
+
+Limpeza de via declarada errada (linha = país x URF x mês, só com 1 t ou mais):
+  importação aérea com frete abaixo de US$ 0,50 por kg sai (é carga de navio declarada como aérea);
+  importação marítima com frete acima de US$ 5 por kg sai (é carga aérea declarada como marítima);
+  países "Brasil" e "Não Definido" saem (provisão de bordo e registros sem país).
 
 Formato da saída (compacto):
   {"inicio": "2019-01", "ate": "AAAA-MM", "urfs": {codigo: nome}, "recorte": {...},
@@ -26,6 +31,14 @@ INICIO = 2019
 CAP_CONT = ['39', '40', '42', '48', '61', '62', '63', '64', '73', '82', '83', '84', '85', '90', '94', '95', '96']
 GRANEL = ['10', '12', '23', '25', '26', '27', '31']
 CAP_EXP = [f'{c:02d}' for c in range(1, 98) if c != 77 and f'{c:02d}' not in GRANEL]
+CAP_EXP_AER = [f'{c:02d}' for c in range(1, 98) if c not in (77, 27)]
+FORA = {'Brasil', 'Não Definido'}
+
+
+def descarta(fk, vk, frete, kg):
+    if fk != 'imp' or kg < 1000:
+        return False
+    return frete / kg < 0.5 if vk == 'aer' else frete / kg > 5
 VIAS = {'mar': '01', 'aer': '04'}
 FLUXOS = {'imp': 'import', 'exp': 'export'}
 
@@ -59,7 +72,7 @@ def main():
     out = sys.argv[1]
     ate = sys.argv[sys.argv.index('--ate') + 1] if '--ate' in sys.argv else get('/general/dates/updated')['data']['updated'][:7]
     Y, M = int(ate[:4]), int(ate[5:7])
-    urfs, S = {}, {}
+    urfs, S, LIMPA = {}, {}, {}
     for fk, flow in FLUXOS.items():
         for vk, via in VIAS.items():
             chave = fk + '|' + vk
@@ -67,6 +80,8 @@ def main():
             filtros = [{'filter': 'via', 'values': [via]}]
             if vk == 'mar':
                 filtros.append({'filter': 'chapter', 'values': CAP_CONT if fk == 'imp' else CAP_EXP})
+            elif fk == 'exp':
+                filtros.append({'filter': 'chapter', 'values': CAP_EXP_AER})
             metr = ['metricFOB', 'metricKG'] + (['metricFreight'] if fk == 'imp' else [])
             for y in range(INICIO, Y + 1):
                 fim = f'{y}-12' if y < Y else ate
@@ -78,6 +93,9 @@ def main():
                     i = (int(x['year']) - INICIO) * 12 + int(x['monthNumber']) - 1
                     kg, fob = round(float(x['metricKG'])), round(float(x['metricFOB']))
                     linha = [i, round(float(x['metricFreight'])), kg, fob] if fk == 'imp' else [i, kg, fob]
+                    if x['country'] in FORA or (fk == 'imp' and descarta(fk, vk, linha[1], kg)):
+                        lz = LIMPA.setdefault(chave, [0, 0]); lz[0] += 1; lz[1] += kg
+                        continue
                     D.setdefault(x['country'], {}).setdefault(cod, []).append(linha)
                 print(chave, y, len(L), flush=True)
                 time.sleep(4)
@@ -85,7 +103,8 @@ def main():
                 for lst in pais.values():
                     lst.sort()
     json.dump({'inicio': f'{INICIO}-01', 'ate': ate, 'urfs': urfs,
-               'recorte': {'mar_imp_capitulos': CAP_CONT, 'mar_exp_sem_capitulos': GRANEL, 'aer': 'todos os capítulos'},
+               'recorte': {'mar_imp_capitulos': CAP_CONT, 'mar_exp_sem_capitulos': GRANEL, 'aer_imp': 'todos os capítulos', 'aer_exp_sem_capitulos': ['27']},
+               'limpeza': {k: {'linhas': v[0], 'kg': v[1]} for k, v in LIMPA.items()},
                's': S}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('ok', out)
 
