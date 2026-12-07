@@ -1,0 +1,14 @@
+{"meses": {
+ "2026-12": [3400, 3700, 4050],
+ "2027-01": [2900, 3500, 4100],
+ "2027-02": [2400, 3000, 3700]
+},
+"nota": "US$ por TEU, SCFI Xangai x Santos. Dezembro parte de 4.036 em 4/12 com GRI de US$ 1.000 que não se sustentou em outubro e a Bertling vendo queda; janeiro tem reservas antes do Ano Novo Chinês (6/2/2027) e corte de viagens; fevereiro tem a parada chinesa e a sobreoferta de 2027 (Xeneta: spot global cerca de 30% abaixo do 3º tri de 2026).",
+"fontes": [
+ ["SCFI 4/12/2026 (Sina)", "https://k.sina.cn/article_5953190046_162d6789e06703ys8e.html"],
+ ["Hapag-Lloyd, GRI Extremo Oriente x América Latina", "https://www.hapag-lloyd.com/en/services-information/news/2026/11/shipping-from-far-east-to-latin-america--a-gri-is-coming-up.html"],
+ ["Efficienza, reajuste de dezembro", "https://efficienza.com.br/frete-asia-sobe-14-reajuste-dezembro/"],
+ ["Bertling, relatório de dezembro", "https://www.bertling.com/news-pool/market/ocean-freight-market-report-november-2026/"],
+ ["Comex do Brasil, Xangai x Santos", "https://comexdobrasil.com/frete-maritimo-recua-entre-xangai-e-santos-queda-chegou-a-49-desde-agosto-mas-mantem-importadores-em-alerta/"],
+ ["Source Alliance, Xeneta 2027", "https://sourcealliance.net/xeneta-forecasts-30-drop-in-container-spot-rates-in-2027/"]
+]}
