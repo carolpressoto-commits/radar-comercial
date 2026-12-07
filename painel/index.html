@@ -400,15 +400,20 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
           <option value="Industrial">Industrial</option>
           <option value="Hi tech">Hi tech</option>
           <option value="Farmacêutico">Farmacêutico</option>
+          <option value="Outros">Outros (químicos, metais, commodities)</option>
         </select>
       </div>
       <div class="rc-field">
+        <label for="al-uf">Estado</label>
+        <select id="al-uf" class="dash-select" data-draw="al_sel_uf" data-source="alertas_br"></select>
+      </div>
+      <div class="rc-field">
         <label for="al-cidade">Cidade</label>
-        <select id="al-cidade" class="dash-select" data-draw="al_sel_cidade" data-source="alertas"></select>
+        <select id="al-cidade" class="dash-select" data-draw="al_sel_cidade" data-source="alertas_br"></select>
       </div>
     </div>
-    <div class="rc-al-resumo" data-draw="al_resumo" data-source="alertas"></div>
-    <div class="rc-al-lista" data-draw="al_lista" data-source="alertas"></div>
+    <div class="rc-al-resumo" data-draw="al_resumo" data-source="alertas_br"></div>
+    <div class="rc-al-lista" data-draw="al_lista" data-source="alertas_br"></div>
     <details class="rc-notes">
       <summary>Como os alertas são calculados</summary>
       <ul>
@@ -417,8 +422,8 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
         <li>Aceleração: cidade e setor cujos últimos três meses cresceram mais de 30% contra os mesmos meses de 2025, com pelo menos US$ 1 mi nos três meses.</li>
         <li>Nova origem: país sem registro em 2025 para aquela cidade e SH4 que passou de US$ 500 mil em 2026.</li>
         <li>Queda: cidade e SH4 com baixa de 30% ou mais no ano, com pelo menos US$ 1 mi em 2025.</li>
-        <li>Até 40 alertas por tipo, dos maiores para os menores.</li>
-        <li>O motivo provável cruza a fatia da cidade na importação do estado com aberturas, encerramentos e mudanças de empresas do setor no cadastro da Receita. É uma pista para confirmar na conversa, não uma certeza.</li>
+        <li>Brasil inteiro, todos os produtos. Até 80 sinais por tipo, dos maiores para os menores.</li>
+        <li>O motivo provável cruza a fatia da cidade na importação do estado com aberturas recentes de empresas de médio e grande porte do setor na cidade (cadastro da Receita). É uma pista para confirmar na conversa, não uma certeza.</li>
         <li>O município é o domicílio fiscal do importador. Uma alta pode ser mudança de endereço fiscal ou de filial, e não carga nova de fato: confirme antes de abordar.</li>
       </ul>
     </details>
@@ -801,7 +806,7 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
       </section>
       <section class="rc-block rc-an-sec" id="geo-portas-bloco">
         <h2>Pontos de entrada</h2>
-        <p class="rc-hint">Modal e URF de desembaraço das importadoras de SP · base estadual</p>
+        <p class="rc-hint" data-draw="geo_portas_rec" data-source="geo_logistica">Modal e URF de desembaraço da importação</p>
         <div data-draw="geo_portas" data-source="geo_logistica"></div>
       </section>
     </div>
@@ -1224,16 +1229,16 @@ rcAbrir(location.hash && document.getElementById(location.hash.slice(1)) ? locat
 window.rcHojeCard = (titulo, texto, extra) => { const c = document.createElement('div'); c.className = 'rc-hj-card'; const h = document.createElement('b'); h.textContent = titulo; const p = document.createElement('p'); p.textContent = texto; c.append(h, p); if (extra) c.append(extra); return c; };
 dash.draw('hj_ops', (el) => {
   el.replaceChildren();
-  const A = dash.data('alertas'); if (A.status !== 'ok') return;
-  const top = A.data.filter((a) => a.tipo !== 'QUEDA').map((a) => ({ ...a, ganho: (+a.fob_atual || 0) - (+a.fob_anterior || 0) })).sort((x, y) => y.ganho - x.ganho).filter((a, i, l) => l.findIndex((b) => b.cidade === a.cidade && b.setor === a.setor) === i).slice(0, 5);
+  const A = dash.data('alertas_br'); if (A.status !== 'ok') return;
+  const top = A.data.filter((a) => a.tipo !== 'QUEDA').map((a) => ({ ...a, ganho: (+a.fob_atual || 0) - (+a.fob_anterior || 0) })).sort((x, y) => y.ganho - x.ganho).filter((a, i, l) => l.findIndex((b) => String(b.ibge) === String(a.ibge) && b.setor === a.setor) === i).slice(0, 5);
   top.forEach((a, i) => {
-    const c = document.createElement('div'); c.className = 'rc-hj-op'; c.dataset.source = 'alertas';
+    const c = document.createElement('div'); c.className = 'rc-hj-op'; c.dataset.source = 'alertas_br';
     const n = document.createElement('span'); n.className = 'rc-hj-n'; n.textContent = String(i + 1);
     const corpo = document.createElement('div'); corpo.className = 'rc-hj-corpo';
     const t = document.createElement('p'); t.className = 'rc-hj-t'; t.textContent = a.texto;
     const m = document.createElement('p'); m.className = 'rc-pv-sub'; m.textContent = (RC_AL_TIPOS[a.tipo] || a.tipo) + ' · ' + a.setor + ' · ganho de ' + rcUSD(a.ganho) + ' sobre 2025';
     const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-btn'; b.textContent = 'Ver empresas →';
-    b.addEventListener('click', () => { dash.setParams({ cidade: a.cidade, setor: a.setor, regiao: null, fluxo: null, pais: null }); rcAbrir('importacoes'); if (window.rcSub) rcSub('empresas'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    b.addEventListener('click', () => { rcCiAbrir(a.ibge, { setor: a.setor, fluxo: null, pais: null, sh4: null }); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     corpo.append(t, m, b); c.append(n, corpo); el.append(c);
   });
   const mais = document.createElement('button'); mais.type = 'button'; mais.className = 'rc-btn rc-hj-mais'; mais.textContent = 'Ver todos os sinais →'; mais.addEventListener('click', () => { rcAbrir('alertas'); window.scrollTo({ top: 0, behavior: 'smooth' }); }); el.append(mais);
@@ -2186,29 +2191,39 @@ dash.onData(() => {
   document.querySelectorAll('#tend-nota-pais').forEach((n) => { n.hidden = !(p.pais && (p.fluxo || 'imp') === 'imp'); });
 });
 
-window.rcAl = { tipo: '', setor: '', cidade: '', limite: 24 };
+window.rcAl = { tipo: '', setor: '', cidade: '', uf: '', limite: 24 };
 window.RC_AL_TIPOS = { 'CRESCIMENTO': 'Crescimento', 'CARGA NOVA': 'Carga nova', 'ACELERAÇÃO': 'Aceleração', 'NOVA ORIGEM': 'Nova origem', 'QUEDA': 'Queda' };
 window.rcAlPais = (r) => { const pp = dash.params().pais; return !pp || r.pais === pp; };
-window.rcAlFiltro = (rows) => rows.filter((r) => (!rcAl.tipo || r.tipo === rcAl.tipo) && (!rcAl.setor || r.setor === rcAl.setor) && (!rcAl.cidade || r.cidade === rcAl.cidade) && rcAlPais(r));
-const rcAlRedesenha = () => { rcAl.limite = 50; ['al_resumo', 'al_lista', 'al_sel_cidade'].forEach((d) => dash.draw(d)); };
+window.rcAlFiltro = (rows) => rows.filter((r) => (!rcAl.tipo || r.tipo === rcAl.tipo) && (!rcAl.setor || r.setor === rcAl.setor) && (!rcAl.uf || r.uf === rcAl.uf) && (!rcAl.cidade || String(r.ibge) === rcAl.cidade) && rcAlPais(r));
+const rcAlRedesenha = () => { rcAl.limite = 50; ['al_resumo', 'al_lista', 'al_sel_cidade', 'al_sel_uf'].forEach((d) => dash.draw(d)); };
 document.querySelectorAll('#al-tipo').forEach((s) => s.addEventListener('change', () => { rcAl.tipo = s.value; rcAlRedesenha(); }));
 document.querySelectorAll('#al-setor').forEach((s) => s.addEventListener('change', () => { rcAl.setor = s.value; rcAlRedesenha(); }));
 
-dash.draw('al_sel_cidade', (sel) => {
-  const g = dash.data('alertas');
+dash.draw('al_sel_uf', (sel) => {
+  const g = dash.data('alertas_br');
   const rows = g.status === 'ok' && Array.isArray(g.data) ? g.data.filter((r) => (!rcAl.tipo || r.tipo === rcAl.tipo) && (!rcAl.setor || r.setor === rcAl.setor) && rcAlPais(r)) : [];
-  const cs = [...new Set(rows.map((r) => r.cidade))].sort((a, b) => a.localeCompare(b, 'pt'));
-  if (rcAl.cidade && !cs.includes(rcAl.cidade)) cs.unshift(rcAl.cidade);
-  sel.replaceChildren(new Option('Todas as cidades', ''), ...cs.map((c) => new Option(c, c)));
+  const n = new Map(); rows.forEach((r) => n.set(r.uf, (n.get(r.uf) || 0) + 1));
+  const ufs = [...n.keys()].sort(); if (rcAl.uf && !n.has(rcAl.uf)) ufs.unshift(rcAl.uf);
+  sel.replaceChildren(new Option('Brasil inteiro', ''), ...ufs.map((u) => new Option(u + ' · ' + (n.get(u) || 0), u)));
+  sel.value = rcAl.uf;
+  sel.onchange = () => { rcAl.uf = sel.value; rcAl.cidade = ''; rcAlRedesenha(); };
+});
+dash.draw('al_sel_cidade', (sel) => {
+  const g = dash.data('alertas_br');
+  const rows = g.status === 'ok' && Array.isArray(g.data) ? g.data.filter((r) => (!rcAl.tipo || r.tipo === rcAl.tipo) && (!rcAl.setor || r.setor === rcAl.setor) && (!rcAl.uf || r.uf === rcAl.uf) && rcAlPais(r)) : [];
+  const nm = new Map(); rows.forEach((r) => nm.set(String(r.ibge), r.cidade + ' · ' + r.uf));
+  const cs = [...nm.entries()].sort((a, b) => a[1].localeCompare(b[1], 'pt'));
+  if (rcAl.cidade && !nm.has(rcAl.cidade)) cs.unshift([rcAl.cidade, rcAl.cidade]);
+  sel.replaceChildren(new Option('Todas as cidades', ''), ...cs.map(([c, t]) => new Option(t, c)));
   sel.value = rcAl.cidade;
   sel.onchange = () => { rcAl.cidade = sel.value; rcAl.limite = 50; dash.draw('al_resumo'); dash.draw('al_lista'); };
 });
 
 dash.draw('al_resumo', (el) => {
-  const g = dash.data('alertas');
+  const g = dash.data('alertas_br');
   el.replaceChildren();
   if (g.status !== 'ok' || !Array.isArray(g.data)) return;
-  const base = g.data.filter((r) => (!rcAl.setor || r.setor === rcAl.setor) && (!rcAl.cidade || r.cidade === rcAl.cidade) && rcAlPais(r));
+  const base = g.data.filter((r) => (!rcAl.setor || r.setor === rcAl.setor) && (!rcAl.uf || r.uf === rcAl.uf) && (!rcAl.cidade || String(r.ibge) === rcAl.cidade) && rcAlPais(r));
   const tot = document.createElement('button'); tot.type = 'button'; tot.className = 'rc-chip rc-al-chip' + (rcAl.tipo ? '' : ' rc-al-on');
   tot.textContent = 'Todos · ' + base.length; tot.addEventListener('click', () => { rcAl.tipo = ''; document.querySelectorAll('#al-tipo').forEach((s) => { s.value = ''; }); rcAlRedesenha(); });
   el.append(tot);
@@ -2223,7 +2238,7 @@ dash.draw('al_resumo', (el) => {
 });
 
 dash.draw('al_lista', (el) => {
-  const g = dash.data('alertas');
+  const g = dash.data('alertas_br');
   el.replaceChildren();
   if (g.status === 'error') { rcFail(el, 'Não foi possível carregar os alertas.'); return; }
   if (g.status !== 'ok' || !Array.isArray(g.data)) { el.textContent = 'Carregando alertas…'; return; }
@@ -2246,10 +2261,9 @@ dash.draw('al_lista', (el) => {
     const meta = document.createElement('p'); meta.className = 'rc-card-sub';
     const v = r.variacao_pct === '' || r.variacao_pct == null ? null : +r.variacao_pct / 100;
     meta.textContent = [r.setor, r.sh4 ? 'SH4 ' + r.sh4 : null, r.pais || null, v != null && isFinite(v) ? rcPct(v) + ' sobre o ano anterior' : (+r.fob_anterior === 0 ? 'sem registro no ano anterior' : null)].filter(Boolean).join(' · ');
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-btn rc-link'; b.textContent = 'Ver mercado';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-btn rc-link'; b.textContent = 'Ver a cidade';
     b.addEventListener('click', () => {
-      dash.setParams({ cidade: r.cidade, setor: r.setor, regiao: null, fluxo: null, pais: r.tipo === 'NOVA ORIGEM' && r.pais ? r.pais : null });
-      rcAbrir('importacoes');
+      rcCiAbrir(r.ibge, { setor: r.setor, fluxo: null, sh4: null, pais: r.tipo === 'NOVA ORIGEM' && r.pais ? r.pais : null });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     card.append(top, tx, ...extra, meta, b); el.append(card);

@@ -1,5 +1,5 @@
 /* Radar Comercial · Comparador de rotas
-   Compara no mapa o tamanho de rotas país x Brasil (ou x SP) por peso ou valor, modal e produto,
+   Compara no mapa o tamanho de rotas país x Brasil (ou x um estado) por peso ou valor, modal e produto,
    para mostrar com dado se uma rota tem volume que justifique prospecção. Fonte: Comexstat por país, via e capítulo SH2. */
 window.RT_CORES = ['#2563eb', '#e8590c', '#0f9d58', '#9333ea'];
 window.RT_GRANEL = new Set(['10', '12', '15', '17', '23', '25', '26', '27', '31']);
@@ -10,16 +10,19 @@ window.rtSel = () => String(dash.params().rt_sel || '').split('|').filter(Boolea
 window.rtToggle = (pais) => { const s = rtSel(); const i = s.indexOf(pais); if (i >= 0) s.splice(i, 1); else { if (s.length >= 4) s.shift(); s.push(pais); } dash.setParams({ rt_sel: s.length ? s.join('|') : null }); };
 
 dash.calc('rt_base', {
-  title: 'Tamanho de cada rota (país x Brasil ou SP)',
-  description: 'Soma por país no recorte de fluxo, destino (Brasil ou empresas de SP), modal, produto (capítulo SH2) e métrica (peso ou FOB), jan a out 2026 contra o mesmo período de 2025, com posição no ranking e participação no total. Sem produto escolhido, granéis (caps. 10, 12, 15, 17, 23, 25, 26, 27, 31) ficam fora, a menos que sejam incluídos.',
-  inputs: ['rotas'],
-  fn: (rotas) => {
+  title: 'Tamanho de cada rota (país x Brasil ou estado)',
+  description: 'Soma por país no recorte de fluxo, destino (Brasil ou um estado: importação pelo domicílio do importador, exportação pelo estado produtor), modal, produto (capítulo SH2) e métrica (peso ou FOB), jan a out 2026 contra o mesmo período de 2025, com posição no ranking e participação no total. Sem produto escolhido, granéis (caps. 10, 12, 15, 17, 23, 25, 26, 27, 31) ficam fora, a menos que sejam incluídos.',
+  inputs: ['rotas', 'rotas_uf'],
+  fn: (rotas, ruf) => {
     const p = dash.params();
     const fl = p.rt_fluxo || 'imp', de = p.rt_dest || 'BR', via = p.rt_via || '', cap = p.rt_cap || '', met = p.rt_met || 'kg', gr = p.rt_granel === '1';
     const a = 'fob_2026', b = 'fob_2025', ka = 'kg_2026', kb = 'kg_2025';
     const m = new Map();
-    rotas.forEach((r) => {
-      if (r.fluxo !== fl || r.dest !== de || (via && r.via !== via) || RT_FORA.test(r.pais)) return;
+    // Brasil: base por país do Brasil inteiro; estado: base por estado (importação pelo domicílio do importador, exportação pelo estado produtor)
+    const viaU = RT_VIA_UF[via] || '';
+    (de === 'BR' ? rotas : ruf).forEach((r) => {
+      if (de === 'BR' ? (r.fluxo !== fl || r.dest !== 'BR' || (via && r.via !== via)) : (r.fluxo !== fl || r.uf !== de || (via && r.via !== viaU))) return;
+      if (RT_FORA.test(r.pais)) return;
       const c = String(r.cap).padStart(2, '0');
       if (cap ? c !== cap : (!gr && RT_GRANEL.has(c))) return;
       const o = m.get(r.pais) || { pais: r.pais, fob: 0, fob_ant: 0, kg: 0, kg_ant: 0 };
@@ -38,7 +41,7 @@ const rtSeg = (rotulo, chave, opcoes, atual, padrao) => {
 };
 const rtRecorte = (p, caps) => {
   const fl = (p.rt_fluxo || 'imp') === 'imp' ? 'Importação' : 'Exportação';
-  const de = (p.rt_dest || 'BR') === 'BR' ? 'do Brasil' : 'das empresas de SP';
+  const de = (p.rt_dest || 'BR') === 'BR' ? 'do Brasil' : 'de ' + (RT_UF[p.rt_dest] || p.rt_dest);
   const via = p.rt_via ? ', ' + (RC_VIA[p.rt_via] || p.rt_via).toLowerCase() : ', todos os modais';
   const prod = p.rt_cap ? ', capítulo ' + p.rt_cap + ' (' + rtCapNome(caps, p.rt_cap) + ')' : (p.rt_granel === '1' ? ', com granéis' : ', sem granéis');
   return fl + ' ' + de + via + prod + ', ' + (caps && caps.periodo ? caps.periodo.replace(/ e (\d{4})$/, '') : 'jan a out de 2026');
@@ -178,7 +181,13 @@ dash.draw('rt_comparar', (el) => {
   const ctl = document.createElement('div'); ctl.className = 'rc-rt-ctl';
   ctl.append(rtSeg('Ver por', 'rt_visao', [['pais', 'País'], ['uf', 'Estado']], visao, 'pais'),
     rtSeg('Fluxo', 'rt_fluxo', [['imp', 'Importação'], ['exp', 'Exportação']], p.rt_fluxo || 'imp', 'imp'));
-  if (visao === 'pais') ctl.append(rtSeg('Destino', 'rt_dest', [['BR', 'Brasil'], ['SP', 'Empresas de SP']], p.rt_dest || 'BR', 'BR'));
+  if (visao === 'pais') {
+    const le = document.createElement('label'); le.className = 'rc-rt-lab'; le.append('Estado: ');
+    const se = document.createElement('select'); se.className = 'dash-select'; se.setAttribute('aria-label', 'Estado');
+    se.append(new Option('Brasil inteiro', 'BR')); Object.keys(RT_UF).sort((x, y) => RT_UF[x].localeCompare(RT_UF[y], 'pt')).forEach((u) => se.append(new Option(RT_UF[u], u)));
+    se.value = p.rt_dest || 'BR'; se.addEventListener('change', () => dash.setParams({ rt_dest: se.value === 'BR' ? null : se.value }));
+    le.append(se); ctl.append(le);
+  }
   ctl.append(
     rtSeg('Modal', 'rt_via', [['', 'Todos'], ['MARITIMA', 'Marítimo'], ['AEREA', 'Aéreo'], ['RODOVIARIA', 'Rodoviário']], p.rt_via || '', ''),
     rtSeg('Medida', 'rt_met', [['kg', 'Peso (t)'], ['fob', 'Valor (US$)']], met, 'kg'));
@@ -244,7 +253,7 @@ dash.draw('rt_comparar', (el) => {
   svg.append('g').selectAll('text').data(rows.filter((r) => (r.rank <= 5 || sel.includes(r.pais)) && geo.has(r.pais))).join('text')
     .attr('x', (r) => geo.get(r.pais).x).attr('y', (r) => geo.get(r.pais).y - Math.max(4, rr(r.valor)) - 4).attr('text-anchor', 'middle').attr('class', (r) => 'rc-rt-rot' + (sel.includes(r.pais) ? ' rc-rt-rot-sel' : '')).text((r) => r.pais);
   svg.append('circle').attr('cx', br.x).attr('cy', br.y).attr('r', 5).attr('class', 'rc-rt-br');
-  svg.append('text').attr('x', br.x + 8).attr('y', br.y + 4).attr('class', 'rc-rt-rot rc-rt-rot-sel').text((p.rt_dest || 'BR') === 'BR' ? 'Brasil' : 'SP');
+  svg.append('text').attr('x', br.x + 8).attr('y', br.y + 4).attr('class', 'rc-rt-rot rc-rt-rot-sel').text((p.rt_dest || 'BR') === 'BR' ? 'Brasil' : (RT_UF[p.rt_dest] || p.rt_dest));
   }
   // legenda do mapa removida
 

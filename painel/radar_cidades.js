@@ -65,6 +65,12 @@
     return BASE;
   };
   window.rcCiIbge = (nome, uf) => (BASE ? BASE.NOME.get(rcNorm(nome) + '|' + uf) || null : null);
+  // abre Mercado > Cidades já numa cidade (código IBGE), com filtros extras opcionais
+  window.rcCiAbrir = (ibge, extra) => {
+    const c = String(ibge || ''); const m = BASE && BASE.M.get(c);
+    dash.setParams(Object.assign({ ci_modo: null, geo_rg: m ? m.rg : null, geo_uf: m ? m.uf : null, geo_ri: m ? m.ri : null, geo_cid: c || null }, extra || {}));
+    rcAbrir('cidades');
+  };
 
   // recorte geográfico a partir dos parâmetros
   const recorte = (p, B) => {

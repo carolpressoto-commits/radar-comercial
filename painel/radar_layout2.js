@@ -38,10 +38,9 @@
     const nav0 = document.getElementById('rc-grupo-nav');
     if (bar && nav0 && !document.getElementById('rc-topo-nav')) {
       const topo = el('div', 'rc-topo-nav'); topo.id = 'rc-topo-nav';
-      // o menu fica sempre em primeiro, acima do cabeçalho, para ocupar o mesmo lugar em todas as abas
-      const cab = document.querySelector('.rc-head');
-      const ancora = (cab && cab.parentNode === bar.parentNode) ? cab : bar;
-      bar.parentNode.insertBefore(topo, ancora); topo.append(bar, nav0);
+      bar.parentNode.insertBefore(topo, bar); topo.append(bar, nav0);
+      // menu sempre no mesmo lugar em todas as abas: primeiro elemento da página, acima do cabeçalho
+      const hd = document.querySelector('.rc-head'); if (hd && hd.parentNode) hd.parentNode.insertBefore(topo, hd);
       const medir = () => document.documentElement.style.setProperty('--rc-topo-h', topo.offsetHeight + 'px');
       if (window.ResizeObserver) new ResizeObserver(medir).observe(topo); medir();
     }

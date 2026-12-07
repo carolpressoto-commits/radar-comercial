@@ -120,7 +120,7 @@ dash.calc('com_scores', {
   inputs: ['com_base'],
   fn: (base) => {
     const p = dash.params(); const o = 'total'; // ranking sempre pela nota geral
-    const uf = p.com_uf || 'SP', cid = p.com_cid ? rcNorm(p.com_cid) : '';
+    const uf = p.com_uf || 'BR', cid = p.com_cid ? rcNorm(p.com_cid) : '';
     return base.filter((x) => (uf === 'BR' || x.uf === uf) && (!cid || (rcNorm(x.cid) === cid && (!p.com_uf_c || x.uf === p.com_uf_c))) && (!p.setor || x.setor === p.setor) && (uf !== 'SP' || (p.cidade ? x.cidade === p.cidade : (!p.regiao || x.regiao === p.regiao))) && rcOrigOk(x.capital_origem))
       .sort((a, b) => b[o] - a[o] || b.total - a.total || b.capital - a.capital).slice(0, 50);
   }
@@ -160,11 +160,11 @@ dash.draw('com_controles', (el) => {
   const mc = dash.data('macro_cidades'); const cids = mc.status === 'ok' ? mc.data : [];
   const campo = (rot, ctl) => { const l = document.createElement('label'); l.className = 'rc-com-campo'; const s = document.createElement('span'); s.textContent = rot; l.append(s, ctl); return l; };
   // onde estão as empresas
-  const uf = p.com_uf || 'SP';
+  const uf = p.com_uf || 'BR';
   const sUf = document.createElement('select'); sUf.className = 'dash-select';
   sUf.append(new Option('Brasil inteiro', 'BR'));
-  [...new Set(cids.map((c) => c.uf))].sort().forEach((u) => sUf.append(new Option(u === 'SP' ? 'SP (padrão)' : u, u)));
-  sUf.value = uf; sUf.addEventListener('change', () => dash.setParams({ com_uf: sUf.value === 'SP' ? null : sUf.value, com_cid: null, cidade: null, regiao: null }));
+  [...new Set(cids.map((c) => c.uf))].sort().forEach((u) => sUf.append(new Option(u, u)));
+  sUf.value = uf; sUf.addEventListener('change', () => dash.setParams({ com_uf: sUf.value === 'BR' ? null : sUf.value, com_cid: null, cidade: null, regiao: null }));
   const dl = document.createElement('datalist'); dl.id = 'rc-com-cids';
   cids.filter((c) => uf === 'BR' || c.uf === uf).sort((a, b) => String(a.cidade).localeCompare(String(b.cidade), 'pt')).forEach((c) => { const o = document.createElement('option'); o.value = uf === 'BR' ? c.cidade + '/' + c.uf : c.cidade; dl.append(o); });
   const iCid = document.createElement('input'); iCid.type = 'search'; iCid.className = 'rc-input'; iCid.setAttribute('list', 'rc-com-cids'); iCid.placeholder = 'Todas as cidades'; iCid.value = p.com_cid ? (uf === 'BR' && p.com_uf_c ? p.com_cid + '/' + p.com_uf_c : p.com_cid) : '';
@@ -180,7 +180,11 @@ dash.draw('com_controles', (el) => {
   limpar.addEventListener('click', () => dash.setParams({ com_ord: null, orig: null, com_uf: null, com_cid: null, com_uf_c: null, base: null, setor: null, regiao: null, cidade: null, pais: null, sh4: null }));
   const lin2 = document.createElement('div'); lin2.className = 'rc-com-ctrl rc-com-ctrl2';
   void iBase; void dlB;
-  lin2.append(campo('Empresas em', sUf), campo('Cidade', iCid), limpar, dl);
+  const sSet = document.createElement('select'); sSet.className = 'dash-select'; sSet.append(new Option('Todos os setores', ''));
+  ['Automotivo', 'Consumo', 'Farmacêutico', 'Hi tech', 'Industrial', 'Outros'].forEach((x) => sSet.append(new Option(x, x)));
+  sSet.value = p.setor || ''; sSet.addEventListener('change', () => dash.setParams({ setor: sSet.value || null }));
+  void limpar; // "Remover filtros" agora é o botão global, na barra de abas
+  lin2.append(campo('Empresas em', sUf), campo('Cidade', iCid), campo('Setor', sSet), dl);
   void bar; lin.append(rcOrigSeg()); el.append(lin, lin2);
 });
 
