@@ -61,40 +61,75 @@ RUNTIME = r"""
   const PADRAO = { comp_a: 'Campinas', comp_b: 'Sorocaba' };
   const P = Object.assign({}, PADRAO);
   const calcs = {}, draws = {}, cbs = [], D = {};
-  let pronto = false, falha = null, memo = {}, agendado = null; const estados = new WeakMap();
+  let pronto = false, falha = null, memo = {}, agendado = null, limpar = true; const estados = new WeakMap();
+  /* Carregamento sob demanda: cada base só é descompactada e lida quando uma parte visível do painel pede por ela */
+  const brutos = {}, carregando = {}, erros = {};
+  let pendentes = 0;
+  window.__rcParsed = new Set();
   /* Carteira no arquivo: fica no navegador (localStorage); no artefato fica na conta de quem salvou */
   const CK = 'radar_carteira';
   const lerCart = () => { try { const o = JSON.parse(localStorage.getItem(CK) || '{}'); return Object.entries(o).map(([id, v]) => ({ id, ...v })); } catch (e) { return []; } };
   D.carteira = lerCart();
-  if (!window.claude) window.claude = { use: async (n) => n === 'user' ? { id: async () => 'local' } : n === 'db' ? { doc: (path) => { const id = path.split('/').pop(); const mexe = (fn) => { const o = JSON.parse(localStorage.getItem(CK) || '{}'); fn(o); localStorage.setItem(CK, JSON.stringify(o)); D.carteira = lerCart(); agenda(); }; return { set: async (d) => mexe((o) => { o[id] = d; }), delete: async () => mexe((o) => { delete o[id]; }) }; } } : null };
+  if (!window.claude) window.claude = { use: async (n) => n === 'user' ? { id: async () => 'local' } : n === 'db' ? { doc: (path) => { const id = path.split('/').pop(); const mexe = (fn) => { const o = JSON.parse(localStorage.getItem(CK) || '{}'); fn(o); localStorage.setItem(CK, JSON.stringify(o)); D.carteira = lerCart(); agenda(true); }; return { set: async (d) => mexe((o) => { o[id] = d; }), delete: async () => mexe((o) => { delete o[id]; }) }; } } : null };
+  const AGUARDA = { status: 'loading' };
+  function aviso() {
+    const a = document.getElementById('rc-carregando'); if (!a) return;
+    if (falha) { a.hidden = false; a.textContent = 'Não foi possível abrir os dados: ' + falha.message; return; }
+    a.hidden = pendentes === 0;
+  }
+  function pede(n) {
+    if (carregando[n]) return;
+    const s = brutos[n];
+    pendentes++; aviso();
+    carregando[n] = carregaUm(s).then((v) => { D[n] = v; window.__rcParsed.add(n); })
+      .catch((e) => { console.error('dados', n, e); erros[n] = e; falha = falha || e; })
+      .finally(() => { pendentes--; aviso(); agenda(false); });
+  }
   function data(n) {
     if (D[n] !== undefined) return { status: 'ok', data: D[n] };
+    if (brutos[n]) { if (erros[n]) return { status: 'error', error: String(erros[n]) }; pede(n); return AGUARDA; }
     if (calcs[n]) {
-      if (!pronto) return { status: falha ? 'error' : 'loading' };
+      if (!pronto) return AGUARDA;
       if (!(n in memo)) {
-        try {
-          const c = calcs[n];
-          const args = (c.inputs || []).map((i) => { const r = data(i); if (r.status !== 'ok') throw new Error('entrada ' + i + ' indisponível'); return r.data; });
-          memo[n] = { status: 'ok', data: c.fn(...args) };
-        } catch (e) { console.error('calc', n, e); memo[n] = { status: 'error', error: String(e) }; }
+        const c = calcs[n];
+        const args = []; let espera = false, erro = null;
+        for (const i of (c.inputs || [])) { const r = data(i); if (r.status === 'ok') args.push(r.data); else if (r.status === 'loading') espera = true; else erro = erro || i; }
+        if (erro) { memo[n] = { status: 'error', error: 'entrada ' + erro + ' indisponível' }; }
+        else if (espera) return AGUARDA;
+        else {
+          try { memo[n] = { status: 'ok', data: c.fn(...args) }; }
+          catch (e) { console.error('calc', n, e); memo[n] = { status: 'error', error: String(e) }; }
+        }
       }
       return memo[n];
     }
     return { status: pronto ? 'error' : 'loading' };
   }
-  function desenha(n) {
+  /* Só desenha o que está na aba aberta; o resto é desenhado quando a aba for aberta */
+  const oculto = (el) => { const p = el.closest('.rc-panel'); return !!(p && p.hidden); };
+  /* Os cálculos só são refeitos quando os filtros mudam; a chegada de uma base apenas redesenha a aba aberta */
+  function desenha(n, forca) {
     const f = draws[n]; if (!f) return;
-    document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => { try {
-      if (typeof f === 'function') return f(el);
-      if (!estados.has(el)) { el.replaceChildren(); estados.set(el, f.mount ? f.mount(el) : undefined); }
-      if (f.update) f.update(el, estados.get(el));
-    } catch (e) { console.error('draw', n, e); } });
+    document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => {
+      if (!forca && oculto(el)) return;
+      try {
+        if (typeof f === 'function') f(el);
+        else {
+          if (!estados.has(el)) { el.replaceChildren(); estados.set(el, f.mount ? f.mount(el) : undefined); }
+          if (f.update) f.update(el, estados.get(el));
+        }
+      } catch (e) { console.error('draw', n, e); }
+    });
   }
-  function render() { memo = {}; Object.keys(draws).forEach(desenha); cbs.forEach((f) => { try { f(); } catch (e) { console.error(e); } }); }
-  function agenda() { if (agendado) return; agendado = requestAnimationFrame(() => { agendado = null; render(); }); }
+  function render() {
+    if (limpar) { memo = {}; limpar = false; }
+    Object.keys(draws).forEach((n) => desenha(n));
+    cbs.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+  }
+  function agenda(limpa) { if (limpa !== false) limpar = true; if (agendado) return; agendado = requestAnimationFrame(() => { agendado = null; render(); }); }
   window.dash = {
     calc: (n, c) => { calcs[n] = c; },
-    draw: (n, f) => { if (f) draws[n] = f; else { if (!pronto) return; desenha(n); } },
+    draw: (n, f) => { if (f) draws[n] = f; else { if (!pronto) return; desenha(n, true); } },
     data,
     params: () => Object.assign({}, P),
     setParams: (o) => { for (const k in o) { if (o[k] == null || o[k] === '') delete P[k]; else P[k] = o[k]; } agenda(); },
@@ -103,25 +138,36 @@ RUNTIME = r"""
     colors: ['#1e4f8a', '#d9774b', '#5b6b9a', '#b5884a'],
     setLink: (id) => { try { history.replaceState(null, '', '#' + id); } catch (e) {} },
   };
-  async function abre(b64) {
-    const bin = atob(b64); const u = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    if (typeof DecompressionStream === 'undefined') throw new Error('Este navegador não descompacta os dados. Abra no Chrome, Edge, Firefox ou Safari atualizado.');
-    return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  async function bytes(b64) {
+    if (typeof Uint8Array.fromBase64 === 'function') return Uint8Array.fromBase64(b64);
+    try { return new Uint8Array(await (await fetch('data:application/octet-stream;base64,' + b64)).arrayBuffer()); }
+    catch (e) { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
   }
-  async function carrega() {
-    const nos = [...document.querySelectorAll('script[type="application/x-radar-dados"]')];
-    await Promise.all(nos.map(async (s) => {
-      const t = await abre(s.textContent.trim());
-      const f = s.dataset.formato;
-      D[s.dataset.nome] = f === 'json' ? JSON.parse(t) : f === 'tsv' ? d3.tsvParse(t) : d3.csvParse(t);
-    }));
+  async function carregaUm(s) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('Este navegador não descompacta os dados. Abra no Chrome, Edge, Firefox ou Safari atualizado.');
+    const b64 = s.textContent.trim(); const f = s.dataset.formato;
+    s.textContent = ''; /* libera a cópia em texto */
+    const u = await bytes(b64);
+    const t = await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    await new Promise((r) => setTimeout(r, 0)); /* devolve a vez à tela antes de ler a tabela */
+    return f === 'json' ? JSON.parse(t) : f === 'tsv' ? d3.tsvParse(t) : d3.csvParse(t);
   }
   document.addEventListener('DOMContentLoaded', () => {
-    render();
-    const aviso = document.getElementById('rc-carregando');
-    carrega().then(() => { pronto = true; if (aviso) aviso.hidden = true; render(); })
-      .catch((e) => { falha = e; pronto = true; if (aviso) aviso.textContent = 'Não foi possível abrir os dados: ' + e.message; render(); });
+    document.querySelectorAll('script[type="application/x-radar-dados"]').forEach((s) => { brutos[s.dataset.nome] = s; });
+    pronto = true;
+    /* quando uma aba aparece, desenha o que ficou pendente nela */
+    const mo = new MutationObserver((ms) => { if (ms.some((m) => m.target.classList && m.target.classList.contains('rc-panel') && !m.target.hidden)) { agenda(false); setTimeout(() => agenda(false), 60); } });
+    mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    render(); aviso();
+    /* depois que a primeira tela está pronta, lê as demais bases em segundo plano, das menores para as maiores, para as outras abas abrirem na hora */
+    const ocioso = window.requestIdleCallback || ((f) => setTimeout(() => f({ timeRemaining: () => 50 }), 200));
+    const fila = () => Object.keys(brutos).filter((n) => !carregando[n]).sort((x, y) => brutos[x].textContent.length - brutos[y].textContent.length);
+    const proximo = () => ocioso(() => {
+      if (pendentes > 0) return setTimeout(proximo, 300);
+      const n = fila()[0]; if (!n) return;
+      pede(n); carregando[n].then(() => setTimeout(proximo, 50));
+    }, { timeout: 3000 });
+    setTimeout(proximo, 800);
   });
 })();
 """
@@ -148,7 +194,7 @@ html = f"""<!DOCTYPE html>
 <body>
 <div id="rc-carregando">Carregando dados do Comexstat e da Receita…</div>
 {pagina}
-</body>
+{open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'acabamento.html'), encoding='utf-8').read()}</body>
 </html>
 """
 open(SAIDA, 'w', encoding='utf-8').write(html)
