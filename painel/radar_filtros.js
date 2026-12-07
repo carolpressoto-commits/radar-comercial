@@ -3,8 +3,8 @@
    com um atalho para a tela que usa. Sincroniza Rotas (país e fluxo), Setores e Alertas com os filtros. */
 (function () {
   const CHAVES = ['setor', 'regiao', 'cidade', 'pais', 'sh4'];
-  const APLICA = { hoje: [], alertas: ['setor', 'cidade', 'pais'], importacoes: CHAVES, prioridades: CHAVES, geografia: CHAVES, comparar: ['setor'], setores: ['setor'], noticias: ['setor'] };
-  const SEM_BARRA = new Set(['hoje', 'setores', 'macro', 'carteira', 'visita', 'ncm', 'empresa', 'comparaveis', 'fiscal', 'metodologia', 'glossario', 'comparar', 'noticias']);
+  const APLICA = { hoje: [], alertas: ['setor', 'cidade', 'pais'], importacoes: CHAVES, prioridades: CHAVES, geografia: CHAVES, comparar: ['setor'], setores: ['setor'], noticias: ['setor'], cidades: ['setor', 'pais', 'sh4'] };
+  const SEM_BARRA = new Set(['hoje', 'setores', 'macro', 'carteira', 'visita', 'ncm', 'empresa', 'comparaveis', 'fiscal', 'metodologia', 'glossario', 'comparar', 'noticias', 'cidades']);
   const bar = document.getElementById('rc-gfiltros');
   let ant = {};
 
@@ -20,7 +20,7 @@
       let at = sec.querySelector(':scope > .rc-atalho-filtro');
       if (!fora.length) { if (at) at.remove(); return; }
       if (!at) { at = document.createElement('div'); at.className = 'rc-atalho-filtro'; sec.prepend(at); }
-      const destino = fora.every((k) => k === 'pais') ? ['geografia', 'Rotas e geografia'] : ['importacoes', 'Mercado'];
+      const destino = fora.every((k) => k === 'pais') ? ['geografia', 'Rotas e geografia'] : ['cidades', 'Mercado › Cidades'];
       const b = document.createElement('button'); b.type = 'button'; b.className = 'rc-btn rc-linkbtn';
       b.textContent = 'Abrir ' + destino[1] + ' com estes filtros →';
       b.addEventListener('click', () => { rcAbrir(destino[0]); window.scrollTo({ top: 0, behavior: 'smooth' }); });

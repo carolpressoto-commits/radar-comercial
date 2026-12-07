@@ -782,6 +782,10 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
     <p class="rc-pv-fonte">Nota geral = 40% Fit + 35% Momento + 25% Acesso. Fontes: Receita Federal (CNPJ) e Comexstat. Indica prioridade, não volume confirmado da empresa.</p>
   </section>
 
+  <section id="cidades" class="rc-panel" hidden>
+    <div class="rc-ci-barra" data-draw="ci_barra" data-source="ci_opcoes ci_vis ci_cmp"></div>
+    <div class="rc-ci-corpo" data-draw="ci_conteudo" data-source="ci_vis ci_cmp"></div>
+  </section>
   <section id="geografia" class="rc-panel" hidden>
     <section class="rc-block rc-an-sec" id="rotas-comparar">
       <h2>Rotas internacionais</h2>
@@ -2155,6 +2159,7 @@ dash.draw('aula_corpo', (el) => {
 <script src="radar_abertura.js"></script>
 <script src="radar_briefing.js"></script>
 <script src="radar_dobras.js"></script>
+<script src="radar_cidades.js"></script>
 <script>
 dash.calc('lista_paises', {
   title: 'Países de origem da importação',

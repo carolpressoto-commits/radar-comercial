@@ -199,3 +199,15 @@ html[data-tema="escuro"] .rc .rc-tabs .rc-limpa-glob { border-color: #2a3a57; co
 html[data-tema="escuro"] .rc .rc-tabs .rc-limpa-glob:hover:not(:disabled) { background: rgba(255,255,255,.06); }
 html[data-tema="escuro"] .rc .rc-l2-limpa-n { background: #7fa7ff; color: #0d121a; }
 @media (max-width: 700px) { html[data-tema="escuro"] .rc .rc-tabs .rc-limpa-glob { background: var(--rc-card); box-shadow: -10px 0 8px -2px var(--rc-card); } }
+html[data-tema="escuro"] .rc .rc-topo-nav > .rc-tabs .rc-limpa-glob, html[data-tema="escuro"] .rc .rc-topo-nav > .rc-tabs .rc-tema-btn { background: transparent; border-color: #2a3a57; color: #dbe5f3; }
+html[data-tema="escuro"] .rc .rc-topo-nav > .rc-tabs .rc-limpa-glob:disabled { color: #6b7890; border-color: #223049; }
+html[data-tema="escuro"] .rc .rc-topo-nav .rc-grupo-bar, html[data-tema="escuro"] .rc .rc-topo-nav .rc-l2-atalhos { background: rgba(255,255,255,.025); }
+html[data-tema="escuro"] .rc .rc-ci-barra, html[data-tema="escuro"] .rc .rc-ci-setor, html[data-tema="escuro"] .rc .rc-ci-emp-b, html[data-tema="escuro"] .rc .rc-ci-busca .rc-input { background: var(--rc-card); border-color: #2a3a57; color: #dbe5f3; }
+html[data-tema="escuro"] .rc button.rc-ci-passo:hover, html[data-tema="escuro"] .rc .rc-ci-click:hover td, html[data-tema="escuro"] .rc .rc-ci-setor:hover, html[data-tema="escuro"] .rc .rc-ci-emp-b:hover { background: rgba(255,255,255,.05); }
+html[data-tema="escuro"] .rc .rc-ci-ativo td { background: rgba(127,167,255,.12); }
+html[data-tema="escuro"] .rc .rc-ci-bar { background: rgba(255,255,255,.08); }
+html[data-tema="escuro"] .rc .rc-ci-bar i { background: #5c7bab; } html[data-tema="escuro"] .rc .rc-ci-bar.on i { background: #7fa7ff; }
+html[data-tema="escuro"] .rc .rc-ci-passo.atual, html[data-tema="escuro"] .rc .rc-ci-nome b, html[data-tema="escuro"] .rc .rc-ci-setor-t b, html[data-tema="escuro"] .rc .rc-ci-setor-t span, html[data-tema="escuro"] .rc .rc-ci-kv dd, html[data-tema="escuro"] .rc .rc-ci-dif { color: #e6ebf2; }
+html[data-tema="escuro"] .rc .rc-ci-chip { background: rgba(127,167,255,.12); border-color: #2a3a57; color: #dbe5f3; } html[data-tema="escuro"] .rc .rc-ci-chip b { background: transparent; }
+html[data-tema="escuro"] .rc .rc-ci-var.up { color: #4ade80; } html[data-tema="escuro"] .rc .rc-ci-var.dn { color: #f87171; }
+html[data-tema="escuro"] .rc .rc-ci-setor.on { border-color: #7fa7ff; box-shadow: inset 3px 0 0 #7fa7ff; }
