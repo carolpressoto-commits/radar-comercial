@@ -1,0 +1,8 @@
+// Radar Comercial na Cloudflare (Workers com arquivos estáticos).
+// O build copia só o index.html para dist/; dados e scripts do repositório não vão ao ar.
+// O "name" precisa ser igual ao nome do projeto na Cloudflare.
+{
+  "name": "cp-radar",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
