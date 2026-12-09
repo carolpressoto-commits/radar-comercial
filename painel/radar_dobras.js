@@ -1,6 +1,6 @@
 /* Todo bloco com título pode ser minimizado (toque no título). Abertos por padrão só os principais de cada tela. */
 (function () {
-  const ABERTOS = /^(Mapa do Brasil|Cidades em crescimento|Ranking de prospects|Contas salvas|Análise setorial|Pontos relevantes|Ângulo comercial|Mercado em volta da empresa|Rotas internacionais|Notícias por setor|Mercado$|Principais variações|Comparação|Métricas e fórmulas|Como o ICMS entra|Sinais|Alertas de oportunidade|Visão internacional|Comparáveis)/;
+  const ABERTOS = /^(Mapa do Brasil|Cidades em crescimento|Ranking de prospects|Contas salvas$|Análise setorial|Pontos relevantes|Ângulo comercial|Mercado em volta da empresa|Rotas internacionais|Notícias por setor|Mercado$|Principais variações|Comparação|Métricas e fórmulas|Como o ICMS entra|Sinais|Alertas de oportunidade|Visão internacional|Comparáveis)/;
   const estado = new Map();
   const titulo = (h) => (h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.textContent : h.textContent).trim().replace(/[:·].*$/, '').trim();
   const prepara = (raiz) => raiz.querySelectorAll('.rc-block, .rc-an-sec, .rc-em-sec').forEach((b) => {
