@@ -214,14 +214,61 @@
     rows.forEach((r, i) => {
       const li = el('li', 'rc-mc-item' + (p.mc_cid === r.ibge ? ' rc-mc-item-sel' : '')); li.tabIndex = 0; li.setAttribute('role', 'button');
       const [a, b, cc] = txt(r);
-      li.append(el('span', 'rc-mc-pos', String(i + 1)), el('span', 'rc-mc-nome', r.cidade + '/' + r.uf), el('span', 'rc-mc-val', a), el('span', 'rc-mc-var ' + ((lente === 'comex' ? r.ganho : r.saldo_ind) >= 0 ? 'rc-up' : 'rc-down'), b), el('span', 'rc-mc-ganho', cc));
+      const vb = el('span', 'rc-mc-var ' + ((lente === 'comex' ? r.ganho : r.saldo_ind) >= 0 ? 'rc-up' : 'rc-down'), b);
+      li.append(el('span', 'rc-mc-pos', String(i + 1)), el('span', 'rc-mc-nome', r.cidade + '/' + r.uf), el('span', 'rc-mc-val', a), vb, el('span', 'rc-mc-ganho', cc));
       const ir = () => dash.setParams({ mc_cid: p.mc_cid === r.ibge ? null : r.ibge });
       li.addEventListener('click', ir); li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(); } });
       ol.append(li);
+      // lente Empresas: o saldo de fábricas abre, logo abaixo da cidade, quem abriu e quem fechou
+      if (lente !== 'comex') {
+        vb.classList.add('rc-mc-var-bt'); vb.setAttribute('role', 'button'); vb.tabIndex = 0; vb.title = 'Ver as fábricas que abriram e fecharam';
+        const tg = (e) => { e.stopPropagation(); mcFabAberto = mcFabAberto === r.ibge ? null : r.ibge; dash.draw('mc_rank'); };
+        vb.addEventListener('click', tg); vb.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg(e); } });
+        if (mcFabAberto === r.ibge) { vb.classList.add('rc-mc-var-on'); ol.append(mcFabDet(r)); }
+      }
     });
     box.append(ol);
     box.append(el('p', 'rc-hint', lente === 'comex' ? 'Ordenado pelo ganho em US$, ' + perM().rot_cur + ' contra ' + perM().rot_ant + '. Valor pelo domicílio fiscal de quem importa ou exporta: matriz e centros de distribuição pesam mais que a fábrica.' : 'Saldo de estabelecimentos industriais abertos menos baixados em ' + perM().rot_cur + ' (cadastro de CNPJ).'));
   });
+
+  // Fábricas que abriram e fecharam na cidade (lista sob o saldo do ranking, lente Empresas)
+  let mcFabAberto = null;
+  const ind = (cnae) => { const d = +String(cnae).slice(0, 2); return d >= 10 && d <= 33; };
+  const mcFabDet = (r) => {
+    const li = el('li', 'rc-mc-det'); const Y = String(perM().ano);
+    const fab = dash.data('fabricas_br'), ev = dash.data('eventos');
+    if (fab.status !== 'ok' || (r.uf === 'SP' && ev.status !== 'ok')) { li.append(el('p', 'rc-hint', 'Carregando as empresas…')); return li; }
+    const nome = (e) => rcTitulo((String(e.nome_fantasia || '').replace(/[*\s.]/g, '') ? e.nome_fantasia : '') || e.razao_social);
+    const bas = (e) => String(e.basico || e.cnpj).replace(/\D/g, '').slice(0, 8);
+    let ab = [], fe = [];
+    if (r.uf === 'SP') {
+      ev.data.forEach((e) => { if (e.cidade !== r.cidade || !ind(e.cnae) || !String(e.data).startsWith(Y)) return; (e.evento === 'abertura' ? ab : e.evento === 'encerramento' ? fe : []).push({ n: nome(e), b: bas(e), d: e.data, t: e.tipo, cap: num(e.capital_social) }); });
+    }
+    if (!ab.length) fab.data.forEach((e) => { if (e.uf === r.uf && e.cidade === r.cidade && String(e.desde) === Y && ind(e.cnae)) ab.push({ n: nome(e), b: bas(e), d: '', t: e.tipo, cap: num(e.capital_social) }); });
+    const ord = (x, y) => (y.d || '').localeCompare(x.d || '') || y.cap - x.cap;
+    ab.sort(ord); fe.sort(ord);
+    const dt = (d) => (d ? d.split('-').reverse().join('/') : Y);
+    const lista = (tit, arr, cls, vazio) => {
+      const w = el('div', 'rc-mc-det-col ' + cls); w.append(el('span', 'rc-sec-t', tit + (arr.length ? ' (' + rcNum(arr.length) + ')' : '')));
+      if (!arr.length) { w.append(el('p', 'rc-hint', vazio)); return w; }
+      const ul = el('ul', 'rc-mc-det-ul');
+      arr.forEach((e, k) => {
+        const it = el('li'); it.hidden = k >= 10;
+        const bt = el('button', 'rc-mc-emp-bt', e.n); bt.type = 'button'; bt.title = 'Abrir o briefing da empresa';
+        bt.addEventListener('click', (ev2) => { ev2.stopPropagation(); dash.setParams({ em: e.b, em_b: e.b, pv: e.b, pv_u: null }); rcAbrir('visita'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        it.append(bt, el('span', 'rc-hint', ' ' + dt(e.d) + ' · ' + (e.t || '').toLowerCase() + (e.cap ? ' · capital ' + rcUSD(e.cap).replace('US$', 'R$') : '')));
+        ul.append(it);
+      });
+      w.append(ul);
+      if (arr.length > 10) { const m = el('button', 'rc-btn rc-linkbtn', 'Ver todas (' + arr.length + ')'); m.type = 'button'; m.addEventListener('click', (e2) => { e2.stopPropagation(); ul.querySelectorAll('li').forEach((x) => { x.hidden = false; }); m.remove(); }); w.append(m); }
+      return w;
+    };
+    const g = el('div', 'rc-mc-det-grid');
+    g.append(lista('Abriram em ' + Y, ab, 'rc-mc-det-ab', 'Nenhuma fábrica de médio ou grande porte aberta na base.'),
+      lista('Fecharam em ' + Y, fe, 'rc-mc-det-fe', r.uf === 'SP' ? 'Nenhum fechamento de médio ou grande porte na base.' : 'Nomes de quem fechou: por enquanto só em SP. Fora de SP o Radar tem a contagem, não a lista.'));
+    li.append(g, el('p', 'rc-hint', 'Com nome: fábricas de médio e grande porte (cadastro da Receita). O saldo da linha conta todos os portes, por isso é maior que a lista.'));
+    return li;
+  };
 
   // Ficha da cidade escolhida
   dash.draw('mc_cid_det', (box) => {

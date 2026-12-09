@@ -1210,3 +1210,13 @@ html.rc-l2 .rc #pv .rc-cm { border-left: 1px solid var(--rc-line); }
 /* filtro Todas/Internacionais/Nacionais: o grupo ocupa a largura que precisa e nenhum botão encolhe (não corta "Nacionais") */
 .rc .rc-ind-filtros .rc-field:has(.rc-seg) { flex: 0 0 auto; min-width: 0; }
 .rc .rc-seg button, .rc .rc-fluxo button { flex-shrink: 0; }
+/* Cidades em crescimento (lente Empresas): saldo clicável e lista de quem abriu e fechou */
+.rc .rc-mc-var-bt { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; border-radius: 4px; }
+.rc .rc-mc-var-bt:hover, .rc .rc-mc-var-on { text-decoration-style: solid; }
+.rc .rc-mc-det { list-style: none; padding: 10px 6px 14px 34px; border-bottom: 1px solid var(--rc-line); background: var(--rc-bg, #f4f6fa); }
+.rc .rc-mc-det-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 24px; }
+.rc .rc-mc-det-ul { list-style: none; margin: 6px 0; padding: 0; }
+.rc .rc-mc-det-ul li { padding: 3px 0; }
+.rc .rc-mc-det-ab .rc-sec-t { color: #1f7a4d; } .rc .rc-mc-det-fe .rc-sec-t { color: #b4442c; }
+html[data-tema="escuro"] .rc .rc-mc-det { background: rgba(255,255,255,.03); }
+html[data-tema="escuro"] .rc .rc-mc-det-ab .rc-sec-t { color: #6fd39a; } html[data-tema="escuro"] .rc .rc-mc-det-fe .rc-sec-t { color: #ff8a70; }
