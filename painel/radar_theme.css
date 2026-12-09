@@ -1220,3 +1220,15 @@ html.rc-l2 .rc #pv .rc-cm { border-left: 1px solid var(--rc-line); }
 .rc .rc-mc-det-ab .rc-sec-t { color: #1f7a4d; } .rc .rc-mc-det-fe .rc-sec-t { color: #b4442c; }
 html[data-tema="escuro"] .rc .rc-mc-det { background: rgba(255,255,255,.03); }
 html[data-tema="escuro"] .rc .rc-mc-det-ab .rc-sec-t { color: #6fd39a; } html[data-tema="escuro"] .rc .rc-mc-det-fe .rc-sec-t { color: #ff8a70; }
+/* estudo de frete por rota: controles, previsão */
+.rc .rc-fr-ctl { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; margin: 4px 0 14px; padding: 12px 14px; border: 1px solid var(--rc-line); border-radius: 10px; background: var(--rc-bg, #f4f6fa); }
+.rc .rc-fr-campo { display: flex; flex-direction: column; gap: 4px; }
+.rc .rc-fr-campo > span { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--rc-mute); }
+.rc .rc-fr-campo .dash-select { min-width: 190px; }
+.rc .rc-fr-tteu { width: 90px; min-height: 36px; }
+.rc .rc-fr-leg i.e { display: inline-block; width: 16px; height: 0; border-top: 2px dashed var(--rc-navy-2, #2f6bed); vertical-align: middle; margin-right: 2px; background: none; }
+.rc .rc-fr-prev { margin: 10px 0 4px; }
+.rc .rc-fr-prev-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-top: 6px; }
+.rc .rc-fr-prev-row > div { border: 1px dashed var(--rc-line-2, #c9d2df); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.rc .rc-fr-prev-row span { font-size: 12px; color: var(--rc-mute); } .rc .rc-fr-prev-row b { font-size: 14px; }
+html[data-tema="escuro"] .rc .rc-fr-ctl { background: rgba(255,255,255,.03); }
