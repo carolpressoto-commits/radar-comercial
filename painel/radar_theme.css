@@ -765,7 +765,7 @@ html.rc-l2 .rc #visita > .rc-pv > h2:first-child { display: none; }
 .rc #macro .rc-mc-item { padding: 9px 6px; }
 .rc #macro .rc-mc-prods { margin: 14px 0 10px; gap: 4px; }
 .rc #macro .rc-mc-prod { padding: 10px 10px; }
-@media (min-width: 900px) { .rc #macro #mc-prod-det > div { position: sticky; top: 80px; } }
+/* detalhe do produto (Quem importa e de onde) rola junto com a página: sem sticky, a pedido (dez/2026) */
 @media (max-width: 700px) { .rc #macro .rc-block { padding: 16px; } .rc #macro:not([hidden]) { gap: 14px; } }
 .rc details.rc-ind-tend-sec { margin-top: 14px; border-top: 1px solid var(--rc-line); padding-top: 6px; } .rc details.rc-ind-tend-sec > summary { margin: 0; padding: 8px 0; }
 .rc .rc-pv-fonte { display: none !important; }
