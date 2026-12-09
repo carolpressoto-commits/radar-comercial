@@ -762,7 +762,7 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
         <div class="rc-ind-lado" id="ind-elo" data-draw="ind_elo_det" data-source="industria ind_empresas"></div>
       </div>
       <div data-draw="ind_perfil" data-source="ind_perfil carteira"></div>
-      <div data-draw="ind_noticias" data-source="ind_noticias noticias_impacto"></div>
+      <!-- Notícias relacionadas do setor removidas a pedido (dez/2026) -->
       <details class="rc-colap rc-ind-tend-sec" id="ind-tendencias">
         <summary class="rc-ind-h">Tendências e perspectivas</summary>
         <div data-draw="ind_tend" data-source="industria"></div>
@@ -770,8 +770,7 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
       <p class="rc-pv-fonte">Elos, tendências e perspectivas: pesquisa do Radar com fontes públicas, atualizada em nov/2026. Empresas de cada elo: Receita Federal (CNPJ ativos de médio e grande porte em SP), pela atividade principal. As ligações mostram como a cadeia funciona, não contratos entre empresas.</p>
     </section>
     <p class="rc-hint">Atualizado em <span data-draw="s_data" data-source="setores">—</span></p>
-    <div class="rc-nav-set" data-draw="s_nav" data-source="setores_dados"></div>
-    <div class="rc-setores" data-draw="setores_lista" data-source="setores_dados setores"></div>
+    <div class="rc-setores" data-draw="setores_lista" data-source="setores_dados setores industria"></div>
   </section>
 
   <section id="prioridades" class="rc-panel" hidden>
@@ -1700,7 +1699,13 @@ dash.draw('setores_lista', (el) => {
   if (d.status === 'error' || a.status === 'error') { rcFail(el, 'Não foi possível carregar a análise por setor.'); return; }
   if (d.status !== 'ok' || a.status !== 'ok' || !Array.isArray(d.data) || !Array.isArray(a.data)) { el.textContent = '—'; return; }
   const an = new Map(a.data.map((x, i) => [x.setor, { ...x, i }]));
+  // só o segmento escolhido no topo da Análise setorial (Automotivo, Farmacêutico...); sem escolha válida, mostra todos
+  const ind = dash.data('industria'); const sel = ind.status === 'ok' && window.rcIndSetor ? (rcIndSetor(ind.data) || {}).setor : null;
+  const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
+  const um = sel && d.data.some((s) => norm(s.setor) === norm(sel));
+  el.classList.toggle('rc-setores-um', !!um);
   d.data.forEach((s, i) => {
+    if (um && norm(s.setor) !== norm(sel)) return;
     const x = an.get(s.setor) || {};
     const card = document.createElement('article'); card.className = 'rc-block rc-setor'; card.id = 'setor-' + s.setor.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
     const h = document.createElement('h2'); h.textContent = s.setor; card.append(h);

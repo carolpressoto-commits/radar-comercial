@@ -11,7 +11,7 @@
     b.dataset.dobra = k; b.classList.add('rc-dobra');
     h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'true');
     const aplica = (aberto) => { b.classList.toggle('rc-fechado', !aberto); h.setAttribute('aria-expanded', String(aberto)); };
-    aplica(estado.has(k) ? estado.get(k) : (ABERTOS.test(k) || !!b.closest('[data-draw="pv_mapa"], #comparar')));
+    aplica(estado.has(k) ? estado.get(k) : (ABERTOS.test(k) || !!b.closest('[data-draw="pv_mapa"], #comparar, .rc-setores-um')));
     if (!h.dataset.dobraOk) {
       h.dataset.dobraOk = '1';
       const alterna = () => { const ab = b.classList.contains('rc-fechado'); estado.set(b.dataset.dobra, ab); aplica(ab); };
