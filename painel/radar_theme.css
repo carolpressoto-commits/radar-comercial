@@ -1207,3 +1207,6 @@ html.rc-l2 .rc #pv .rc-cm { border-left: 1px solid var(--rc-line); }
 /* linhas clicáveis se explicam sozinhas: seta no fim e realce ao passar o mouse */
 .rc .rc-ci-click td:last-child::after { content: '›'; margin-left: 10px; color: #b3bccb; font-weight: 600; }
 .rc .rc-ci-click:hover td:last-child::after { color: var(--rc-navy); }
+/* filtro Todas/Internacionais/Nacionais: o grupo ocupa a largura que precisa e nenhum botão encolhe (não corta "Nacionais") */
+.rc .rc-ind-filtros .rc-field:has(.rc-seg) { flex: 0 0 auto; min-width: 0; }
+.rc .rc-seg button, .rc .rc-fluxo button { flex-shrink: 0; }
