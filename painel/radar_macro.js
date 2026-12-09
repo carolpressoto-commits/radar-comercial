@@ -228,7 +228,6 @@
       }
     });
     box.append(ol);
-    box.append(el('p', 'rc-hint', lente === 'comex' ? 'Ordenado pelo ganho em US$, ' + perM().rot_cur + ' contra ' + perM().rot_ant + '. Valor pelo domicílio fiscal de quem importa ou exporta: matriz e centros de distribuição pesam mais que a fábrica.' : 'Saldo de estabelecimentos industriais abertos menos baixados em ' + perM().rot_cur + ' (cadastro de CNPJ).'));
   });
 
   // Fábricas que abriram e fecharam na cidade (lista sob o saldo do ranking, lente Empresas)
@@ -264,9 +263,9 @@
       return w;
     };
     const g = el('div', 'rc-mc-det-grid');
-    g.append(lista('Abriram em ' + Y, ab, 'rc-mc-det-ab', 'Nenhuma fábrica de médio ou grande porte aberta na base.'),
-      lista('Fecharam em ' + Y, fe, 'rc-mc-det-fe', r.uf === 'SP' ? 'Nenhum fechamento de médio ou grande porte na base.' : 'Nomes de quem fechou: por enquanto só em SP. Fora de SP o Radar tem a contagem, não a lista.'));
-    li.append(g, el('p', 'rc-hint', 'Com nome: fábricas de médio e grande porte (cadastro da Receita). O saldo da linha conta todos os portes, por isso é maior que a lista.'));
+    g.append(lista('Abriram em ' + Y, ab, 'rc-mc-det-ab', 'Nenhuma na base.'),
+      lista('Fecharam em ' + Y, fe, 'rc-mc-det-fe', r.uf === 'SP' ? 'Nenhum na base.' : 'Nomes disponíveis só em SP.'));
+    li.append(g, el('p', 'rc-hint', 'Médio e grande porte · Receita Federal'));
     return li;
   };
 
@@ -335,7 +334,6 @@
     const somaP = (arr, ano, ate) => s.reduce((t, d, i) => t + (d.mes.startsWith(ano) && +d.mes.slice(4) <= ate ? arr[i] : 0), 0);
     const abC = somaP(ab, Y, 12), bxC = somaP(bx, Y, 12), sd = abC - bxC, sda = somaP(ab, Ya, ultMes) - somaP(bx, Ya, ultMes);
     box.append(el('p', 'rc-mc-leitura', 'Em ' + P.rot_cur + ': ' + rcNum(abC) + ' aberturas e ' + rcNum(bxC) + ' baixas, saldo de ' + (sd >= 0 ? '+' : '−') + rcNum(Math.abs(sd)) + '. Em ' + P.rot_ant + ' o saldo foi ' + (sda >= 0 ? '+' : '−') + rcNum(Math.abs(sda)) + (sda ? ' (' + pctTxt(varr(sd, sda)) + ')' : '') + '. Barras claras: ' + Ya + '.'));
-    box.append(el('p', 'rc-hint', ind ? 'Indústria: atividade principal na indústria de transformação (CNAE 10 a 33).' : 'Todas as empresas, incluindo MEI, que respondem pela maior parte das aberturas e das baixas (inclusive as baixas de ofício feitas pela Receita em lote). Para ler a economia produtiva, use "Só indústria".'));
   });
 
   // Produtos em alta
@@ -370,7 +368,6 @@
       mais.addEventListener('click', () => { aberto = !aberto; ajusta(); mais.textContent = aberto ? 'Ver menos' : 'Ver todos os ' + rows.length; });
       ajusta(); box.append(mais);
     }
-    box.append(el('p', 'rc-hint', 'Valor FOB em ' + perM().rot_cur + ' contra ' + perM().rot_ant + '. Se o preço médio sobe mais que o volume, a alta é de preço, não de carga.'));
   });
 
   dash.draw('mc_prod_det', (box) => {
@@ -382,9 +379,9 @@
     const ol = el('ol', 'rc-mc-lista rc-mc-lista-curta');
     d.cidades.slice(0, 10).forEach((c, i) => { const li = el('li', 'rc-mc-item'); li.append(el('span', 'rc-mc-pos', String(i + 1)), el('span', 'rc-mc-nome', c.cidade + '/' + c.uf), el('span', 'rc-mc-val', mi(c.v)), el('span', 'rc-mc-var ' + (c.ganho >= 0 ? 'rc-up' : 'rc-down'), pctTxt(c.var))); ol.append(li); });
     box.append(ol);
-    if (fx() !== 'imp') { box.append(el('p', 'rc-hint', 'Na exportação o Radar mostra só as cidades: a ligação entre produto e empresa existe para a importação.')); return; }
+    if (fx() !== 'imp') { box.append(el('p', 'rc-hint', 'Na exportação, só as cidades.')); return; }
     box.append(el('span', 'rc-sec-t', 'Empresas prováveis nessas cidades'));
-    if (!d.empresas.length) { box.append(el('p', 'rc-hint', 'Nenhuma empresa da base com atividade ligada a este produto nessas cidades. Costuma acontecer com tradings, distribuidoras e combustíveis.')); return; }
+    if (!d.empresas.length) { box.append(el('p', 'rc-hint', 'Nenhuma empresa da base ligada a este produto nessas cidades.')); return; }
     const ul = el('ul', 'rc-mc-emp');
     d.empresas.forEach((e) => {
       const li = el('li'); const bt = el('button', 'rc-mc-emp-bt', e.nome); bt.type = 'button'; bt.title = 'Abrir o briefing da empresa';
@@ -393,6 +390,6 @@
       ul.append(li);
     });
     box.append(ul);
-    box.append(el('p', 'rc-hint', 'Prováveis importadoras: a atividade principal costuma usar o produto e a empresa fica numa das cidades que mais importam. Não há dado público de importação por empresa.'));
+    box.append(el('p', 'rc-hint', 'Prováveis importadoras, pela atividade e pela cidade.'));
   });
 })();

@@ -1240,3 +1240,5 @@ html[data-tema="escuro"] .rc .rc-fr-ctl { background: rgba(255,255,255,.03); }
 .rc .rc-fab-nova { background: #e6f4ec; color: #1f7a4d; border-color: #bfe3cd; }
 .rc .rc-fab-fraco { opacity: .7; }
 html[data-tema="escuro"] .rc .rc-fab-nova { background: rgba(111,211,154,.12); color: #6fd39a; border-color: rgba(111,211,154,.3); }
+.rc .rc-fr-notas { margin: 10px 0 4px; } .rc .rc-fr-notas > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--rc-mute); }
+.rc .rc-fr-notas[open] > summary { margin-bottom: 6px; }

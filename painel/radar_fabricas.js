@@ -37,7 +37,7 @@
     const seg = el('div', 'rc-seg'); [['', 'Todas'], ['nova', 'Empresas novas'], ['uf', 'Primeira no estado'], ['estr', 'Capital estrangeiro']].forEach(([k, t]) => { const b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', String(filtro === k)); b.addEventListener('click', () => { filtro = k; lim = 12; dash.draw('al_fabricas'); }); seg.append(b); });
     box.append(seg);
     const rows = g.data.filter((r) => (!uf || r.e.uf === uf) && (!filtro || (filtro === 'nova' ? r.nova : filtro === 'uf' ? r.primUF : r.estr)));
-    box.append(el('p', 'rc-hint', rcNum(rows.length) + ' fábricas abertas em ' + (g.data[0] ? g.data[0].Y : '') + (uf ? ' em ' + uf : ' no Brasil') + ', capital social a partir de R$ 10 mi. Mais relevantes primeiro.'));
+    box.append(el('p', 'rc-hint', rcNum(rows.length) + ' abertas em ' + (g.data[0] ? g.data[0].Y : '') + (uf ? ' · ' + uf : ' · Brasil') + ' · capital a partir de R$ 10 mi'));
     if (!rows.length) return;
     const ul = el('ul', 'rc-fab-lista');
     rows.slice(0, lim).forEach((r) => {
@@ -55,6 +55,6 @@
     });
     box.append(ul);
     if (rows.length > lim) { const m = el('button', 'rc-btn rc-linkbtn', 'Ver mais ' + Math.min(12, rows.length - lim)); m.type = 'button'; m.addEventListener('click', () => { lim += 12; dash.draw('al_fabricas'); }); box.append(m); }
-    box.append(el('p', 'rc-hint', 'Fonte: cadastro de CNPJ da Receita, estabelecimentos ativos de médio e grande porte. O capital social é o da empresa inteira; numa filial nova de um grupo grande ele não mede o tamanho da fábrica. Data de abertura: ano.'));
+    box.append(el('p', 'rc-hint', 'Fonte: Receita Federal (CNPJ) · capital social da empresa, não da unidade'));
   });
 })();

@@ -109,7 +109,7 @@
     const uniTxt = met === 'p' ? '% do valor FOB' : sel.un === 'kg' ? 'US$ por kg' : sel.un === 'teu' ? 'US$ por TEU (estimado)' : 'US$ por tonelada';
     // topo: título e controles
     const topo = el('div', 'rc-fr-topo');
-    const tt = el('div'); tt.append(el('h2', null, 'Frete ' + sel.orig + ' x Brasil · ' + (sel.via === 'm' ? 'marítimo' : 'aéreo')), el('p', 'rc-hint', 'Frete médio declarado na importação, desde 2019' + (sel.via === 'm' ? ', carga conteinerizada.' : ', sem granel.')));
+    const tt = el('div'); tt.append(el('h2', null, 'Frete ' + sel.orig + ' x Brasil · ' + (sel.via === 'm' ? 'marítimo' : 'aéreo')));
     const fe = el('button', 'rc-fr-fechar', '×'); fe.type = 'button'; fe.title = 'Fechar'; fe.setAttribute('aria-label', 'Fechar o estudo'); fe.addEventListener('click', () => { window.rcFreteAberto = false; dash.draw('hj_pulso'); });
     topo.append(tt, fe); sec.append(topo);
     const ctl = el('div', 'rc-fr-ctl');
@@ -127,7 +127,7 @@
     campo('Valor', su);
     if (sel.via === 'm' && sel.un === 'teu') { const it = el('input', 'rc-input rc-fr-tteu'); it.type = 'number'; it.min = '2'; it.max = '24'; it.step = '0.5'; it.value = String(sel.tteu); it.addEventListener('change', () => { const v = +it.value; if (v >= 2 && v <= 24) { sel.tteu = v; dash.draw('hj_pulso'); } }); campo('Toneladas por TEU', it); }
     sec.append(ctl);
-    if (!E) { sec.append(el('p', 'rc-hint', 'Série curta demais para essa rota (menos de 15 meses com carga). Escolha outra origem ou outro modal.')); return sec; }
+    if (!E) { sec.append(el('p', 'rc-hint', 'Sem histórico suficiente para essa rota.')); return sec; }
     const U = E.ult; const prev = previsao(E, met, 6);
     // veredito
     const ver = el('div', 'rc-fr-ver rc-fr-' + (E.sentido === 'alta' ? 'alta' : E.sentido === 'queda' ? 'queda' : 'est'));
@@ -140,7 +140,7 @@
     k('Último mês (' + rot(U.mes) + ')', fmt(U[met]), E.ant ? pc(U[met] / E.ant[met] - 1) + ' vs ' + rot(E.ant.mes) : '');
     k('Contra a média de 2019', E.base19 ? (U[met] / E.base19).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' vez' + (U[met] / E.base19 >= 1.95 ? 'es' : '') : '—', E.base19 ? 'pré-pandemia: ' + fmt(E.base19) : '');
     k('Posição na série', E.desde ? 'Maior desde ' + rot(E.desde.mes) : 'Maior da série', 'pico: ' + fmt(E.pico[met]) + ' em ' + rot(E.pico.mes));
-    if (prev.length) k('Previsão ' + rot(prev[0].mes) + ' a ' + rot(prev[prev.length - 1].mes), fmt(avg(prev.map((p) => p.v))), pc(avg(prev.map((p) => p.v)) / avg(ult3.map((s) => s[met])) - 1) + ' sobre a média dos últimos 3 meses');
+    if (prev.length) k('Previsão ' + rot(prev[0].mes) + ' a ' + rot(prev[prev.length - 1].mes), fmt(avg(prev.map((p) => p.v))), pc(avg(prev.map((p) => p.v)) / avg(ult3.map((s) => s[met])) - 1) + ' vs últimos 3 meses');
     sec.append(kv);
     const ch = el('div', 'rc-chart rc-fr-chart'); sec.append(ch); requestAnimationFrame(() => { if (ch.isConnected) grafico(ch, E, prev, fmt, conv); });
     const leg = el('p', 'rc-fr-leg'); leg.append(el('i', 'a'), ' ' + U.ano + '  ', el('i', 'e'), ' previsão  ', el('i', 'b'), ' ' + (U.ano - 1) + '  ', el('i', 'c'), ' anos anteriores  ', el('i', 'd'), ' 2021 e 2022 (pandemia)'); sec.append(leg);
@@ -160,8 +160,8 @@
     li('Previsão: média dos últimos 3 meses levada pelo padrão sazonal desses anos. Não antecipa choques (Mar Vermelho, Ormuz, greves) nem mudança de tendência: use como referência de direção.');
     if (sel.un === 'teu') li('TEU estimado: o Comexstat traz peso líquido, não contêiner. A conta usa ' + nf(sel.tteu, 1) + ' t por TEU (ajuste no campo acima). Como o frete declarado inclui contratos antigos, LCL e taxas, o valor por TEU costuma ficar acima do spot de mercado.');
     if (sel.via === 'a') li('Aéreo: frete dividido pelo peso líquido, não pelo peso taxado (cubado). Por isso o US$/kg declarado tende a ficar acima da tarifa por kg taxado.');
-    sec.append(ul);
-    sec.append(el('p', 'rc-hint rc-fr-fonte', 'Fonte: Comexstat (MDIC), importação por país de origem' + (REG[sel.orig] ? ' (' + REG[sel.orig].length + ' países)' : '') + '. Frete declarado dividido pelo peso líquido ou pelo FOB: média de mercado, não cotação.'));
+    const nt = el('details', 'rc-fr-notas'); nt.append(el('summary', null, 'Método e ressalvas'), ul); sec.append(nt);
+    sec.append(el('p', 'rc-hint rc-fr-fonte', 'Fonte: Comexstat (MDIC) · frete declarado na importação, média de mercado'));
     return sec;
   };
 })();
