@@ -41,7 +41,7 @@ window.rcSpark = (box, serie, opts) => {
 window.rcConta = (el, alvo, fmt) => {
   const red = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (red || !isFinite(alvo) || el.dataset.contou) { el.textContent = fmt(alvo); return; }
-  el.dataset.contou = '1'; const t0 = performance.now(), dur = 900;
+  el.dataset.contou = '1'; const t0 = performance.now(), dur = 2200;
   const passo = (t) => { const k = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(alvo * e); if (k < 1) requestAnimationFrame(passo); };
   requestAnimationFrame(passo);
 };

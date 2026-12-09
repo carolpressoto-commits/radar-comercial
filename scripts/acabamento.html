@@ -46,3 +46,24 @@ html[data-tema="escuro"] .rc [data-draw="pv_lista"] > .rc-hint:only-child::befor
 @keyframes rcgira { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { #rc-carregando::before { animation: none; } }
 </style>
+<style>
+/* marca "Radar Comercial" no menu volta ao Início */
+.rc .rc-topo-nav > .rc-tabs::before { cursor: pointer; }
+.rc .rc-topo-nav > .rc-tabs:has(.rc-marca-hover)::before { opacity: .78; }
+</style>
+<script>
+(function () {
+  const liga = () => {
+    const tabs = document.querySelector('.rc-topo-nav > .rc-tabs'); if (!tabs) return setTimeout(liga, 300);
+    const naMarca = (e) => { const t1 = tabs.querySelector('.rc-tab'); return e.target === tabs && t1 && e.clientX < t1.getBoundingClientRect().left; };
+    tabs.addEventListener('click', (e) => {
+      if (!naMarca(e)) return;
+      if (window.rcAbrir) rcAbrir('hoje');
+      try { history.replaceState(null, '', '#hoje'); } catch (x) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    tabs.addEventListener('mousemove', (e) => { tabs.title = naMarca(e) ? 'Página inicial' : ''; });
+  };
+  document.addEventListener('DOMContentLoaded', liga);
+})();
+</script>
