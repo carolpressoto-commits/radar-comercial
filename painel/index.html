@@ -377,6 +377,7 @@ i.rc-al-crescimento { background: rgba(18, 48, 90, 0.45); }
   </section>
 
   <section id="alertas" class="rc-panel" hidden>
+    <section class="rc-block rc-fab-sec" data-draw="al_fabricas" data-source="fabricas_br fabricas_cnaes"></section>
     <p class="rc-hint">Jan a out de 2026 contra o mesmo período de 2025.</p>
     <div class="rc-filters">
       <div class="rc-field">
@@ -2170,6 +2171,7 @@ dash.draw('aula_corpo', (el) => {
 <script src="radar_cidades.js"></script>
 <script src="radar_frete.js"></script>
 <script src="radar_perfil.js"></script>
+<script src="radar_fabricas.js"></script>
 <script>
 dash.calc('lista_paises', {
   title: 'Países de origem da importação',
@@ -2200,7 +2202,7 @@ window.rcAl = { tipo: '', setor: '', cidade: '', uf: '', limite: 24 };
 window.RC_AL_TIPOS = { 'CRESCIMENTO': 'Crescimento', 'CARGA NOVA': 'Carga nova', 'ACELERAÇÃO': 'Aceleração', 'NOVA ORIGEM': 'Nova origem', 'QUEDA': 'Queda' };
 window.rcAlPais = (r) => { const pp = dash.params().pais; return !pp || r.pais === pp; };
 window.rcAlFiltro = (rows) => rows.filter((r) => (!rcAl.tipo || r.tipo === rcAl.tipo) && (!rcAl.setor || r.setor === rcAl.setor) && (!rcAl.uf || r.uf === rcAl.uf) && (!rcAl.cidade || String(r.ibge) === rcAl.cidade) && rcAlPais(r));
-const rcAlRedesenha = () => { rcAl.limite = 50; ['al_resumo', 'al_lista', 'al_sel_cidade', 'al_sel_uf'].forEach((d) => dash.draw(d)); };
+const rcAlRedesenha = () => { rcAl.limite = 50; ['al_resumo', 'al_lista', 'al_sel_cidade', 'al_sel_uf', 'al_fabricas'].forEach((d) => dash.draw(d)); };
 document.querySelectorAll('#al-tipo').forEach((s) => s.addEventListener('change', () => { rcAl.tipo = s.value; rcAlRedesenha(); }));
 document.querySelectorAll('#al-setor').forEach((s) => s.addEventListener('change', () => { rcAl.setor = s.value; rcAlRedesenha(); }));
 

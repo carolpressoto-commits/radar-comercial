@@ -1232,3 +1232,11 @@ html[data-tema="escuro"] .rc .rc-mc-det-ab .rc-sec-t { color: #6fd39a; } html[da
 .rc .rc-fr-prev-row > div { border: 1px dashed var(--rc-line-2, #c9d2df); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
 .rc .rc-fr-prev-row span { font-size: 12px; color: var(--rc-mute); } .rc .rc-fr-prev-row b { font-size: 14px; }
 html[data-tema="escuro"] .rc .rc-fr-ctl { background: rgba(255,255,255,.03); }
+/* Sinais: novas fábricas grandes */
+.rc .rc-fab-lista { list-style: none; margin: 10px 0; padding: 0; }
+.rc .rc-fab { padding: 9px 2px; border-bottom: 1px solid var(--rc-line); }
+.rc .rc-fab-l1 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.rc .rc-fab-tags { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.rc .rc-fab-nova { background: #e6f4ec; color: #1f7a4d; border-color: #bfe3cd; }
+.rc .rc-fab-fraco { opacity: .7; }
+html[data-tema="escuro"] .rc .rc-fab-nova { background: rgba(111,211,154,.12); color: #6fd39a; border-color: rgba(111,211,154,.3); }
