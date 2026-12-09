@@ -65,14 +65,14 @@
         while (p.firstChild) sec.append(p.firstChild);
         vis.append(sec);
       };
-      mover('ncm', 'l2-ncm', 'NCM, regulatório e fiscal');
+      mover('ncm', 'l2-ncm', 'NCM e regulatório');
       mover('comparaveis', 'l2-pares', 'Pares no setor');
       const nav = el('nav', 'rc-l2-atalhos'); nav.id = 'l2-atalhos'; nav.setAttribute('aria-label', 'Partes da conta');
       nav.setAttribute('role', 'tablist');
       // cada parte da conta vira uma aba: só a escolhida aparece
-      const ABAS = { resumo: ['[data-draw="pv_mapa"]', '[data-draw="pv_lista"]', '[data-draw="pv_pipe"]'],
+      // Resumo reúne a ficha e o briefing de comex (a antiga aba "Comex e roteiro")
+      const ABAS = { resumo: ['[data-draw="pv_mapa"]', '[data-draw="pv_lista"]', '[data-draw="pv_pipe"]', '[data-draw="pv_brief"]', '#pv-lc-box', '#pv-perto'],
         contatos: ['[data-draw="pv_linkedin"]'],
-        comex: ['[data-draw="pv_brief"]', '#pv-lc-box', '#pv-perto'],
         oculto: ['.rc-pv-filtros', '[data-draw="pv_painel"]', '[data-draw="pv_inter"]', '[data-draw="pv_noticias"]'],
         ncm: ['#l2-ncm'], pares: ['#l2-pares'] };
       Object.entries(ABAS).forEach(([k, sels]) => sels.forEach((q) => vis.querySelectorAll(q).forEach((n) => { n.dataset.aba = k; })));
@@ -83,7 +83,7 @@
         pv.classList.toggle('rc-l2-off', k === 'ncm' || k === 'pares');
         nav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.parte === k)));
       };
-      [['resumo', 'Resumo'], ['contatos', 'Contatos'], ['comex', 'Comex e roteiro'], ['ncm', 'NCM e regulatório'], ['pares', 'Pares']].forEach(([k, t]) => {
+      [['resumo', 'Resumo'], ['contatos', 'Contatos'], ['ncm', 'NCM e regulatório'], ['pares', 'Pares']].forEach(([k, t]) => {
         const b = el('button', null, t); b.type = 'button'; b.dataset.parte = k; b.setAttribute('role', 'tab');
         b.addEventListener('click', () => { rcL2Aba(k); const top = vis.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rc-topo-h')) || 90) - 12; if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' }); });
         nav.append(b);
